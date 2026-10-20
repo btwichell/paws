@@ -47,15 +47,38 @@ function reply(toolCallId, status, output) {
   });
 }
 
+const stars = document.getElementById("stars");
+const starsEmpty = document.getElementById("stars-empty");
+
+function awardStar(args, toolCallId) {
+  const reason = clean(args.reason).slice(0, 60);
+  if (!reason) {
+    reply(toolCallId, "error", "reason is required");
+    return;
+  }
+  const star = document.createElement("li");
+  star.className = "star";
+  star.innerHTML = '<span class="star-icon">⭐</span><span class="star-reason"></span>';
+  star.querySelector(".star-reason").textContent = reason;
+  starsEmpty.hidden = true;
+  stars.append(star);
+  reply(toolCallId, "success", { stars: stars.querySelectorAll(".star").length });
+}
+
 embed.addEventListener("tavus:tool-call", (e) => {
   const { name, arguments: raw, tool_call_id } = e.detail;
-  if (name !== "notify_parent") return;
+  if (name !== "notify_parent" && name !== "award_star") return;
 
   let args;
   try {
     args = JSON.parse(raw);
   } catch {
     reply(tool_call_id, "error", "arguments were not valid JSON");
+    return;
+  }
+
+  if (name === "award_star") {
+    awardStar(args, tool_call_id);
     return;
   }
 
