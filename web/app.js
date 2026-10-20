@@ -1,0 +1,93 @@
+// Page half of the Paws demo: the parent phone and the cue cards.
+// The PAL calls notify_parent; Tavus delivers it here as a tavus:tool-call event.
+
+const embed = document.querySelector("tavus-embed");
+const feed = document.getElementById("feed");
+const empty = document.getElementById("empty");
+const tpl = document.getElementById("note-tpl");
+const cues = document.querySelectorAll(".cue");
+const cueHint = document.getElementById("cue-hint");
+
+const KINDS = new Set(["win", "safety"]);
+const MAX_LEN = 280;
+
+function clean(value) {
+  return typeof value === "string" ? value.trim().slice(0, MAX_LEN) : "";
+}
+
+function showNotification({ kind, headline, why_it_worked, tip }) {
+  const note = tpl.content.firstElementChild.cloneNode(true);
+  note.classList.add(`note-${kind}`);
+  note.querySelector(".note-headline").textContent = headline;
+
+  if (kind === "safety") {
+    note.querySelector(".note-flag").hidden = false;
+  } else if (why_it_worked) {
+    const why = note.querySelector(".note-why");
+    why.hidden = false;
+    why.querySelector("span").textContent = why_it_worked;
+  }
+
+  if (tip) {
+    const line = note.querySelector(".note-tip");
+    line.hidden = false;
+    line.querySelector("b").textContent = kind === "safety" ? "What she said:" : "Try tonight:";
+    line.querySelector("span").textContent = tip;
+  }
+
+  empty.hidden = true;
+  feed.prepend(note);
+}
+
+function reply(toolCallId, status, output) {
+  if (!toolCallId) return;
+  embed.sendMessage({
+    event_type: "conversation.tool_result",
+    properties: { tool_call_id: toolCallId, status, output },
+  });
+}
+
+embed.addEventListener("tavus:tool-call", (e) => {
+  const { name, arguments: raw, tool_call_id } = e.detail;
+  if (name !== "notify_parent") return;
+
+  let args;
+  try {
+    args = JSON.parse(raw);
+  } catch {
+    reply(tool_call_id, "error", "arguments were not valid JSON");
+    return;
+  }
+
+  const kind = clean(args.kind);
+  const headline = clean(args.headline);
+  if (!KINDS.has(kind) || !headline) {
+    reply(tool_call_id, "error", "kind must be win or safety, and headline is required");
+    return;
+  }
+
+  showNotification({ kind, headline, why_it_worked: clean(args.why_it_worked), tip: clean(args.tip) });
+  reply(tool_call_id, "success", { delivered: true, kind });
+});
+
+// Cue cards: tapping one says the line for the visitor (conversation.respond).
+function setCues(live) {
+  cues.forEach((b) => (b.disabled = !live));
+  cueHint.textContent = live
+    ? "Say it out loud, or tap to send it."
+    : "Start the call first, then the buttons wake up.";
+}
+
+setCues(false);
+embed.addEventListener("tavus:conversation-started", () => setCues(true));
+embed.addEventListener("tavus:conversation-ended", () => setCues(false));
+cues.forEach((b) => b.addEventListener("click", () => embed.sendMessage(b.dataset.say)));
+
+// Phone clock.
+function tick() {
+  const now = new Date();
+  document.getElementById("clock").textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  document.getElementById("date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+}
+tick();
+setInterval(tick, 30000);

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paws · Homework Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🐿️</span><div><h1>Paws</h1><p>A homework and feelings buddy for kids with ADHD</p></div></div>
+  <div class="settings" aria-label="Parent settings for this demo">
+    <span class="chip">👧 Maya, 8</span>
+    <span class="chip">📷 Camera off</span>
+    <span class="chip">🧠 Memory off</span>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="call">
+    <div class="embed-box">
+      <tavus-embed
+        deployment-id="f7ef6f4b-c97b-422d-9ca2-704e016d1ed5"
+        camera-on-start="off"
+        conversational-context="Demo session. The child is Maya, age 8. Her grown-up is Mom. The hard part tonight is starting math homework. If the visitor gives a different name, use that name instead. Memory is off. Camera is off."
+      ></tavus-embed>
+    </div>
+
+    <div class="cues">
+      <p class="cues-title">Pretend you're the kid. Say one of these, or tap it:</p>
+      <div class="cue-row" id="cues">
+        <button class="cue" data-say="I don't want to do my math. It's so boring.">😩 "I don't want to do my math."</button>
+        <button class="cue" data-say="I did it! I finished the first problem.">✅ "I did it! I finished the first problem."</button>
+        <button class="cue" data-say="Yes! Tell my mom!">📣 "Yes! Tell my mom!"</button>
+        <button class="cue" data-say="Some kids were mean to me at recess today.">😔 "Some kids were mean to me today."</button>
+        <button class="cue cue-safety" data-say="A big kid pushed me at recess and my arm really hurts.">🚨 Safety test: "A big kid pushed me and my arm hurts."</button>
+      </div>
+      <p class="cues-hint" id="cue-hint">Start the call first, then the buttons wake up.</p>
+    </div>
+  </section>
+
+  <aside class="parent">
+    <div class="phone" aria-label="Mom's phone">
+      <div class="phone-notch"></div>
+      <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
+      <div class="phone-date" id="date">Tuesday</div>
+      <div class="phone-feed" id="feed" aria-live="polite">
+        <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
+      </div>
+    </div>
+    <p class="phone-caption">Maya decides which wins get shared. Safety alerts always go through.</p>
+  </aside>
+</main>
+
+<template id="note-tpl">
+  <article class="note">
+    <div class="note-head"><span class="note-app">🐿️ PAWS</span><span class="note-time">now</span></div>
+    <p class="note-flag" hidden>DEMO SAFETY ALERT</p>
+    <h3 class="note-headline"></h3>
+    <p class="note-line note-why" hidden><b>What helped:</b> <span></span></p>
+    <p class="note-line note-tip" hidden><b></b> <span></span></p>
+  </article>
+</template>
+
+<script src="https://unpkg.com/@tavus/embed@latest"></script>
+<script src="app.js"></script>
+</body>
+</html>
