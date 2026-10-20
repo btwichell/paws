@@ -1,4 +1,4 @@
-// The Paws board: a whiteboard over the video that Paws "draws on" through the draw_on_board tool.
+// The Paws board: the whiteboard beside the video that Paws "draws on" through the draw_on_board tool.
 // Every picture is built from numbers the PAL passes in, and no picture has a slot for the answer,
 // so the board can teach an idea without giving the answer away.
 
@@ -198,16 +198,16 @@ const PawsBoard = (() => {
   function show({ title: heading, nodes }) {
     title.textContent = heading;
     body.replaceChildren(...nodes);
-    board.hidden = false;
-    board.classList.remove("board-in");
+    board.classList.remove("blank", "board-in");
     void board.offsetWidth; // restart the entrance for every new drawing
     board.classList.add("board-in");
   }
 
   function clear() {
     awaitingAnswer = false;
-    board.hidden = true;
-    body.replaceChildren();
+    board.classList.add("blank");
+    title.textContent = "";
+    body.replaceChildren(el("p", "board-empty", "Paws draws here ✏️"));
   }
 
   // Returns null when drawn, or an error string the page sends back as the tool result.
@@ -230,7 +230,7 @@ const PawsBoard = (() => {
     if (awaitingAnswer) clear();
   }
 
-  document.getElementById("board-close").addEventListener("click", clear);
+  clear();
 
   return { draw, clear, childSpoke, onChoice: (fn) => (onChoice = fn) };
 })();

@@ -43,16 +43,18 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
   phone.announce();
 }
 
-// Mom's phone presents first, folds into a tab when the call starts, and opens on a click or a new note.
+// Mom's phone is a drawer over the whiteboard: open at first, slid away when the call starts,
+// and back out on a click or a new note.
 const phone = (() => {
-  const stage = document.querySelector(".stage");
+  const side = document.getElementById("side");
   const tab = document.getElementById("phone-tab");
+  let inCall = false;
   let pinned = false; // opened by a click: stays open until hidden
   let timer;
 
   function set(open) {
     clearTimeout(timer);
-    stage.classList.toggle("phone-collapsed", !open);
+    side.classList.toggle("phone-open", open);
     tab.setAttribute("aria-expanded", String(open));
   }
   tab.addEventListener("click", () => {
@@ -66,17 +68,17 @@ const phone = (() => {
 
   return {
     callStarted() {
-      stage.classList.add("in-call");
+      inCall = true;
       pinned = false;
       set(false);
     },
     callEnded() {
-      stage.classList.remove("in-call");
+      inCall = false;
       set(true);
     },
-    // A new note opens the phone; unless someone opened it on purpose, it folds back after a read.
+    // A new note slides the phone out; unless someone opened it on purpose, it slides back after a read.
     announce() {
-      if (!stage.classList.contains("in-call")) return;
+      if (!inCall) return;
       set(true);
       if (!pinned) timer = setTimeout(() => set(false), 9000);
     },

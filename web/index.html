@@ -19,20 +19,37 @@
 </header>
 
 <main class="stage">
-  <section class="call">
+  <div class="screens">
     <div class="embed-box">
       <tavus-embed
         deployment-id="f7ef6f4b-c97b-422d-9ca2-704e016d1ed5"
         camera-on-start="off"
         conversational-context="Demo session. The child is Maya, age 8. Her grown-up is Mom. The hard part tonight is starting math homework. If the visitor gives a different name, use that name instead. Memory is off. Camera is off."
       ></tavus-embed>
-      <section class="board" id="board" aria-live="polite" aria-label="Paws board" hidden>
-        <button class="board-close" id="board-close" aria-label="Close the board">×</button>
+    </div>
+
+    <aside class="side phone-open" id="side">
+      <section class="board blank" id="board" aria-live="polite" aria-label="Paws's whiteboard">
         <h2 class="board-title" id="board-title"></h2>
         <div class="board-body" id="board-body"></div>
       </section>
-    </div>
+      <button class="drawer-tab" id="phone-tab" aria-controls="drawer" aria-expanded="true">📱 <span>Mom's phone</span></button>
+      <div class="drawer" id="drawer">
+        <button class="phone-hide" id="phone-hide">Show the whiteboard ›</button>
+        <div class="phone" aria-label="Mom's phone">
+          <div class="phone-notch"></div>
+          <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
+          <div class="phone-date" id="date">Tuesday</div>
+          <div class="phone-feed" id="feed" aria-live="polite">
+            <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
+          </div>
+        </div>
+        <p class="phone-caption">Maya decides which wins get shared. Health and safety alerts always go through.</p>
+      </div>
+    </aside>
+  </div>
 
+  <section class="below">
     <div class="stars" aria-live="polite">
       <span class="stars-title">⭐ Star chart</span>
       <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Finish a tiny step to earn a star.</li></ol>
@@ -51,22 +68,6 @@
       <p class="cues-hint" id="cue-hint">Start the call first, then the buttons wake up.</p>
     </div>
   </section>
-
-  <aside class="parent">
-    <button class="phone-tab" id="phone-tab" aria-controls="phone-panel" aria-expanded="true">📱 <span>Mom's phone</span></button>
-    <div class="phone-panel" id="phone-panel">
-    <button class="phone-hide" id="phone-hide">Hide phone ›</button>
-    <div class="phone" aria-label="Mom's phone">
-      <div class="phone-notch"></div>
-      <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
-      <div class="phone-date" id="date">Tuesday</div>
-      <div class="phone-feed" id="feed" aria-live="polite">
-        <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
-      </div>
-    </div>
-    <p class="phone-caption">Maya decides which wins get shared. Health and safety alerts always go through.</p>
-    </div>
-  </aside>
 </main>
 
 <template id="note-tpl">
