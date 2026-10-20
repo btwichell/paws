@@ -1,0 +1,36 @@
+{
+  "tool_id": "t696422e792f4",
+  "name": "award_star",
+  "description": "Put a star on the child's star chart (shown on screen next to the call), in the same turn you celebrate effort the child would feel proud of: a brave start, a finished step, sticking with something hard, naming a hard feeling. Not every good moment needs one. Never say they earned a star unless you call this in that same turn. When a moment shows how their brain works, add brain_fact: the board shows that fact's picture, and you say that same fact in one kid-sized sentence. Aim for one brain fact in a session.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "reason"
+    ],
+    "properties": {
+      "reason": {
+        "type": "string",
+        "description": "What the star is for, in 2-5 kid-friendly words, e.g. 'Started the math' or 'Named a grumpy feeling'."
+      },
+      "brain_fact": {
+        "enum": [
+          "splash",
+          "sticky-notes",
+          "starting-hill",
+          "growing-boss",
+          "wiggle",
+          "name-it",
+          "brain-trails",
+          "busy-brain-strengths"
+        ],
+        "type": "string",
+        "description": "Optional, when the moment shows how their brain works; never repeat one. The brain fact you say with this star, and the board shows its picture. starting-hill = starting is the hardest part (a brave start); name-it = saying a feeling out loud shrinks it (named a feeling); splash = the want-to chemical, boring stuff needs a trick; sticky-notes = seeing steps gives your brain an extra sticky note; wiggle = moving wakes your brain up; brain-trails = doing it the same way makes a habit; growing-boss = the planning boss of your brain is still growing; busy-brain-strengths = busy brains are curious and great at getting excited."
+      }
+    }
+  },
+  "delivery": {
+    "app_message": true
+  },
+  "on_call": "generate_filler",
+  "on_resolve": "fire_and_forget"
+}

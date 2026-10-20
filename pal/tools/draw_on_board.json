@@ -1,0 +1,48 @@
+{
+  "tool_id": "t7d29ff32a76e",
+  "name": "draw_on_board",
+  "description": "Draw on the whiteboard next to you so the child can SEE the idea, and keep drawing as you work it out together. Call it again with the SAME picture and a bigger step to animate the next part (the board moves pieces one at a time so the child can count along). When the child says the right answer, call it with the same picture and answer: the board checks it against the math and writes the finished problem with a checkmark. A new picture replaces the old one. Never say you are drawing or showing something unless you call this in that same turn.",
+  "parameters": {
+    "type": "object",
+    "required": ["kind"],
+    "properties": {
+      "kind": {
+        "enum": ["feelings", "tiny_steps", "groups", "share", "add", "take_away", "number_line", "fraction", "word_chunks", "clear"],
+        "type": "string",
+        "description": "feelings = 2-3 drawn feeling faces the child can say or tap (needs choices); their pick gets circled. tiny_steps = checklist of 1-3 silly-small steps (needs steps; done = how many are checked off). groups = times: rows of objects (needs groups, per_group; step = rows counted so far). share = dividing: a pile moved onto plates (needs total, groups; step = how many objects moved so far). add = two piles (needs a, b; step 1 = slide them together). take_away = a objects (needs a, b; step = how many crossed out so far). number_line = hops along a line (needs start, jump, jumps; step = hops done). fraction = a pizza (needs parts, shaded). word_chunks = a word in sound chunks (needs chunks; step = chunks said so far). clear = wipe the board. Brain fact pictures come with award_star, not this tool."
+      },
+      "step": { "type": "integer", "description": "How far the work has gone on this picture (see kind). Send the same picture again with a bigger step as you work it out together." },
+      "answer": { "type": "string", "description": "The answer the child just said, ONLY after they say the right one (e.g. '4', '3/8', 'butterfly'). The board checks it and writes the finished problem." },
+      "title": { "type": "string", "description": "Optional short heading in kid words. Never put the answer in it." },
+      "choices": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": { "type": "string" },
+            "feeling": { "enum": ["happy", "excited", "calm", "sad", "mad", "frustrated", "worried", "scared", "tired", "bored", "confused"], "type": "string" }
+          }
+        },
+        "description": "feelings: e.g. [{\"feeling\":\"mad\",\"label\":\"Grumpy\"},{\"feeling\":\"bored\",\"label\":\"Bored\"}]. label is the word you say out loud."
+      },
+      "steps": { "type": "array", "items": { "type": "string" }, "maxItems": 3, "description": "tiny_steps: short steps in words, e.g. ['Write your name', 'Do problem 1']" },
+      "done": { "type": "integer", "description": "tiny_steps: how many steps are finished." },
+      "groups": { "type": "integer", "description": "groups: number of rows (1-10). share: number of plates (1-6)." },
+      "per_group": { "type": "integer", "description": "groups: objects in each row (1-10)." },
+      "total": { "type": "integer", "description": "share: how many objects to share (1-30)." },
+      "item": { "enum": ["apple", "cookie", "star", "ball", "balloon", "block", "fish", "flower"], "type": "string", "description": "groups/share/add/take_away: what to draw." },
+      "a": { "type": "integer", "description": "add/take_away: the first number (0-20)." },
+      "b": { "type": "integer", "description": "add: how many more (0-20). take_away: how many to take away (0 to a)." },
+      "start": { "type": "integer", "description": "number_line: where to start (0-100)." },
+      "jump": { "type": "integer", "description": "number_line: size of each hop (1-25)." },
+      "jumps": { "type": "integer", "description": "number_line: how many hops (1-10)." },
+      "parts": { "type": "integer", "description": "fraction: slices in the pizza (2-12)." },
+      "shaded": { "type": "integer", "description": "fraction: shaded slices (0 to parts)." },
+      "chunks": { "type": "array", "items": { "type": "string" }, "maxItems": 6, "description": "word_chunks: e.g. ['but', 'ter', 'fly']" }
+    }
+  },
+  "delivery": { "app_message": true },
+  "on_call": "generate_filler",
+  "on_resolve": "fire_and_forget"
+}
