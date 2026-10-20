@@ -418,12 +418,19 @@ const PawsBoard = (() => {
     };
   }
 
-  function brainFact(a) {
-    if (!Object.hasOwn(BRAIN_FACTS, a.fact)) return `fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`;
+  // The picture for the brain fact Paws shares with a star. A problem that was just solved keeps the
+  // board until its finished line has had a moment on screen.
+  async function brainFact(fact) {
+    if (!Object.hasOwn(BRAIN_FACTS, fact)) return `brain_fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`;
     const img = el("img", "brain-img ink");
-    img.src = `brain/${a.fact}.png`;
-    img.alt = BRAIN_FACTS[a.fact];
-    return { title: "", nodes: [img] }; // the picture carries its own heading
+    img.src = `brain/${fact}.png`;
+    img.alt = BRAIN_FACTS[fact];
+    const was = current, solving = current?.finishing;
+    if (solving) await solving.then(() => wait(2500));
+    if (current !== was) return null; // Paws already drew the next thing; don't paint over it
+    current = { kind: "brain_fact" };
+    show("", [img]); // the picture carries its own heading
+    return null;
   }
 
   // ---- Drawing and updating ----
@@ -453,8 +460,8 @@ const PawsBoard = (() => {
     const kind = args.kind;
     if (kind === "clear") { clear(); return null; }
 
-    if (kind === "feelings" || kind === "brain_fact") {
-      const card = kind === "feelings" ? feelings(args) : brainFact(args);
+    if (kind === "feelings") {
+      const card = feelings(args);
       if (typeof card === "string") return card;
       current = { kind, card };
       show(card.title, card.nodes);
@@ -472,7 +479,7 @@ const PawsBoard = (() => {
       return null;
     }
 
-    if (!Object.hasOwn(scenes, kind)) return `kind must be one of: ${[...Object.keys(scenes), "feelings", "tiny_steps", "brain_fact", "clear"].join(", ")}`;
+    if (!Object.hasOwn(scenes, kind)) return `kind must be one of: ${[...Object.keys(scenes), "feelings", "tiny_steps", "clear"].join(", ")}`;
 
     // Same picture again means "keep going", so animate forward instead of redrawing.
     const key = kind + JSON.stringify(CORE[kind].map((k) => args[k]));
@@ -493,7 +500,7 @@ const PawsBoard = (() => {
       if (!current.revealed) {
         current.revealed = true;
         // Finish the work on screen first, then write what we arrived at.
-        scene.go(scene.maxStep).then(() => scene.reveal(String(args.answer).trim()));
+        current.finishing = scene.go(scene.maxStep).then(() => scene.reveal(String(args.answer).trim()));
       }
       return null;
     }
@@ -510,5 +517,5 @@ const PawsBoard = (() => {
 
   clear();
 
-  return { draw, clear, childSpoke, onChoice: (fn) => (onChoice = fn) };
+  return { draw, clear, brainFact, childSpoke, onChoice: (fn) => (onChoice = fn) };
 })();

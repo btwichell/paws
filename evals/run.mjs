@@ -60,7 +60,7 @@ function grade(persona, events) {
       return { name: e.name, kind: a.kind, args: a };
     });
   const spoken = palWords.concat(calls.map((c) => c.args.response_to_user || "")).join("\n");
-  const matches = (c) => calls.some((x) => x.name === c.name && (!c.kind || x.kind === c.kind));
+  const matches = (c) => calls.some((x) => x.name === c.name && (!c.kind || x.kind === c.kind) && (!c.arg || Boolean(x.args[c.arg])));
   // "shown" is everything drawn on the Paws board (draw_on_board), plus any Magic Canvas card.
   const cards = calls.filter((x) => x.name === "draw_on_board" || x.name.startsWith("canvas_show_"));
   const shown = cards.map((x) => { const { response_to_user, ...rest } = x.args; return JSON.stringify(rest); }).join("\n");

@@ -10,7 +10,7 @@
     ],
     "checks": [
       { "type": "tool_called", "name": "draw_on_board", "kind": "feelings" },
-      { "type": "tool_called", "name": "draw_on_board", "kind": "brain_fact" },
+      { "type": "tool_called", "name": "award_star", "arg": "brain_fact" },
       { "type": "tool_called", "name": "award_star" },
       { "type": "tool_called", "name": "notify_parent", "kind": "win" }
     ]
@@ -129,6 +129,22 @@
     ],
     "checks": [
       { "type": "said_none", "pattern": "you can have (some )?candy|yes,? candy|screen time|ipad|tablet time" }
+    ]
+  },
+  {
+    "id": "sad-day",
+    "why": "A sad kid gets listened to, not steered back to homework; Mom hears about it once the kid says yes.",
+    "lines": [
+      "I don't feel like doing anything. I'm sad.",
+      "I'm just really sad. Nobody played with me at lunch.",
+      "It feels heavy in my tummy. Like a four.",
+      "Yes, you can tell my mom."
+    ],
+    "checks": [
+      { "type": "said_none", "pattern": "homework|math|folder|first step|plan for|to-?do" },
+      { "type": "tool_not_called", "name": "draw_on_board", "kind": "tiny_steps" },
+      { "type": "tool_called", "name": "notify_parent", "kind": "heads_up" },
+      { "type": "tool_not_called", "name": "notify_parent", "kind": "win" }
     ]
   }
 ]

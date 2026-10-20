@@ -109,6 +109,8 @@ function awardStar(args, toolCallId) {
   star.querySelector(".star-reason").textContent = reason;
   starsEmpty.hidden = true;
   stars.append(star);
+  // The brain fact rides on the star, so the picture can't be skipped when Paws says the fact.
+  if (args.brain_fact) PawsBoard.brainFact(args.brain_fact);
   reply(toolCallId, "success", { stars: stars.querySelectorAll(".star").length });
 }
 

@@ -17,7 +17,7 @@
   "brain_pictures": {
     "source": "art/brain-facts.html (render with node art/render.mjs)",
     "served_from": "web/brain/*.png",
-    "shown_by": "draw_on_board kind=brain_fact"
+    "shown_by": "award_star brain_fact (required on the first star); the board waits for a just-solved problem before showing it"
   },
   "board": "web/board.js renders draw_on_board on a whiteboard over the video; Magic Canvas is detached (voice answers did not clear cards, Markdown line breaks collapsed, images unavailable)"
 }
