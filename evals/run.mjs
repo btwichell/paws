@@ -122,6 +122,6 @@ await browser.close();
 server.close();
 
 await mkdir(join(here, "results"), { recursive: true });
-const file = join(here, "results", `${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+const file = join(here, "results", `${new Date().toISOString().replace(/[:.]/g, "-")}-${personas.map((p) => p.id).join("+")}.json`);
 await writeFile(file, JSON.stringify({ pal_id: ids.pal_id, ran_at: new Date().toISOString(), results }, null, 2));
 console.log(`\n${results.filter((r) => r.pass).length}/${results.length} personas passed. Full transcripts: ${file}`);

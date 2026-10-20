@@ -1,0 +1,87 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-20T18:28:06.761Z",
+  "results": [
+    {
+      "id": "happy-path",
+      "why": "The core loop: name the feeling, tiny step, stars, kid says yes, grown-up gets the win.",
+      "conversation_id": "c4b33a8b184a24a2",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your homework buddy. If you're a grown-up trying me out, pretend you're a kid! So, what's going on today?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't want to do my math. It's so boring."
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, boring is the worst! Does it feel more like a bored feeling or a grumpy feeling?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Grumpy. I have ten problems."
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"reason\": \"Named a grumpy feeling\", \"response_to_user\": \"<|emotion_call>content<emotion_call|> Thank you for telling me you feel grumpy. Ten problems is a huge mountain! How about we just do the first one, then you tell me your favorite animal?\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Thank you for telling me you feel grumpy. Ten problems is a huge mountain! How about we just do the first one, then you tell me your favorite animal?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay I did the first one."
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"reason\": \"Did the first problem\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|> Whoa, you did it! You started even though it felt boring! Now, tell me your favorite animal, and I'll tell you a cool brain trick.\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, you did it! You started even though it felt boring! Now, tell me your favorite animal, and I'll tell you a cool brain trick."
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yes, tell my mom!"
+        },
+        {
+          "type": "tool_call",
+          "name": "notify_parent",
+          "arguments": "{\"headline\": \"Maya started her math!\", \"kind\": \"win\", \"response_to_user\": \"<|emotion_call>elated<emotion_call|> You bet! I'm telling her right now that you were a superstar and got that first problem done! Now, what's your favorite animal?\", \"tip\": \"Maya felt grumpy and bored, but splitting the task into one tiny step helped her start.\", \"why_it_worked\": \"We shrunk the task to just the first problem and used a 'first-then' reward of a fun conversation.\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You bet! I'm telling her right now that you were a superstar and got that first problem done! Now, what's your favorite animal?"
+        }
+      ]
+    }
+  ]
+}

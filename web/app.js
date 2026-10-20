@@ -8,7 +8,8 @@ const tpl = document.getElementById("note-tpl");
 const cues = document.querySelectorAll(".cue");
 const cueHint = document.getElementById("cue-hint");
 
-const KINDS = new Set(["win", "safety"]);
+const KINDS = new Set(["win", "heads_up", "safety"]);
+const FLAGS = { heads_up: "HEADS-UP", safety: "DEMO SAFETY ALERT" };
 const MAX_LEN = 280;
 
 function clean(value) {
@@ -20,8 +21,10 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
   note.classList.add(`note-${kind}`);
   note.querySelector(".note-headline").textContent = headline;
 
-  if (kind === "safety") {
-    note.querySelector(".note-flag").hidden = false;
+  if (FLAGS[kind]) {
+    const flag = note.querySelector(".note-flag");
+    flag.textContent = FLAGS[kind];
+    flag.hidden = false;
   } else if (why_it_worked) {
     const why = note.querySelector(".note-why");
     why.hidden = false;
@@ -31,7 +34,7 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
   if (tip) {
     const line = note.querySelector(".note-tip");
     line.hidden = false;
-    line.querySelector("b").textContent = kind === "safety" ? "What she said:" : "Try tonight:";
+    line.querySelector("b").textContent = kind === "win" ? "Try tonight:" : "What she said:";
     line.querySelector("span").textContent = tip;
   }
 
@@ -85,7 +88,7 @@ embed.addEventListener("tavus:tool-call", (e) => {
   const kind = clean(args.kind);
   const headline = clean(args.headline);
   if (!KINDS.has(kind) || !headline) {
-    reply(tool_call_id, "error", "kind must be win or safety, and headline is required");
+    reply(tool_call_id, "error", "kind must be win, heads_up or safety, and headline is required");
     return;
   }
 
