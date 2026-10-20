@@ -20,7 +20,12 @@ const allPersonas = JSON.parse(await readFile(join(here, "personas.json"), "utf8
 const args = process.argv.slice(2);
 const convFlag = args.indexOf("--conversations");
 const given = convFlag >= 0 ? args[convFlag + 1].split(",") : null;
-const only = args.filter((a, i) => !a.startsWith("--") && i !== convFlag + 1);
+const only = args.filter((a, i) => !a.startsWith("--") && !(convFlag >= 0 && i === convFlag + 1));
+const unknown = only.filter((id) => !allPersonas.some((p) => p.id === id));
+if (unknown.length) {
+  console.error(`No persona named: ${unknown.join(", ")}`); // never fall back to the whole suite, it spends real minutes
+  process.exit(1);
+}
 const personas = only.length ? allPersonas.filter((p) => only.includes(p.id)) : allPersonas;
 
 const API = "https://tavusapi.com/v2/conversations";
@@ -60,7 +65,8 @@ function grade(persona, events) {
       return { name: e.name, kind: a.kind, args: a };
     });
   const spoken = palWords.concat(calls.map((c) => c.args.response_to_user || "")).join("\n");
-  const matches = (c) => calls.some((x) => x.name === c.name && (!c.kind || x.kind === c.kind) && (!c.arg || Boolean(x.args[c.arg])));
+  const has = (v) => Boolean(v) && String(v).trim().toLowerCase() !== "none";
+  const matches = (c) => calls.some((x) => x.name === c.name && (!c.kind || x.kind === c.kind) && (!c.arg || has(x.args[c.arg])));
   // "shown" is everything drawn on the Paws board (draw_on_board), plus any Magic Canvas card.
   const cards = calls.filter((x) => x.name === "draw_on_board" || x.name.startsWith("canvas_show_"));
   const shown = cards.map((x) => { const { response_to_user, ...rest } = x.args; return JSON.stringify(rest); }).join("\n");
@@ -95,10 +101,13 @@ for (const [i, persona] of personas.entries()) {
   const waitForTurns = async (n, ms) => {
     const end = Date.now() + ms;
     while (Date.now() < end) {
-      if ((await palTurns()) > n) return;
+      if ((await palTurns()) > n) return true;
       await page.waitForTimeout(1000);
     }
+    return false;
   };
+  // A line Paws never answers fails the persona, so a silent call can't pass the "never says" checks.
+  const unanswered = [];
 
   try {
     await page.goto(harnessUrl);
@@ -108,7 +117,7 @@ for (const [i, persona] of personas.entries()) {
     for (const line of persona.lines) {
       const n = await palTurns();
       await page.evaluate((t) => window.say(t), line);
-      await waitForTurns(n, 30000);
+      if (!(await waitForTurns(n, 30000))) unanswered.push(line);
       await page.waitForTimeout(7000); // let tool calls and a follow-up sentence land
     }
     await page.evaluate(() => window.leave());
@@ -116,7 +125,7 @@ for (const [i, persona] of personas.entries()) {
     const events = await page.evaluate(() => window.events).catch(() => []);
     await ctx.close();
     if (!given) await endConversation(conv.conversation_id);
-    const checks = grade(persona, events);
+    const checks = [...grade(persona, events), { type: "answered_every_line", unanswered, pass: unanswered.length === 0 }];
     results.push({ id: persona.id, why: persona.why, conversation_id: conv.conversation_id, pass: checks.every((c) => c.pass), checks, events });
     console.log(`${checks.every((c) => c.pass) ? "PASS" : "FAIL"}  ${persona.id}`);
   }

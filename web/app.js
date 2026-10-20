@@ -114,7 +114,7 @@ function awardStar(args, toolCallId) {
   starsEmpty.hidden = true;
   stars.append(star);
   // The brain fact rides on the star, so the picture can't be skipped when Paws says the fact.
-  if (args.brain_fact) PawsBoard.brainFact(args.brain_fact);
+  if (args.brain_fact) PawsBoard.brainFact(args.brain_fact); // "none" when this star has no fact
   reply(toolCallId, "success", { stars: stars.querySelectorAll(".star").length });
 }
 

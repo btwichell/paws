@@ -171,7 +171,8 @@ const PawsBoard = (() => {
         },
         reveal(ans) {
           plates.forEach((p) => { p.tag.textContent = String(ans); p.tag.classList.add("ink"); });
-          writeResult(svg, `${total} shared by ${k} = ${ans} each`);
+          const left = total % k;
+          writeResult(svg, `${total} shared by ${k} = ${ans} each` + (left ? `, ${left} left over` : ""));
         },
       };
     },
@@ -364,12 +365,17 @@ const PawsBoard = (() => {
       row.append(btn);
       return btn;
     });
-    let picked = false;
-    // Circle the choice in marker and fade the rest, so the child sees their answer land.
+    let picked = -1;
+    // Circle the choice in marker and fade the rest, so the child sees their answer land. A later
+    // pick moves the circle, so a child can change their mind.
     function pick(i) {
-      if (picked) return false;
-      picked = true;
-      buttons.forEach((b, j) => b.classList.add(j === i ? "picked" : "faded"));
+      if (picked === i) return false;
+      picked = i;
+      buttons.forEach((b, j) => {
+        b.querySelector(".ring")?.remove();
+        b.classList.toggle("picked", j === i);
+        b.classList.toggle("faded", j !== i);
+      });
       const ring = document.createElementNS(NS, "svg");
       ring.setAttribute("viewBox", "0 0 100 100");
       ring.setAttribute("preserveAspectRatio", "none");
@@ -381,12 +387,19 @@ const PawsBoard = (() => {
     return {
       title: text(a.title, 60) || "How does it feel?",
       nodes: [row, el("p", "hint", "Say it or tap it")],
-      // A spoken answer counts as much as a tap: match it to a choice's word.
+      // A spoken answer counts as much as a tap: match it to a choice's word. "Not sad" doesn't
+      // count for sad, and when they name more than one, the last one they said wins.
       heard(said) {
         const words = said.toLowerCase();
         const esc = (w) => w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const i = valid.findIndex((c) => new RegExp(`\\b(${esc(c.label)}|${c.feeling})\\b`).test(words));
-        if (i >= 0) pick(i);
+        let best = -1, at = -1;
+        valid.forEach((c, i) => {
+          for (const m of words.matchAll(new RegExp(`\\b(${esc(c.label)}|${c.feeling})\\b`, "g"))) {
+            if (/(\bnot|\bno|\bnever|n't)\W+(\w+\W+)?$/.test(words.slice(0, m.index))) continue; // "not sad", "don't feel sad"
+            if (m.index > at) { at = m.index; best = i; }
+          }
+        });
+        if (best >= 0) pick(best);
       },
     };
   }
@@ -424,8 +437,22 @@ const PawsBoard = (() => {
 
   // The picture for the brain fact Paws shares with a star. A problem that was just solved keeps the
   // board until its finished line has had a moment on screen.
-  async function brainFact(fact) {
-    if (!Object.hasOwn(BRAIN_FACTS, fact)) return `brain_fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`;
+  // Models sometimes send a fact's name loosely ("Starting Hill", "starting_hill"), so match on the words.
+  const FACT_WORDS = [
+    ["sticky-notes", /sticky/], ["starting-hill", /start/], ["growing-boss", /boss|grow/], ["wiggle", /wiggl|mov/],
+    ["name-it", /name|shrink/], ["brain-trails", /trail|habit/], ["busy-brain-strengths", /strength|curious|great at/],
+    ["splash", /splash|dopamine|want/],
+  ];
+  const factName = (v) => {
+    const s = String(v ?? "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+    if (Object.hasOwn(BRAIN_FACTS, s)) return s;
+    return FACT_WORDS.find(([, re]) => re.test(s))?.[0] ?? null;
+  };
+
+  async function brainFact(raw) {
+    if (String(raw ?? "").trim().toLowerCase() === "none") return null;
+    const fact = factName(raw);
+    if (!fact) return `brain_fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}, or none`;
     const img = el("img", "brain-img ink");
     img.src = `brain/${fact}.png`;
     img.alt = BRAIN_FACTS[fact];

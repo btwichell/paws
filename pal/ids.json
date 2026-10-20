@@ -6,7 +6,6 @@
     "award_star": "t696422e792f4",
     "draw_on_board": "t7d29ff32a76e"
   },
-  "guardrails_id": "gbbd7f488d536",
   "deployment_id": "7db22c78-669f-4bb4-9c36-20663b4ce186",
   "site": "https://paws-homework-buddy.netlify.app",
   "documents": {
@@ -17,7 +16,14 @@
   "brain_pictures": {
     "source": "art/brain-facts.html (render with node art/render.mjs)",
     "served_from": "web/brain/*.png",
-    "shown_by": "award_star brain_fact (required on the first star); the board waits for a just-solved problem before showing it"
+    "shown_by": "award_star brain_fact (required on every star: a picture name or 'none'); the board waits for a just-solved problem before showing it"
   },
-  "board": "web/board.js renders draw_on_board on a whiteboard over the video; Magic Canvas is detached (voice answers did not clear cards, Markdown line breaks collapsed, images unavailable)"
+  "board": "web/board.js renders draw_on_board on a whiteboard over the video; Magic Canvas is detached (voice answers did not clear cards, Markdown line breaks collapsed, images unavailable)",
+  "guardrail_ids": [
+    "gf565cd5eef5d",
+    "g004e58c3eb54",
+    "g104834b058af",
+    "g6665b8ba9039",
+    "gc4c829e03870"
+  ]
 }

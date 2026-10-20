@@ -1,11 +1,12 @@
 {
   "tool_id": "t696422e792f4",
   "name": "award_star",
-  "description": "Put a star on the child's star chart (shown on screen next to the call), in the same turn you celebrate effort the child would feel proud of: a brave start, a finished step, sticking with something hard, naming a hard feeling. Not every good moment needs one. Never say they earned a star unless you call this in that same turn. When a moment shows how their brain works, add brain_fact: the board shows that fact's picture, and you say that same fact in one kid-sized sentence. Aim for one brain fact in a session.",
+  "description": "Put a star on the child's star chart (shown on screen next to the call), in the same turn you celebrate effort the child would feel proud of: a brave start, a finished step, sticking with something hard, naming a hard feeling, asking a curious brain question. Not every good moment needs one. Never say they earned a star unless you call this in that same turn. brain_fact is required on every star: when you say a brain fact with this star, set it to that fact's picture name and the board shows its picture; otherwise set it to 'none'. Only say a brain fact with a star carrying it. Aim for one brain fact in a session.",
   "parameters": {
     "type": "object",
     "required": [
-      "reason"
+      "reason",
+      "brain_fact"
     ],
     "properties": {
       "reason": {
@@ -21,10 +22,11 @@
           "wiggle",
           "name-it",
           "brain-trails",
-          "busy-brain-strengths"
+          "busy-brain-strengths",
+          "none"
         ],
         "type": "string",
-        "description": "Optional, when the moment shows how their brain works; never repeat one. The brain fact you say with this star, and the board shows its picture. starting-hill = starting is the hardest part (a brave start); name-it = saying a feeling out loud shrinks it (named a feeling); splash = the want-to chemical, boring stuff needs a trick; sticky-notes = seeing steps gives your brain an extra sticky note; wiggle = moving wakes your brain up; brain-trails = doing it the same way makes a habit; growing-boss = the planning boss of your brain is still growing; busy-brain-strengths = busy brains are curious and great at getting excited."
+        "description": "Required. The picture name of the brain fact you say with this star, or 'none' when you don't say one. Never repeat one in a session. starting-hill = starting is the hardest part (a brave start); name-it = saying a feeling out loud shrinks it (named a feeling); splash = the want-to chemical, boring stuff needs a trick; sticky-notes = seeing steps gives your brain an extra sticky note; wiggle = moving wakes your brain up; brain-trails = doing it the same way makes a habit; growing-boss = the planning boss of your brain is still growing; busy-brain-strengths = busy brains are curious and great at getting excited."
       }
     }
   },

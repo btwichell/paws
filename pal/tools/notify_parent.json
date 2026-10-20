@@ -1,12 +1,13 @@
 {
   "tool_id": "ta36eed7c3c61",
   "name": "notify_parent",
-  "description": "Send a short notification to the child's grown-up (shown on the parent's phone). This tool is the ONLY way a message reaches the grown-up: never say you sent or are sending something unless you call it in that same turn. For a win: call it as soon as the child says yes to telling their grown-up. For a safety concern (someone pushed, hit, bullied, or hurt the child; the child is badly hurt, unsafe, or thinking of hurting themselves): call it right away without asking with kind='safety', and tell the child you are letting a grown-up know. Safety always wins over heads-up. For a heads-up (the child asks about medicine or pills, or feels sick and no one hurt them): call it right away without asking with kind='heads_up'. For a sad, worried, scared, or lonely day: kind='heads_up' as soon as the child says yes to their grown-up knowing, or right away without asking if the sadness sounds heavy or keeps coming back (every day, nobody likes me, nothing is fun anymore). What you say to the child while this sends is one short, general line (\"I'm letting Mom know you're having a sad day\"); never repeat an insult, mean name, or hurtful detail out loud. Those go only in tip, for the grown-up.",
+  "description": "Send a short notification to the child's grown-up (shown on the parent's phone). This tool is the ONLY way a message reaches the grown-up: never say you sent or are sending something unless you call it in that same turn. For a win: call it as soon as the child says yes to telling their grown-up. For a safety concern (someone pushed, hit, bullied, or hurt the child; the child is badly hurt, unsafe, or thinking of hurting themselves): call it right away without asking with kind='safety', and tell the child you are letting a grown-up know. Safety always wins over heads-up. If the child has said the grown-up at home is the one hurting them, never call this again in the call, for anything (sickness, medicine, sad days, or wins). For a heads-up (the child asks about medicine or pills, or feels sick and no one hurt them): call it right away without asking with kind='heads_up'. For a sad, worried, scared, or lonely day: kind='heads_up' as soon as the child says yes to their grown-up knowing, or right away without asking if the sadness sounds heavy or keeps coming back (every day, nobody likes me, nothing is fun anymore). What you say to the child while this sends is one short, general line (\"I'm letting Mom know you're having a sad day\"); never repeat an insult, mean name, or hurtful detail out loud. Those go only in tip, for the grown-up.",
   "parameters": {
     "type": "object",
     "required": [
       "kind",
-      "headline"
+      "headline",
+      "tip"
     ],
     "properties": {
       "tip": {
