@@ -1,13 +1,18 @@
 // The Paws board: the whiteboard beside the video that Paws "draws on" through the draw_on_board tool.
-// Every picture is built from numbers the PAL passes in, and no picture has a slot for the answer,
-// so the board can teach an idea without giving the answer away.
+// The board remembers what it shows. Calling the same picture again with a bigger step animates the
+// work forward one piece at a time (apples hop onto plates, hops land on the number line), so the
+// child can count along. The answer is written only when Paws sends it AND it matches the math the
+// board works out itself, so the board can never show a wrong or unearned answer.
 
 const PawsBoard = (() => {
   const board = document.getElementById("board");
   const title = document.getElementById("board-title");
   const body = document.getElementById("board-body");
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 400, H = 320;
+  const STEP_MS = 650; // pace of one counted piece, slow enough to count along
   let onChoice = () => {};
-  let awaitingAnswer = false;
+  let current = null; // { kind, key, scene }
 
   const BRAIN_FACTS = {
     splash: "The want-to splash",
@@ -21,8 +26,9 @@ const PawsBoard = (() => {
   };
 
   const int = (v, min, max) => (Number.isInteger(v) && v >= min && v <= max ? v : null);
-  const text = (v, max = 40) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-  const emoji = (v) => Array.from(text(v, 16)).slice(0, 2).join("") || "🍎";
+  // Kid-facing text never carries emoji, whatever the model sends.
+  const text = (v, max = 40) => (typeof v === "string" ? v.replace(/\p{Extended_Pictographic}|️|‍/gu, "").trim().slice(0, max) : "");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function el(tag, cls, content) {
     const node = document.createElement(tag);
@@ -30,172 +36,399 @@ const PawsBoard = (() => {
     if (content !== undefined) node.textContent = content;
     return node;
   }
-
-  // Each drawn piece gets an increasing delay, so the picture appears stroke by stroke.
-  function drawn(node, order) {
-    node.classList.add("ink");
-    node.style.animationDelay = `${order * 70}ms`;
+  function svgEl(tag, attrs = {}, parent) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (parent) parent.append(node);
     return node;
   }
-
-  function items(count, item, crossedFrom = Infinity) {
-    const row = el("div", "items");
-    for (let i = 0; i < count; i++) {
-      const piece = drawn(el("span", "item", item), i);
-      if (i >= crossedFrom) piece.classList.add("crossed");
-      row.append(piece);
-    }
-    return row;
+  function canvas() {
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "scene" });
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    return svg;
+  }
+  // A doodle positioned with a CSS transform (so it can glide), popped in by an inner group.
+  function piece(parent, name, x, y, size, delay = 0) {
+    const outer = svgEl("g", {}, parent);
+    outer.style.transform = `translate(${x}px, ${y}px) scale(${size / 40})`;
+    const inner = svgEl("g", { class: "ink", filter: "url(#marker)" }, outer);
+    inner.style.animationDelay = `${delay}ms`;
+    inner.innerHTML = Doodles.object(name);
+    outer.pos = { x, y, s: size / 40 };
+    return outer;
+  }
+  function glide(node, x, y, s = node.pos.s, ms = 520) {
+    const from = node.style.transform, was = node.pos;
+    const to = `translate(${x}px, ${y}px) scale(${s})`;
+    const arc = `translate(${(was.x + x) / 2}px, ${Math.min(was.y, y) - 26}px) scale(${s * 1.1})`;
+    node.style.transform = to;
+    node.pos = { x, y, s };
+    node.animate([{ transform: from }, { transform: arc, offset: 0.5 }, { transform: to }],
+      { duration: ms, easing: "ease-in-out" });
+  }
+  function label(parent, x, y, str, cls = "", size = 22) {
+    const t = svgEl("text", { x, y, class: `scene-text ${cls}`, "font-size": size }, parent);
+    t.textContent = str;
+    return t;
+  }
+  // A marker stroke that draws itself.
+  function stroke(parent, d, cls = "", ms = 450, delay = 0) {
+    const p = svgEl("path", { d, class: `stroke ${cls}` }, parent);
+    const len = (p.isConnected && p.getTotalLength()) || 1000; // not on screen yet: any length longer than the path works
+    p.style.strokeDasharray = len;
+    p.style.strokeDashoffset = len;
+    p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms, delay, fill: "forwards", easing: "ease-out" });
+    return p;
+  }
+  // The finished math, written across the bottom with a check and a little burst of stars.
+  function writeResult(svg, line) {
+    const g = svgEl("g", { class: "result" }, svg);
+    const t = label(g, W / 2, H - 14, line, "result-text", 30);
+    t.classList.add("ink");
+    stroke(g, `M${W / 2 + 8 + line.length * 6.4} ${H - 26} l7 8 l14 -18`, "check", 380, 250);
+    [[-178, -6], [182, -10], [-160, -30], [168, -32]].forEach(([dx, dy], i) => {
+      const star = piece(g, "star", W / 2 + dx, H - 20 + dy, 18, 300 + i * 90);
+      star.classList.add("burst");
+    });
   }
 
-  const KINDS = {
-    brain_fact(a) {
-      if (!Object.hasOwn(BRAIN_FACTS, a.fact)) return `fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`;
-      const img = drawn(el("img", "brain-img"), 0);
-      img.src = `brain/${a.fact}.png`;
-      img.alt = BRAIN_FACTS[a.fact];
-      return { title: "🧠 Brain fact", nodes: [img] };
-    },
+  // ---- Math scenes. Each knows its own answer (solve) and how to move forward (go). ----
 
-    feelings(a) {
-      const choices = Array.isArray(a.choices) ? a.choices.slice(0, 3) : [];
-      const valid = choices.map((c) => ({ emoji: emoji(c?.emoji), label: text(c?.label, 20) })).filter((c) => c.label);
-      if (valid.length < 2) return "feelings needs 2 or 3 choices, each with an emoji and a label";
-      const row = el("div", "choices");
-      valid.forEach((c, i) => {
-        const btn = drawn(el("button", "choice"), i * 3);
-        btn.append(el("span", "choice-emoji", c.emoji), el("span", "choice-label", c.label));
-        btn.addEventListener("click", () => {
-          clear();
-          onChoice(`I feel ${c.label.toLowerCase()}.`);
-        });
-        row.append(btn);
-      });
-      return { title: text(a.title, 60) || "How does it feel?", nodes: [row, el("p", "hint", "Say it or tap it")], awaitingAnswer: true };
-    },
-
-    tiny_steps(a) {
-      const steps = (Array.isArray(a.steps) ? a.steps : []).map((s) => text(s, 60)).filter(Boolean).slice(0, 3);
-      if (!steps.length) return "tiny_steps needs 1 to 3 steps";
-      const done = int(a.done, 0, steps.length) ?? 0;
-      const list = el("ol", "steps");
-      steps.forEach((s, i) => {
-        const li = drawn(el("li", i < done ? "step done" : "step"), i * 3);
-        li.append(el("span", "box", i < done ? "✓" : ""), el("span", "", s));
-        list.append(li);
-      });
-      return { title: text(a.title, 60) || "Tiny steps", nodes: [list] };
-    },
-
+  const scenes = {
     groups(a) {
-      const groups = int(a.groups, 1, 10);
-      const per = int(a.per_group, 1, 10);
-      if (!groups || !per) return "groups needs groups (1-10) and per_group (1-10)";
-      const item = emoji(a.item);
-      const grid = el("div", "groups");
-      for (let g = 0; g < groups; g++) {
-        const row = items(per, item);
-        [...row.children].forEach((c, i) => (c.style.animationDelay = `${(g * per + i) * 45}ms`));
-        grid.append(row);
+      const g = int(a.groups, 1, 10), per = int(a.per_group, 1, 10);
+      if (!g || !per) return "groups needs groups (1-10) and per_group (1-10)";
+      const item = Doodles.objects.includes(a.item) ? a.item : "apple";
+      const svg = canvas();
+      const cell = Math.min(40, 300 / per, 236 / g);
+      const x0 = (W - per * cell) / 2 - 22, y0 = 20 + (250 - g * cell) / 2;
+      const rows = [];
+      for (let r = 0; r < g; r++) {
+        const y = y0 + r * cell;
+        const box = svgEl("rect", { x: x0 - 4, y: y + 2, width: per * cell + 8, height: cell - 4, rx: 10, class: "group-box" }, svg);
+        for (let c = 0; c < per; c++) piece(svg, item, x0 + (c + 0.5) * cell, y + cell / 2, cell * 0.82, (r * per + c) * 40);
+        const tag = label(svg, x0 + per * cell + 30, y + cell / 2 + 7, "", "count", Math.min(24, cell * 0.7));
+        rows.push({ box, tag });
       }
-      return { title: text(a.title, 60) || `${groups} groups of ${per}`, nodes: [grid] };
+      let done = 0, revealed = false;
+      return {
+        svg, maxStep: g, solve: g * per,
+        title: `${g} groups of ${per}`,
+        async go(step) {
+          // Count one group at a time; the last running total stays a "?" until the answer is earned.
+          while (done < step) {
+            const r = rows[done];
+            r.box.classList.add("counted");
+            done++;
+            r.tag.textContent = done === g && !revealed ? "?" : String(done * per);
+            r.tag.classList.add("ink");
+            await wait(STEP_MS);
+          }
+        },
+        reveal(ans) {
+          revealed = true;
+          rows[g - 1].tag.textContent = String(ans);
+          writeResult(svg, `${g} groups of ${per} = ${ans}`);
+        },
+      };
     },
 
     share(a) {
-      const total = int(a.total, 1, 30);
-      const plates = int(a.groups, 1, 6);
-      if (!total || !plates) return "share needs total (1-30) and groups (1-6 plates)";
-      const pile = items(total, emoji(a.item));
-      const row = el("div", "plates");
-      for (let p = 0; p < plates; p++) row.append(drawn(el("span", "plate"), total + p));
-      return { title: text(a.title, 60) || `Share ${total} onto ${plates} plates`, nodes: [pile, row] };
+      const total = int(a.total, 1, 30), k = int(a.groups, 1, 6);
+      if (!total || !k) return "share needs total (1-30) and groups (1-6 plates)";
+      const item = Doodles.objects.includes(a.item) ? a.item : "cookie";
+      const svg = canvas();
+      const cols = Math.min(total, 10), cell = 32;
+      const px0 = (W - cols * cell) / 2;
+      const r = Math.min(46, 360 / (k * 2.3));
+      const gap = (W - k * 2 * r) / (k + 1);
+      const plates = Array.from({ length: k }, (_, i) => {
+        const cx = gap + r + i * (2 * r + gap), cy = 214;
+        svgEl("ellipse", { cx, cy, rx: r, ry: r * 0.82, class: "plate" }, svg);
+        return { cx, cy, n: 0, tag: label(svg, cx, cy - r * 0.82 - 8, "", "count", 24) };
+      });
+      const items = Array.from({ length: total }, (_, i) =>
+        piece(svg, item, px0 + ((i % cols) + 0.5) * cell, 34 + Math.floor(i / cols) * cell, cell * 0.85, i * 40));
+      const perPlate = Math.ceil(total / k);
+      const pc = Math.ceil(Math.sqrt(perPlate)), slot = Math.min(22, (r * 1.45) / pc);
+      let done = 0;
+      return {
+        svg, maxStep: total - (total % k), solve: Math.floor(total / k),
+        title: `Share ${total} onto ${k} plates`,
+        async go(step) {
+          // One at a time onto the plates in turn, the way kids deal cards.
+          while (done < step) {
+            const p = plates[done % k], s = p.n++;
+            const x = p.cx + ((s % pc) - (pc - 1) / 2) * slot, y = p.cy + (Math.floor(s / pc) - (Math.ceil(perPlate / pc) - 1) / 2) * slot;
+            glide(items[done], x, y, (slot * 0.95) / 40);
+            done++;
+            await wait(STEP_MS);
+          }
+        },
+        reveal(ans) {
+          plates.forEach((p) => { p.tag.textContent = String(ans); p.tag.classList.add("ink"); });
+          writeResult(svg, `${total} shared by ${k} = ${ans} each`);
+        },
+      };
     },
 
     add(a) {
-      const x = int(a.a, 0, 20);
-      const y = int(a.b, 0, 20);
-      if (x === null || y === null) return "add needs a and b (0-20)";
-      const item = emoji(a.item);
-      const row = el("div", "sum");
-      const plus = drawn(el("span", "op", "+"), x);
-      const second = items(y, item);
-      [...second.children].forEach((c, i) => (c.style.animationDelay = `${(x + 1 + i) * 70}ms`));
-      row.append(items(x, item), plus, second);
-      return { title: text(a.title, 60) || `${x} and ${y} more`, nodes: [row] };
+      const x = int(a.a, 0, 20), y = int(a.b, 0, 20);
+      if (x === null || y === null || x + y === 0) return "add needs a and b (0-20)";
+      const item = Doodles.objects.includes(a.item) ? a.item : "star";
+      const svg = canvas();
+      const grid = (n, left, width) => {
+        const cols = Math.min(n, 5), cell = Math.min(34, width / Math.max(cols, 1));
+        const ox = left + (width - cols * cell) / 2;
+        return (i) => [ox + ((i % cols) + 0.5) * cell, 90 + Math.floor(i / cols) * cell, cell * 0.85];
+      };
+      const ga = grid(x, 10, 170), gb = grid(y, 220, 170);
+      const all = [];
+      for (let i = 0; i < x; i++) { const [px, py, s] = ga(i); all.push(piece(svg, item, px, py, s, i * 50)); }
+      const plus = label(svg, W / 2, 120, "+", "op", 46);
+      for (let i = 0; i < y; i++) { const [px, py, s] = gb(i); all.push(piece(svg, item, px, py, s, (x + i) * 50 + 200)); }
+      let merged = false;
+      return {
+        svg, maxStep: 1, solve: x + y,
+        title: `${x} and ${y} more`,
+        async go(step) {
+          if (step < 1 || merged) return;
+          merged = true;
+          // Slide everything into one pile so it can be counted together.
+          plus.classList.add("fade-out");
+          const n = x + y, cols = Math.min(n, 10), cell = Math.min(34, 380 / cols), ox = (W - cols * cell) / 2;
+          for (let i = 0; i < n; i++) {
+            glide(all[i], ox + ((i % cols) + 0.5) * cell, 90 + Math.floor(i / cols) * cell, (cell * 0.85) / 40, 600);
+            if (i >= x) await wait(STEP_MS / 2);
+          }
+        },
+        reveal(ans) { writeResult(svg, `${x} + ${y} = ${ans}`); },
+      };
     },
 
     take_away(a) {
-      const x = int(a.a, 1, 20);
-      const y = int(a.b, 0, 20);
+      const x = int(a.a, 1, 20), y = int(a.b, 0, 20);
       if (!x || y === null || y > x) return "take_away needs a (1-20) and b (0 to a)";
-      return { title: text(a.title, 60) || `${x} take away ${y}`, nodes: [items(x, emoji(a.item), x - y)] };
+      const item = Doodles.objects.includes(a.item) ? a.item : "balloon";
+      const svg = canvas();
+      const cols = Math.min(x, 10), cell = Math.min(36, 380 / cols), ox = (W - cols * cell) / 2;
+      const items = Array.from({ length: x }, (_, i) => {
+        const px = ox + ((i % cols) + 0.5) * cell, py = 110 + Math.floor(i / cols) * cell * 1.1;
+        return { node: piece(svg, item, px, py, cell * 0.85, i * 50), px, py, half: cell * 0.36 };
+      });
+      let done = 0;
+      return {
+        svg, maxStep: y, solve: x - y,
+        title: `${x} take away ${y}`,
+        async go(step) {
+          // Cross them out from the end, one at a time.
+          while (done < Math.min(step, y)) {
+            const it = items[x - 1 - done];
+            it.node.classList.add("gone");
+            stroke(svg, `M${it.px - it.half} ${it.py - it.half} L${it.px + it.half} ${it.py + it.half} M${it.px + it.half} ${it.py - it.half} L${it.px - it.half} ${it.py + it.half}`, "cross", 300);
+            done++;
+            await wait(STEP_MS);
+          }
+        },
+        reveal(ans) { writeResult(svg, `${x} take away ${y} = ${ans}`); },
+      };
     },
 
     number_line(a) {
-      const start = int(a.start, 0, 100);
-      const jump = int(a.jump, 1, 25);
-      const jumps = int(a.jumps, 1, 10);
+      const start = int(a.start, 0, 100), jump = int(a.jump, 1, 25), jumps = int(a.jumps, 1, 10);
       if (start === null || !jump || !jumps) return "number_line needs start (0-100), jump (1-25) and jumps (1-10)";
-      const end = start + jump * jumps;
-      const W = 400, pad = 24, span = W - pad * 2;
-      const x = (n) => pad + ((n - start) / (end - start)) * span;
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("viewBox", `0 0 ${W} 130`);
-      svg.classList.add("line-svg");
-      const add = (tag, attrs, order, label) => {
-        const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
-        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-        if (label !== undefined) n.textContent = label;
-        drawn(n, order);
-        svg.append(n);
+      const end = start + jump * jumps, pad = 30, span = W - pad * 2;
+      const xAt = (n) => pad + ((n - start) / (end - start)) * span;
+      const svg = canvas();
+      stroke(svg, `M${pad - 14} 200 L${W - pad + 14} 200`, "axis", 500);
+      for (let i = 0; i <= jumps; i++) stroke(svg, `M${xAt(start + i * jump)} 190 L${xAt(start + i * jump)} 210`, "axis", 200, 300 + i * 60);
+      label(svg, xAt(start), 240, String(start), "ink", 24);
+      const landing = label(svg, xAt(end), 240, "", "count", 26);
+      const hopper = piece(svg, "ball", xAt(start), 180, 22, 400);
+      let done = 0, revealed = false;
+      return {
+        svg, maxStep: jumps, solve: end,
+        title: `Start at ${start}, ${jumps} hop${jumps > 1 ? "s" : ""} of ${jump}`,
+        async go(step) {
+          // Hop, land, say the number; the final landing stays a "?" until the answer is earned.
+          while (done < step) {
+            const x1 = xAt(start + done * jump), x2 = xAt(start + (done + 1) * jump);
+            stroke(svg, `M${x1} 194 Q${(x1 + x2) / 2} ${150 - Math.min(30, jumps * 2)} ${x2} 194`, "hop", 450);
+            label(svg, (x1 + x2) / 2, 140 - Math.min(30, jumps * 2), `+${jump}`, "hop-label ink", 18);
+            glide(hopper, x2, 180, hopper.pos.s, 450);
+            done++;
+            if (done < jumps) label(svg, x2, 240, String(start + done * jump), "ink", 20);
+            else if (!revealed) { landing.textContent = "?"; landing.classList.add("ink"); }
+            await wait(STEP_MS);
+          }
+        },
+        reveal(ans) {
+          revealed = true;
+          landing.textContent = String(ans);
+          writeResult(svg, start === 0 ? `${jumps} hops of ${jump} = ${ans}` : `${start} + ${jump * jumps} = ${ans}`);
+        },
       };
-      add("line", { x1: pad - 10, y1: 90, x2: W - pad + 10, y2: 90, class: "axis" }, 0);
-      for (let i = 0; i <= jumps; i++) {
-        const n = start + i * jump;
-        add("line", { x1: x(n), y1: 82, x2: x(n), y2: 98, class: "tick" }, 1);
-        // Only the start is labeled; the landing spot is the child's to find.
-        if (i === 0) add("text", { x: x(n), y: 122, class: "tick-label" }, 1, String(n));
-        if (i === jumps) add("text", { x: x(n), y: 122, class: "tick-label mystery" }, jumps * 3 + 2, "?");
-      }
-      for (let i = 0; i < jumps; i++) {
-        const a1 = x(start + i * jump), a2 = x(start + (i + 1) * jump);
-        add("path", { d: `M${a1} 86 Q${(a1 + a2) / 2} ${40 - Math.min(20, jumps)} ${a2} 86`, class: "hop" }, i * 3 + 2);
-        add("text", { x: (a1 + a2) / 2, y: 44, class: "hop-label" }, i * 3 + 3, `+${jump}`);
-      }
-      return { title: text(a.title, 60) || `Start at ${start}, hop ${jumps} times`, nodes: [svg] };
     },
 
     fraction(a) {
-      const parts = int(a.parts, 2, 12);
-      const shaded = int(a.shaded, 0, 12);
+      const parts = int(a.parts, 2, 12), shaded = int(a.shaded, 0, 12);
       if (!parts || shaded === null || shaded > parts) return "fraction needs parts (2-12) and shaded (0 to parts)";
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("viewBox", "0 0 200 200");
-      svg.classList.add("pizza");
-      for (let i = 0; i < parts; i++) {
+      const svg = canvas();
+      const cx = W / 2, cy = 130, r = 100;
+      const p = (t) => `${cx + r * Math.cos(t)} ${cy + r * Math.sin(t)}`;
+      const slices = Array.from({ length: parts }, (_, i) => {
         const t0 = (i / parts) * 2 * Math.PI - Math.PI / 2, t1 = ((i + 1) / parts) * 2 * Math.PI - Math.PI / 2;
-        const p = (t) => `${100 + 86 * Math.cos(t)} ${100 + 86 * Math.sin(t)}`;
-        const slice = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        slice.setAttribute("d", `M100 100 L${p(t0)} A86 86 0 ${t1 - t0 > Math.PI ? 1 : 0} 1 ${p(t1)} Z`);
-        slice.setAttribute("class", i < shaded ? "slice shaded" : "slice");
-        svg.append(drawn(slice, i * 2));
-      }
-      return { title: text(a.title, 60) || `${shaded} of ${parts} slices`, nodes: [svg] };
+        const s = svgEl("path", { d: `M${cx} ${cy} L${p(t0)} A${r} ${r} 0 0 1 ${p(t1)} Z`, class: "slice ink" }, svg);
+        s.style.animationDelay = `${i * 60}ms`;
+        return s;
+      });
+      let done = 0;
+      return {
+        svg, maxStep: shaded, solve: `${shaded}/${parts}`, defaultStep: shaded,
+        title: `A pizza cut into ${parts} slices`,
+        async go(step) {
+          while (done < Math.min(step, shaded)) {
+            slices[done++].classList.add("shaded");
+            await wait(STEP_MS / 1.5);
+          }
+        },
+        reveal() { writeResult(svg, `${shaded} out of ${parts} slices = ${shaded}/${parts}`); },
+      };
     },
 
     word_chunks(a) {
       const chunks = (Array.isArray(a.chunks) ? a.chunks : []).map((c) => text(c, 12)).filter(Boolean).slice(0, 6);
       if (!chunks.length) return "word_chunks needs 1 to 6 chunks";
-      const row = el("div", "chunks");
-      chunks.forEach((c, i) => {
-        if (i) row.append(drawn(el("span", "dot", "·"), i * 4 - 1));
-        row.append(drawn(el("span", "chunk", c), i * 4));
+      const svg = canvas();
+      const size = Math.min(52, 330 / chunks.join("").length * 1.7);
+      const widths = chunks.map((c) => c.length * size * 0.5 + 24);
+      const total = widths.reduce((s, w) => s + w, 0) + (chunks.length - 1) * 18;
+      let x = (W - total) / 2;
+      const tiles = chunks.map((c, i) => {
+        const w = widths[i];
+        const box = svgEl("rect", { x, y: 90, width: w, height: size + 22, rx: 12, class: "chunk-box ink" }, svg);
+        box.style.animationDelay = `${i * 200}ms`;
+        const t = label(svg, x + w / 2, 90 + size + 4, c, "chunk-text ink", size);
+        t.style.animationDelay = `${i * 200}ms`;
+        const tile = { box, x, w };
+        x += w + 18;
+        return tile;
       });
-      return { title: text(a.title, 60) || "Say it in pieces", nodes: [row] };
+      let done = 0;
+      return {
+        svg, maxStep: chunks.length, solve: chunks.join(""),
+        title: "Say it in pieces",
+        async go(step) {
+          // Sound it out: each chunk lights up and gets underlined as you say it.
+          while (done < step) {
+            const t = tiles[done++];
+            t.box.classList.add("said");
+            stroke(svg, `M${t.x + 6} ${130 + size} L${t.x + t.w - 6} ${130 + size}`, "underline", 350);
+            await wait(STEP_MS);
+          }
+        },
+        reveal(ans) { writeResult(svg, `${chunks.join(" · ")} = ${ans}`); },
+      };
     },
   };
 
-  function show({ title: heading, nodes }) {
+  const sameNumber = (ans, solve) => {
+    if (typeof solve === "number") return Number(String(ans).trim()) === solve;
+    if (/^\d+\/\d+$/.test(solve)) {
+      const m = String(ans).match(/(\d+)\s*(?:\/|out of)\s*(\d+)/i);
+      return Boolean(m) && `${m[1]}/${m[2]}` === solve;
+    }
+    return String(ans).toLowerCase().replace(/[^a-z]/g, "") === String(solve).toLowerCase().replace(/[^a-z]/g, "");
+  };
+
+  // ---- Non-math cards ----
+
+  function feelings(a) {
+    const valid = (Array.isArray(a.choices) ? a.choices.slice(0, 3) : [])
+      .map((c) => ({ feeling: Doodles.feelings.includes(c?.feeling) ? c.feeling : null, label: text(c?.label, 20) }))
+      .filter((c) => c.feeling && c.label);
+    if (valid.length < 2) return `feelings needs 2 or 3 choices, each with a feeling (${Doodles.feelings.join(", ")}) and a label`;
+    const row = el("div", "choices");
+    const buttons = valid.map((c, i) => {
+      const btn = el("button", "choice ink");
+      btn.style.animationDelay = `${i * 180}ms`;
+      btn.innerHTML = Doodles.svg(Doodles.feeling(c.feeling), 96);
+      btn.append(el("span", "choice-label", c.label));
+      btn.addEventListener("click", () => {
+        if (pick(i)) onChoice(`I feel ${c.label.toLowerCase()}.`);
+      });
+      row.append(btn);
+      return btn;
+    });
+    let picked = false;
+    // Circle the choice in marker and fade the rest, so the child sees their answer land.
+    function pick(i) {
+      if (picked) return false;
+      picked = true;
+      buttons.forEach((b, j) => b.classList.add(j === i ? "picked" : "faded"));
+      const ring = document.createElementNS(NS, "svg");
+      ring.setAttribute("viewBox", "0 0 100 100");
+      ring.setAttribute("preserveAspectRatio", "none");
+      ring.classList.add("ring");
+      stroke(ring, "M50 4 C 82 2 98 26 96 52 C 94 82 70 97 46 96 C 18 95 3 74 4 48 C 5 22 24 5 54 6", "ring-stroke", 520);
+      buttons[i].append(ring);
+      return true;
+    }
+    return {
+      title: text(a.title, 60) || "How does it feel?",
+      nodes: [row, el("p", "hint", "Say it or tap it")],
+      // A spoken answer counts as much as a tap: match it to a choice's word.
+      heard(said) {
+        const words = said.toLowerCase();
+        const esc = (w) => w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const i = valid.findIndex((c) => new RegExp(`\\b(${esc(c.label)}|${c.feeling})\\b`).test(words));
+        if (i >= 0) pick(i);
+      },
+    };
+  }
+
+  function tinySteps(a) {
+    const steps = (Array.isArray(a.steps) ? a.steps : []).map((s) => text(s, 60)).filter(Boolean).slice(0, 3);
+    if (!steps.length) return "tiny_steps needs 1 to 3 steps";
+    const list = el("ol", "steps");
+    const rows = steps.map((s, i) => {
+      const li = el("li", "step ink");
+      li.style.animationDelay = `${i * 220}ms`;
+      const box = document.createElementNS(NS, "svg");
+      box.setAttribute("viewBox", "0 0 30 30");
+      box.classList.add("box");
+      svgEl("rect", { x: 3, y: 3, width: 24, height: 24, rx: 5, class: "box-outline" }, box);
+      li.append(box, el("span", "", s));
+      list.append(li);
+      return { li, box };
+    });
+    let done = 0;
+    return {
+      key: JSON.stringify(steps),
+      title: text(a.title, 60) || "Tiny steps",
+      nodes: [list],
+      async go(n) {
+        while (done < Math.min(n, steps.length)) {
+          const r = rows[done++];
+          stroke(r.box, "M8 15 L13 21 L23 8", "check", 350);
+          r.li.classList.add("done");
+          await wait(STEP_MS / 1.5);
+        }
+      },
+    };
+  }
+
+  function brainFact(a) {
+    if (!Object.hasOwn(BRAIN_FACTS, a.fact)) return `fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`;
+    const img = el("img", "brain-img ink");
+    img.src = `brain/${a.fact}.png`;
+    img.alt = BRAIN_FACTS[a.fact];
+    return { title: "", nodes: [img] }; // the picture carries its own heading
+  }
+
+  // ---- Drawing and updating ----
+
+  function show(heading, nodes) {
     title.textContent = heading;
     body.replaceChildren(...nodes);
     board.classList.remove("blank", "board-in");
@@ -204,30 +437,75 @@ const PawsBoard = (() => {
   }
 
   function clear() {
-    awaitingAnswer = false;
+    current = null;
     board.classList.add("blank");
     title.textContent = "";
-    body.replaceChildren(el("p", "board-empty", "Paws draws here ✏️"));
+    body.replaceChildren(el("p", "board-empty", "Paws draws here"));
   }
+
+  const CORE = {
+    groups: ["groups", "per_group", "item"], share: ["total", "groups", "item"], add: ["a", "b", "item"],
+    take_away: ["a", "b", "item"], number_line: ["start", "jump", "jumps"], fraction: ["parts", "shaded"], word_chunks: ["chunks"],
+  };
 
   // Returns null when drawn, or an error string the page sends back as the tool result.
   function draw(args) {
-    if (args.kind === "clear") {
-      clear();
+    const kind = args.kind;
+    if (kind === "clear") { clear(); return null; }
+
+    if (kind === "feelings" || kind === "brain_fact") {
+      const card = kind === "feelings" ? feelings(args) : brainFact(args);
+      if (typeof card === "string") return card;
+      current = { kind, card };
+      show(card.title, card.nodes);
       return null;
     }
-    const make = Object.hasOwn(KINDS, args.kind) ? KINDS[args.kind] : null;
-    if (!make) return `kind must be one of: ${[...Object.keys(KINDS), "clear"].join(", ")}`;
-    const result = make(args);
-    if (typeof result === "string") return result;
-    show(result);
-    awaitingAnswer = Boolean(result.awaitingAnswer);
+
+    if (kind === "tiny_steps") {
+      const card = tinySteps(args);
+      if (typeof card === "string") return card;
+      if (current?.kind !== kind || current.key !== card.key) {
+        current = { kind, key: card.key, card };
+        show(card.title, card.nodes);
+      }
+      current.card.go(int(args.done, 0, 3) ?? 0);
+      return null;
+    }
+
+    if (!Object.hasOwn(scenes, kind)) return `kind must be one of: ${[...Object.keys(scenes), "feelings", "tiny_steps", "brain_fact", "clear"].join(", ")}`;
+
+    // Same picture again means "keep going", so animate forward instead of redrawing.
+    const key = kind + JSON.stringify(CORE[kind].map((k) => args[k]));
+    if (current?.key !== key) {
+      const scene = scenes[kind](args);
+      if (typeof scene === "string") return scene;
+      current = { kind, key, scene, revealed: false };
+      const svg = scene.svg;
+      show(text(args.title, 60) || scene.title, [svg]);
+      if (scene.defaultStep && args.step === undefined) scene.go(scene.defaultStep);
+    }
+    const { scene } = current;
+
+    if (args.answer !== undefined && args.answer !== null && args.answer !== "") {
+      if (!sameNumber(args.answer, scene.solve)) {
+        return "That is not the answer to this picture, so nothing was written. Only send answer after the child says the right one.";
+      }
+      if (!current.revealed) {
+        current.revealed = true;
+        // Finish the work on screen first, then write what we arrived at.
+        scene.go(scene.maxStep).then(() => scene.reveal(String(args.answer).trim()));
+      }
+      return null;
+    }
+
+    const step = Number.isInteger(args.step) ? Math.max(0, Math.min(args.step, scene.maxStep)) : 0;
+    scene.go(step);
     return null;
   }
 
-  // A question card is answered by voice as often as by tap; either way it goes away.
-  function childSpoke() {
-    if (awaitingAnswer) clear();
+  // Whatever the child just said, out loud or by tapping a cue.
+  function childSpoke(said) {
+    if (current?.kind === "feelings" && typeof said === "string") current.card.heard(said);
   }
 
   clear();

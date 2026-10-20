@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source for the brain-fact pictures Paws shows on Magic Canvas. art/render.mjs screenshots each .card to web/brain/<id>.png. -->
+<!-- Source for the brain-fact pictures Paws draws on its whiteboard (draw_on_board kind=brain_fact). art/render.mjs screenshots each .card to web/brain/<id>.png. -->
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
   .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: 40px; }
   .cap { font: 800 40px/1.25 Nunito, sans-serif; text-align: center; background: #fff; border-radius: 28px; padding: 22px 30px; box-shadow: 0 6px 0 var(--soft); }
   .cap b { color: var(--brand); }
-  .e { font-size: 120px; line-height: 1; }
+  .e { line-height: 0; display: flex; justify-content: center; gap: 6px; }
   .lbl { font: 600 34px Fredoka, sans-serif; color: var(--dim); text-align: center; margin-top: 10px; }
   .col { display: flex; flex-direction: column; align-items: center; }
   .arrow { font: 700 90px Fredoka, sans-serif; color: var(--brand); }
@@ -25,8 +25,8 @@
   <div class="tag">Brain fact</div>
   <h1>The want-to splash</h1>
   <div class="art" style="flex-direction:column; gap: 26px;">
-    <div class="row"><div class="col" style="width:240px"><div class="e">🎮</div><div class="lbl">Fun stuff</div></div><div class="arrow">→</div><div class="e" style="font-size:130px; width:450px; text-align:center; white-space:nowrap">💦💦💦</div><div class="lbl" style="width:200px">BIG splash</div></div>
-    <div class="row"><div class="col" style="width:240px"><div class="e">📄</div><div class="lbl">Boring stuff</div></div><div class="arrow">→</div><div class="e" style="font-size:60px; width:450px; text-align:center">💧</div><div class="lbl" style="width:200px">tiny drip</div></div>
+    <div class="row"><div class="col" style="width:240px"><div class="e" data-art="controller" data-size="120" data-count="1"></div><div class="lbl">Fun stuff</div></div><div class="arrow">→</div><div class="e" style="width:450px; text-align:center; white-space:nowrap" data-art="drop" data-size="130" data-count="3"></div><div class="lbl" style="width:200px">BIG splash</div></div>
+    <div class="row"><div class="col" style="width:240px"><div class="e" data-art="paper" data-size="120" data-count="1"></div><div class="lbl">Boring stuff</div></div><div class="arrow">→</div><div class="e" style="width:450px; text-align:center" data-art="drop" data-size="60" data-count="1"></div><div class="lbl" style="width:200px">tiny drip</div></div>
   </div>
   <div class="cap">Boring stuff needs a trick. <b>Tiny steps add extra splashes!</b></div>
 </div>
@@ -36,7 +36,7 @@
   <h1>Your brain's sticky notes</h1>
   <div class="art">
     <div style="position:relative; width:700px; height:440px;">
-      <div class="e" style="font-size:300px; position:absolute; left:190px; top:40px;">🧠</div>
+      <div class="e" style="position:absolute; left:190px; top:40px;" data-art="brain" data-size="300" data-count="1"></div>
       <div class="note" style="position:absolute; left:40px; top:30px; transform:rotate(-8deg)">Step 1</div>
       <div class="note" style="position:absolute; left:520px; top:20px; transform:rotate(7deg)">Step 2</div>
       <div class="note" style="position:absolute; left:500px; top:250px; transform:rotate(-5deg)">Step 3</div>
@@ -56,8 +56,8 @@
       <path d="M0 420 L120 420 C220 420 250 120 360 110 L1000 110" fill="none" stroke="#2f9e6f" stroke-width="10" stroke-linecap="round"/>
       <text x="150" y="300" font-family="Fredoka" font-weight="700" font-size="40" fill="#e8792b" transform="rotate(-58 150 300)">big hill!</text>
       <text x="520" y="190" font-family="Fredoka" font-weight="600" font-size="40" fill="#7a6a5c">then it gets easier...</text>
-      <text x="20" y="400" font-size="110">🚲</text>
-      <text x="880" y="100" font-size="100">🏁</text>
+      <g data-art-g="bike" transform="translate(75 352) scale(2.6)"></g>
+      <g data-art-g="flag" transform="translate(925 58) scale(2.4)"></g>
     </svg>
   </div>
   <div class="cap">For busy brains, starting is the big hill. <b>Once you get going, it gets easier!</b></div>
@@ -67,12 +67,12 @@
   <div class="tag">Brain fact</div>
   <h1>The brain boss is still growing</h1>
   <div class="art">
-    <div class="col"><div class="e" style="font-size:230px">🧠</div><div class="lbl">The front part plans<br>and starts things</div></div>
+    <div class="col"><div class="e" data-art="brain" data-size="230" data-count="1"></div><div class="lbl">The front part plans<br>and starts things</div></div>
     <div class="arrow">→</div>
     <div class="row" style="gap:20px; align-items:flex-end">
-      <div class="col"><div class="e" style="font-size:80px">🌱</div><div class="lbl">now</div></div>
-      <div class="col"><div class="e" style="font-size:120px">🌿</div><div class="lbl">next year</div></div>
-      <div class="col"><div class="e" style="font-size:170px">🌳</div><div class="lbl">later</div></div>
+      <div class="col"><div class="e" data-art="sprout" data-size="80" data-count="1"></div><div class="lbl">now</div></div>
+      <div class="col"><div class="e" data-art="plant" data-size="120" data-count="1"></div><div class="lbl">next year</div></div>
+      <div class="col"><div class="e" data-art="tree" data-size="170" data-count="1"></div><div class="lbl">later</div></div>
     </div>
   </div>
   <div class="cap">In lots of busy brains the boss takes a little longer, <b>and it keeps growing every year.</b></div>
@@ -82,11 +82,11 @@
   <div class="tag">Brain fact</div>
   <h1>Wiggle to wake up</h1>
   <div class="art">
-    <div class="col"><div class="e" style="font-size:190px">🤸</div><div class="lbl">jump break</div></div>
+    <div class="col"><div class="e" data-art="kid" data-size="190" data-count="1"></div><div class="lbl">jump break</div></div>
     <div class="arrow">→</div>
-    <div class="col"><div class="e" style="font-size:190px">⚡</div><div class="lbl">wake-up zap</div></div>
+    <div class="col"><div class="e" data-art="zap" data-size="190" data-count="1"></div><div class="lbl">wake-up zap</div></div>
     <div class="arrow">→</div>
-    <div class="col"><div class="e" style="font-size:190px">🧠</div><div class="lbl">ready to go</div></div>
+    <div class="col"><div class="e" data-art="brain" data-size="190" data-count="1"></div><div class="lbl">ready to go</div></div>
   </div>
   <div class="cap">Moving your body can wake your brain up. <b>A quick jump break helps you focus after!</b></div>
 </div>
@@ -95,9 +95,9 @@
   <div class="tag">Brain fact</div>
   <h1>Say it to shrink it</h1>
   <div class="art">
-    <div class="col"><div class="e" style="font-size:250px">😠</div><div class="lbl">big feeling</div></div>
+    <div class="col"><div class="e" data-art="mad" data-size="250" data-count="1"></div><div class="lbl">big feeling</div></div>
     <div class="col" style="gap:14px"><div style="background:#fff; border-radius:40px; padding:26px 38px; font:700 54px Fredoka; box-shadow:0 6px 0 var(--soft)">"I'm grumpy!"</div><div class="arrow">→</div></div>
-    <div class="col"><div class="e" style="font-size:110px">😠</div><div class="lbl">smaller</div></div>
+    <div class="col"><div class="e" data-art="mad" data-size="110" data-count="1"></div><div class="lbl">smaller</div></div>
   </div>
   <div class="cap">Saying a feeling out loud <b>helps your brain calm down a little.</b></div>
 </div>
@@ -106,9 +106,9 @@
   <div class="tag">Brain fact</div>
   <h1>Brain trails</h1>
   <div class="art" style="gap:30px">
-    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><text x="20" y="80" font-size="60">🌾🌾🌾🌾</text><text x="20" y="300" font-size="60">🌾🌾🌾🌾</text><path d="M150 320 C120 240 190 160 150 20" stroke="#b08a5a" stroke-width="6" stroke-dasharray="4 26" fill="none" stroke-linecap="round"/></svg><div class="lbl">1st time</div></div>
-    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><text x="20" y="80" font-size="60">🌾🌾🌾🌾</text><text x="20" y="300" font-size="60">🌾🌾🌾🌾</text><path d="M150 320 C120 240 190 160 150 20" stroke="#c9a473" stroke-width="22" stroke-dasharray="30 12" fill="none" stroke-linecap="round"/></svg><div class="lbl">10th time</div></div>
-    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><text x="20" y="80" font-size="60">🌾🌾🌾🌾</text><text x="20" y="300" font-size="60">🌾🌾🌾🌾</text><path d="M150 320 C120 240 190 160 150 20" stroke="#d9b98c" stroke-width="54" fill="none" stroke-linecap="round"/><text x="118" y="190" font-size="56">👣</text></svg><div class="lbl">50th time</div></div>
+    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><g data-art-g="grass" transform="translate(50 52) scale(1.5)"></g><g data-art-g="grass" transform="translate(250 52) scale(1.5)"></g><g data-art-g="grass" transform="translate(50 290) scale(1.5)"></g><g data-art-g="grass" transform="translate(250 290) scale(1.5)"></g><path d="M150 320 C120 240 190 160 150 20" stroke="#b08a5a" stroke-width="6" stroke-dasharray="4 26" fill="none" stroke-linecap="round"/></svg><div class="lbl">1st time</div></div>
+    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><g data-art-g="grass" transform="translate(50 52) scale(1.5)"></g><g data-art-g="grass" transform="translate(250 52) scale(1.5)"></g><g data-art-g="grass" transform="translate(50 290) scale(1.5)"></g><g data-art-g="grass" transform="translate(250 290) scale(1.5)"></g><path d="M150 320 C120 240 190 160 150 20" stroke="#c9a473" stroke-width="22" stroke-dasharray="30 12" fill="none" stroke-linecap="round"/></svg><div class="lbl">10th time</div></div>
+    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><g data-art-g="grass" transform="translate(50 52) scale(1.5)"></g><g data-art-g="grass" transform="translate(250 52) scale(1.5)"></g><g data-art-g="grass" transform="translate(50 290) scale(1.5)"></g><g data-art-g="grass" transform="translate(250 290) scale(1.5)"></g><path d="M150 320 C120 240 190 160 150 20" stroke="#d9b98c" stroke-width="54" fill="none" stroke-linecap="round"/><g data-art-g="feet" transform="translate(150 165) scale(1.5)"></g></svg><div class="lbl">50th time</div></div>
   </div>
   <div class="cap">Do it the same way again and again, and <b>your brain does it almost by itself.</b></div>
 </div>
@@ -117,9 +117,53 @@
   <div class="tag">Brain fact</div>
   <h1>What busy brains are great at</h1>
   <div class="art">
-    <div class="col"><div class="e" style="font-size:170px">🔍</div><div class="lbl">super curious</div></div>
-    <div class="col"><div class="e" style="font-size:170px">🚀</div><div class="lbl">big excitement</div></div>
-    <div class="col"><div class="e" style="font-size:170px">💡</div><div class="lbl">cool ideas</div></div>
+    <div class="col"><div class="e" data-art="magnifier" data-size="170" data-count="1"></div><div class="lbl">super curious</div></div>
+    <div class="col"><div class="e" data-art="rocket" data-size="170" data-count="1"></div><div class="lbl">big excitement</div></div>
+    <div class="col"><div class="e" data-art="bulb" data-size="170" data-count="1"></div><div class="lbl">cool ideas</div></div>
   </div>
   <div class="cap">Let's use that! <b>We can make boring stuff a little more exciting.</b></div>
 </div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8"/>
+  </filter>
+</defs></svg>
+<script src="../web/doodles.js"></script>
+<script>
+  // Art-only marker doodles, same 44x44 box and line as web/doodles.js.
+  const L = 'stroke="#2b3440" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  const S = (d, c = "#2b3440", w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ART = {
+    brain: `<path d="M-4 -16 C -12 -18 -19 -12 -18 -5 C -22 -2 -21 6 -16 9 C -16 15 -9 18 -4 15 C 0 18 6 18 9 14 C 15 15 20 10 18 4 C 22 0 21 -8 16 -10 C 15 -16 8 -19 3 -15 C 1 -17 -2 -17 -4 -16 Z" fill="#f7a8c4" ${L}/>` +
+      S("M-1 -14 C -3 -8 2 -4 -1 2 C -3 7 1 11 0 15", "#c2607f", 1.8) + S("M-14 -4 C -9 -6 -7 -1 -10 3", "#c2607f", 1.8) + S("M8 -12 C 6 -7 11 -5 13 -1", "#c2607f", 1.8) + S("M6 4 C 10 3 13 7 11 10", "#c2607f", 1.8),
+    controller: `<path d="M-14 -7 H14 C 20 -7 22 2 20 9 C 18 15 12 14 9 9 H-9 C -12 14 -18 15 -20 9 C -22 2 -20 -7 -14 -7 Z" fill="#5d6b7a" ${L}/>` +
+      S("M-14 1 H-6 M-10 -3 V5", "#ffffff", 2.6) + `<circle cx="9" cy="-1" r="2.4" fill="#ef5b45"/><circle cx="14" cy="3" r="2.4" fill="#ffcc33"/>`,
+    paper: `<path d="M-12 -18 H6 L13 -11 V18 H-12 Z" fill="#ffffff" ${L}/>` + S("M6 -18 V-11 H13") + S("M-7 -5 H8 M-7 1 H8 M-7 7 H8 M-7 13 H3", "#b9c3cc", 2),
+    drop: `<path d="M0 -18 C 6 -8 13 -1 13 6 C 13 14 7 18 0 18 C -7 18 -13 14 -13 6 C -13 -1 -6 -8 0 -18 Z" fill="#7cc4f2" ${L}/>` + S("M-6 6 C -6 10 -4 12 -1 13", "#ffffff", 2.4),
+    bike: `<circle cx="-11" cy="8" r="8" fill="none" ${L}/><circle cx="11" cy="8" r="8" fill="none" ${L}/>` + S("M-11 8 L-3 -4 L8 -4 L11 8 M-3 -4 L1 8 L8 -4 M-6 -9 H-1 M8 -4 L6 -10 H11", "#ef5b45", 2.8),
+    flag: S("M-10 20 V-18") + `<rect x="-10" y="-18" width="24" height="16" fill="#ffffff" ${L}/>` +
+      `<rect x="-10" y="-18" width="6" height="8" fill="#2b3440"/><rect x="2" y="-18" width="6" height="8" fill="#2b3440"/><rect x="-4" y="-10" width="6" height="8" fill="#2b3440"/><rect x="8" y="-10" width="6" height="8" fill="#2b3440"/>`,
+    sprout: S("M0 18 V2", "#3f8f3a", 2.8) + `<path d="M0 4 C -10 2 -12 -8 -6 -10 C -2 -6 0 -2 0 4 Z" fill="#6cbf5a" ${L}/><path d="M0 4 C 10 2 12 -8 6 -10 C 2 -6 0 -2 0 4 Z" fill="#6cbf5a" ${L}/>`,
+    plant: S("M0 20 V-12", "#3f8f3a", 2.8) + [[-1, 8], [1, 0], [-1, -8]].map(([sx, y]) =>
+      `<path d="M0 ${y} C ${sx * 12} ${y - 2} ${sx * 14} ${y - 11} ${sx * 7} ${y - 13} C ${sx * 3} ${y - 9} 0 ${y - 5} 0 ${y} Z" fill="#6cbf5a" ${L}/>`).join("") +
+      `<path d="M0 6 C 11 4 14 -5 8 -7 C 3 -4 0 0 0 6 Z" fill="#6cbf5a" ${L}/>`,
+    tree: `<rect x="-3.5" y="4" width="7" height="16" rx="2" fill="#9b6b43" ${L}/><path d="M0 -20 C 8 -20 12 -14 11 -9 C 18 -7 18 3 11 5 C 9 10 -9 10 -11 5 C -18 3 -18 -7 -11 -9 C -12 -14 -8 -20 0 -20 Z" fill="#5fb35a" ${L}/>`,
+    kid: `<circle cx="0" cy="-14" r="5.5" fill="#ffd7b0" ${L}/>` + `<path d="M-5 -7 H5 L4 5 H-4 Z" fill="#4f9de0" ${L}/>` + S("M-4 -5 L-13 -16 M4 -5 L13 -16 M-3 5 L-11 18 M3 5 L11 18", "#2b3440", 2.8),
+    zap: `<path d="M3 -20 L-10 2 H-1 L-5 20 L11 -4 H2 Z" fill="#ffcc33" ${L}/>`,
+    magnifier: `<circle cx="-4" cy="-4" r="11" fill="#dff1fb" ${L}/>` + S("M4 4 L15 15", "#7a4b2a", 5) + S("M-10 -7 C -9 -10 -7 -11 -5 -12", "#ffffff", 2.2),
+    rocket: `<path d="M-6 4 L-12 13 L-6 10 Z M6 4 L12 13 L6 10 Z" fill="#ef5b45" ${L}/><path d="M0 -20 C 8 -12 9 0 6 10 H-6 C -9 0 -8 -12 0 -20 Z" fill="#ffffff" ${L}/>` +
+      `<circle cx="0" cy="-6" r="4" fill="#7cc4f2" ${L}/><path d="M-4 11 L0 20 L4 11 Z" fill="#ff9f43" ${L}/>`,
+    bulb: `<path d="M0 -19 C 10 -19 14 -11 14 -5 C 14 2 7 5 6 11 H-6 C -7 5 -14 2 -14 -5 C -14 -11 -10 -19 0 -19 Z" fill="#ffe066" ${L}/>` + S("M-5 14 H5 M-4 17.5 H4") + S("M-3 3 L0 -4 L3 3", "#e0a800", 2),
+    grass: S("M-8 12 C -9 4 -7 -2 -4 -8 M0 12 C 0 2 1 -4 3 -10 M8 12 C 8 6 10 0 13 -4 M-15 12 C -16 6 -15 2 -12 -2", "#4f9a48", 2.8),
+    feet: `<ellipse cx="-6" cy="4" rx="4.5" ry="7" fill="#b08a5a"/><ellipse cx="6" cy="-4" rx="4.5" ry="7" fill="#b08a5a"/>` +
+      [[-9, -5], [-6, -6], [-3, -5], [3, -13], [6, -14], [9, -13]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#b08a5a"/>`).join(""),
+    mad: Doodles.feeling("mad"),
+  };
+  document.querySelectorAll("[data-art]").forEach((n) => {
+    const one = Doodles.svg(ART[n.dataset.art], Number(n.dataset.size) * 1.15);
+    n.innerHTML = one.repeat(Number(n.dataset.count) || 1);
+  });
+  document.querySelectorAll("[data-art-g]").forEach((g) => (g.innerHTML = `<g filter="url(#marker)">${ART[g.dataset.artG]}</g>`));
+</script>

@@ -93,6 +93,8 @@ function reply(toolCallId, status, output) {
 }
 
 const stars = document.getElementById("stars");
+const STAR = Doodles.svg(Doodles.object("star"), 22);
+document.getElementById("stars-icon").innerHTML = STAR;
 const starsEmpty = document.getElementById("stars-empty");
 
 function awardStar(args, toolCallId) {
@@ -103,7 +105,7 @@ function awardStar(args, toolCallId) {
   }
   const star = document.createElement("li");
   star.className = "star";
-  star.innerHTML = '<span class="star-icon">⭐</span><span class="star-reason"></span>';
+  star.innerHTML = `<span class="star-icon">${STAR}</span><span class="star-reason"></span>`;
   star.querySelector(".star-reason").textContent = reason;
   starsEmpty.hidden = true;
   stars.append(star);
@@ -122,7 +124,7 @@ PawsBoard.onChoice((said) => embed.sendMessage(said));
 embed.addEventListener("tavus:protocol-message", (e) => {
   const { event_type, properties } = e.detail || {};
   if (event_type === "conversation.utterance" && properties?.role === "user" && typeof properties.final !== "boolean") {
-    PawsBoard.childSpoke();
+    PawsBoard.childSpoke(properties.speech);
   }
 });
 
@@ -174,7 +176,12 @@ embed.addEventListener("tavus:conversation-ended", () => {
   PawsBoard.clear();
   phone.callEnded();
 });
-cues.forEach((b) => b.addEventListener("click", () => embed.sendMessage(b.dataset.say)));
+cues.forEach((b) =>
+  b.addEventListener("click", () => {
+    embed.sendMessage(b.dataset.say);
+    PawsBoard.childSpoke(b.dataset.say);
+  })
+);
 
 // Phone clock.
 function tick() {

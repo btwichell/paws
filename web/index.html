@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="phone-open">
+<!-- Marker wobble for every doodle on the board. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8"/>
+  </filter>
+</defs></svg>
 <header class="top">
   <div class="brand"><span class="logo">🐿️</span><div><h1>Paws</h1><p>A homework and feelings buddy for kids with ADHD</p></div></div>
   <div class="settings" aria-label="Parent settings for this demo">
@@ -38,7 +45,7 @@
 
   <section class="below">
     <div class="stars" aria-live="polite">
-      <span class="stars-title">⭐ Star chart</span>
+      <span class="stars-title"><span class="stars-icon" id="stars-icon"></span> Star chart</span>
       <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Finish a tiny step to earn a star.</li></ol>
     </div>
 
@@ -83,6 +90,7 @@
 </template>
 
 <script src="https://unpkg.com/@tavus/embed@latest"></script>
+<script src="doodles.js"></script>
 <script src="board.js"></script>
 <script src="app.js"></script>
 </body>
