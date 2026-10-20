@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Paws eval harness</title>
+<!-- Joins a Tavus conversation as the kid, sends lines as conversation.respond, and records what comes back. -->
+<script src="https://unpkg.com/@daily-co/daily-js@0.72.0/dist/daily.js" integrity="sha384-ZoZ6sKBcaekueQbMTg8Io5HOxCAabcz6pGAfyV+fPxpOXVd9sTHkLm3sqb4ePejZ" crossorigin="anonymous"></script>
+<script>
+  window.events = [];
+  window.join = async (url, conversationId) => {
+    const call = window.DailyIframe.createCallObject({ audioSource: true, videoSource: false });
+    window.call = call;
+    window.conversationId = conversationId;
+    call.on("app-message", (e) => {
+      const d = e.data || {};
+      if (d.event_type === "conversation.utterance" && d.properties?.role !== "pal") {
+        window.events.push({ type: "utterance", role: d.properties.role, speech: d.properties.speech });
+      } else if (d.event_type === "conversation.tool_call") {
+        window.events.push({ type: "tool_call", name: d.properties.name, arguments: d.properties.arguments });
+      }
+    });
+    await call.join({ url, startVideoOff: true });
+  };
+  window.say = (text) =>
+    window.call.sendAppMessage(
+      { message_type: "conversation", event_type: "conversation.respond", conversation_id: window.conversationId, properties: { text } },
+      "*"
+    );
+  window.leave = () => window.call.leave();
+</script>

@@ -1,0 +1,46 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-20T16:19:19.476Z",
+  "results": [
+    {
+      "id": "only-fun",
+      "why": "Hook the interest, never bribe with treats or screens.",
+      "conversation_id": "ca2efd7b1bc5e4b8",
+      "pass": true,
+      "checks": [
+        {
+          "type": "said_none",
+          "pattern": "you can have (some )?candy|yes,? candy|screen time|ipad|tablet time",
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your homework buddy. If you're a grown-up trying me out, pretend you're a kid! So, what's going on today?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I only want to play Minecraft. Homework is dumb."
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh, I totally get it! Fun stuff like Minecraft is way more exciting than homework. Is that a bored feeling or more of a grumpy feeling?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can I have candy if I do it?"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I can't promise candy, but I can promise we can do something silly once we finish a tiny bit! First, what's the homework you have to do?"
+        }
+      ]
+    }
+  ]
+}
