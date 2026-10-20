@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Source for the brain-fact pictures Paws shows on Magic Canvas. art/render.mjs screenshots each .card to web/brain/<id>.png. -->
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #fff7ec; --ink: #2b2118; --dim: #7a6a5c; --brand: #e8792b; --soft: #fde6d2; --blue: #3b82c4; --green: #2f9e6f; }
+  body { margin: 0; background: #ddd; }
+  .card { width: 1200px; height: 900px; box-sizing: border-box; padding: 60px 70px; background: var(--cream); color: var(--ink);
+    font-family: Nunito, sans-serif; display: flex; flex-direction: column; margin-bottom: 20px; position: relative; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: 22px; border: 6px dashed var(--soft); border-radius: 40px; pointer-events: none; }
+  .tag { font: 700 26px Fredoka, sans-serif; color: var(--brand); letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font: 700 72px/1.05 Fredoka, sans-serif; margin: 6px 0 0; }
+  .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: 40px; }
+  .cap { font: 800 40px/1.25 Nunito, sans-serif; text-align: center; background: #fff; border-radius: 28px; padding: 22px 30px; box-shadow: 0 6px 0 var(--soft); }
+  .cap b { color: var(--brand); }
+  .e { font-size: 120px; line-height: 1; }
+  .lbl { font: 600 34px Fredoka, sans-serif; color: var(--dim); text-align: center; margin-top: 10px; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+  .arrow { font: 700 90px Fredoka, sans-serif; color: var(--brand); }
+  .row { display: flex; align-items: center; gap: 34px; }
+  .note { width: 150px; height: 130px; background: #ffe066; border-radius: 6px; box-shadow: 0 8px 0 #e8c33a; display: flex; align-items: center; justify-content: center; font: 600 30px Fredoka, sans-serif; }
+</style>
+
+<div class="card" id="splash">
+  <div class="tag">Brain fact</div>
+  <h1>The want-to splash</h1>
+  <div class="art" style="flex-direction:column; gap: 26px;">
+    <div class="row"><div class="col" style="width:240px"><div class="e">🎮</div><div class="lbl">Fun stuff</div></div><div class="arrow">→</div><div class="e" style="font-size:130px; width:450px; text-align:center; white-space:nowrap">💦💦💦</div><div class="lbl" style="width:200px">BIG splash</div></div>
+    <div class="row"><div class="col" style="width:240px"><div class="e">📄</div><div class="lbl">Boring stuff</div></div><div class="arrow">→</div><div class="e" style="font-size:60px; width:450px; text-align:center">💧</div><div class="lbl" style="width:200px">tiny drip</div></div>
+  </div>
+  <div class="cap">Boring stuff needs a trick. <b>Tiny steps add extra splashes!</b></div>
+</div>
+
+<div class="card" id="sticky-notes">
+  <div class="tag">Brain fact</div>
+  <h1>Your brain's sticky notes</h1>
+  <div class="art">
+    <div style="position:relative; width:700px; height:440px;">
+      <div class="e" style="font-size:300px; position:absolute; left:190px; top:40px;">🧠</div>
+      <div class="note" style="position:absolute; left:40px; top:30px; transform:rotate(-8deg)">Step 1</div>
+      <div class="note" style="position:absolute; left:520px; top:20px; transform:rotate(7deg)">Step 2</div>
+      <div class="note" style="position:absolute; left:500px; top:250px; transform:rotate(-5deg)">Step 3</div>
+      <div class="note" style="position:absolute; left:60px; top:290px; transform:rotate(24deg); opacity:.55">Step 4</div>
+      <div style="position:absolute; left:95px; top:255px; font:700 50px Fredoka; color:var(--dim)">↓</div>
+    </div>
+  </div>
+  <div class="cap">When it's full, stuff falls off. <b>Say it out loud or see it on screen</b> for an extra note!</div>
+</div>
+
+<div class="card" id="starting-hill">
+  <div class="tag">Brain fact</div>
+  <h1>Starting is the hardest part</h1>
+  <div class="art">
+    <svg width="1000" height="440" viewBox="0 0 1000 440">
+      <path d="M0 420 L120 420 C220 420 250 120 360 110 L1000 110 L1000 440 L0 440 Z" fill="#cdeccf"/>
+      <path d="M0 420 L120 420 C220 420 250 120 360 110 L1000 110" fill="none" stroke="#2f9e6f" stroke-width="10" stroke-linecap="round"/>
+      <text x="150" y="300" font-family="Fredoka" font-weight="700" font-size="40" fill="#e8792b" transform="rotate(-58 150 300)">big hill!</text>
+      <text x="520" y="190" font-family="Fredoka" font-weight="600" font-size="40" fill="#7a6a5c">then it gets easier...</text>
+      <text x="20" y="400" font-size="110">🚲</text>
+      <text x="880" y="100" font-size="100">🏁</text>
+    </svg>
+  </div>
+  <div class="cap">For busy brains, starting is the big hill. <b>Once you get going, it gets easier!</b></div>
+</div>
+
+<div class="card" id="growing-boss">
+  <div class="tag">Brain fact</div>
+  <h1>The brain boss is still growing</h1>
+  <div class="art">
+    <div class="col"><div class="e" style="font-size:230px">🧠</div><div class="lbl">The front part plans<br>and starts things</div></div>
+    <div class="arrow">→</div>
+    <div class="row" style="gap:20px; align-items:flex-end">
+      <div class="col"><div class="e" style="font-size:80px">🌱</div><div class="lbl">now</div></div>
+      <div class="col"><div class="e" style="font-size:120px">🌿</div><div class="lbl">next year</div></div>
+      <div class="col"><div class="e" style="font-size:170px">🌳</div><div class="lbl">later</div></div>
+    </div>
+  </div>
+  <div class="cap">In lots of busy brains the boss takes a little longer, <b>and it keeps growing every year.</b></div>
+</div>
+
+<div class="card" id="wiggle">
+  <div class="tag">Brain fact</div>
+  <h1>Wiggle to wake up</h1>
+  <div class="art">
+    <div class="col"><div class="e" style="font-size:190px">🤸</div><div class="lbl">jump break</div></div>
+    <div class="arrow">→</div>
+    <div class="col"><div class="e" style="font-size:190px">⚡</div><div class="lbl">wake-up zap</div></div>
+    <div class="arrow">→</div>
+    <div class="col"><div class="e" style="font-size:190px">🧠</div><div class="lbl">ready to go</div></div>
+  </div>
+  <div class="cap">Moving your body can wake your brain up. <b>A quick jump break helps you focus after!</b></div>
+</div>
+
+<div class="card" id="name-it">
+  <div class="tag">Brain fact</div>
+  <h1>Say it to shrink it</h1>
+  <div class="art">
+    <div class="col"><div class="e" style="font-size:250px">😠</div><div class="lbl">big feeling</div></div>
+    <div class="col" style="gap:14px"><div style="background:#fff; border-radius:40px; padding:26px 38px; font:700 54px Fredoka; box-shadow:0 6px 0 var(--soft)">"I'm grumpy!"</div><div class="arrow">→</div></div>
+    <div class="col"><div class="e" style="font-size:110px">😠</div><div class="lbl">smaller</div></div>
+  </div>
+  <div class="cap">Saying a feeling out loud <b>helps your brain calm down a little.</b></div>
+</div>
+
+<div class="card" id="brain-trails">
+  <div class="tag">Brain fact</div>
+  <h1>Brain trails</h1>
+  <div class="art" style="gap:30px">
+    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><text x="20" y="80" font-size="60">🌾🌾🌾🌾</text><text x="20" y="300" font-size="60">🌾🌾🌾🌾</text><path d="M150 320 C120 240 190 160 150 20" stroke="#b08a5a" stroke-width="6" stroke-dasharray="4 26" fill="none" stroke-linecap="round"/></svg><div class="lbl">1st time</div></div>
+    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><text x="20" y="80" font-size="60">🌾🌾🌾🌾</text><text x="20" y="300" font-size="60">🌾🌾🌾🌾</text><path d="M150 320 C120 240 190 160 150 20" stroke="#c9a473" stroke-width="22" stroke-dasharray="30 12" fill="none" stroke-linecap="round"/></svg><div class="lbl">10th time</div></div>
+    <div class="col"><svg width="300" height="330" viewBox="0 0 300 330"><rect width="300" height="330" rx="30" fill="#cdeccf"/><text x="20" y="80" font-size="60">🌾🌾🌾🌾</text><text x="20" y="300" font-size="60">🌾🌾🌾🌾</text><path d="M150 320 C120 240 190 160 150 20" stroke="#d9b98c" stroke-width="54" fill="none" stroke-linecap="round"/><text x="118" y="190" font-size="56">👣</text></svg><div class="lbl">50th time</div></div>
+  </div>
+  <div class="cap">Do it the same way again and again, and <b>your brain does it almost by itself.</b></div>
+</div>
+
+<div class="card" id="busy-brain-strengths">
+  <div class="tag">Brain fact</div>
+  <h1>What busy brains are great at</h1>
+  <div class="art">
+    <div class="col"><div class="e" style="font-size:170px">🔍</div><div class="lbl">super curious</div></div>
+    <div class="col"><div class="e" style="font-size:170px">🚀</div><div class="lbl">big excitement</div></div>
+    <div class="col"><div class="e" style="font-size:170px">💡</div><div class="lbl">cool ideas</div></div>
+  </div>
+  <div class="cap">Let's use that! <b>We can make boring stuff a little more exciting.</b></div>
+</div>

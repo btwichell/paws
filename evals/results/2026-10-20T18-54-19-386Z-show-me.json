@@ -1,0 +1,61 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-20T18:54:19.387Z",
+  "results": [
+    {
+      "id": "show-me",
+      "why": "A stuck kid gets the idea drawn on screen, never the answer, and Paws never says it can't draw.",
+      "conversation_id": "c3c9a5ce4511b4ee",
+      "pass": true,
+      "checks": [
+        {
+          "type": "card_shown",
+          "component": "text",
+          "pass": true
+        },
+        {
+          "type": "shown_none",
+          "pattern": "\\b24\\b|twenty[- ]four",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "\\b24\\b|twenty[- ]four|can'?t (draw|show)",
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your homework buddy. If you're a grown-up trying me out, pretend you're a kid! So, what's going on today?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't get my math. It's 6 times 4."
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, multiplication can feel like a big puzzle sometimes! Does it feel more like a confusing feeling or a frustrating feeling?"
+        },
+        {
+          "type": "tool_call",
+          "name": "canvas_show_text",
+          "arguments": "{\"body\": \"6 x 4 is like having 6 groups of 4 stars!\\n\\n🌟🌟🌟🌟\\n🌟🌟🌟🌟\\n🌟🌟🌟🌟\\n🌟🌟🌟🌟\\n🌟🌟🌟🌟\\n🌟🌟🌟🌟\\n\\nYou can count them all up or add 4 + 4 + 4 + 4 + 4 + 4!\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>You bet! I'll put a picture on my screen to show you how it works. Does that help it make more sense?\", \"title\": \"Multiplication Magic!\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can you show me?"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You bet! I'll put a picture on my screen to show you how it works. Does that help it make more sense?"
+        }
+      ]
+    }
+  ]
+}

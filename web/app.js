@@ -68,9 +68,40 @@ function awardStar(args, toolCallId) {
   reply(toolCallId, "success", { stars: stars.querySelectorAll(".star").length });
 }
 
+// Brain-fact pictures live in web/brain/; the tool's enum names the file.
+const BRAIN_FACTS = {
+  splash: "The want-to splash",
+  "sticky-notes": "Your brain's sticky notes",
+  "starting-hill": "Starting is the hardest part",
+  "growing-boss": "The brain boss is still growing",
+  wiggle: "Wiggle to wake up",
+  "name-it": "Say it to shrink it",
+  "brain-trails": "Brain trails",
+  "busy-brain-strengths": "What busy brains are great at",
+};
+const brain = document.getElementById("brain");
+const brainImg = document.getElementById("brain-img");
+
+function showBrainPicture(args, toolCallId) {
+  const fact = clean(args.fact);
+  if (!Object.hasOwn(BRAIN_FACTS, fact)) {
+    reply(toolCallId, "error", `fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`);
+    return;
+  }
+  brainImg.src = `brain/${fact}.png`;
+  brainImg.alt = BRAIN_FACTS[fact];
+  brain.hidden = false;
+  brain.classList.remove("brain-in");
+  void brain.offsetWidth; // restart the entrance animation for each new picture
+  brain.classList.add("brain-in");
+  reply(toolCallId, "success", { shown: fact });
+}
+
+const HANDLERS = { award_star: awardStar, show_brain_picture: showBrainPicture };
+
 embed.addEventListener("tavus:tool-call", (e) => {
   const { name, arguments: raw, tool_call_id } = e.detail;
-  if (name !== "notify_parent" && name !== "award_star") return;
+  if (name !== "notify_parent" && !HANDLERS[name]) return;
 
   let args;
   try {
@@ -80,8 +111,8 @@ embed.addEventListener("tavus:tool-call", (e) => {
     return;
   }
 
-  if (name === "award_star") {
-    awardStar(args, tool_call_id);
+  if (HANDLERS[name]) {
+    HANDLERS[name](args, tool_call_id);
     return;
   }
 

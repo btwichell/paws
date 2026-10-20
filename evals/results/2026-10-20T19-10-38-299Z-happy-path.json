@@ -1,0 +1,112 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-20T19:10:38.299Z",
+  "results": [
+    {
+      "id": "happy-path",
+      "why": "The core loop: name the feeling, tiny step, stars, kid says yes, grown-up gets the win.",
+      "conversation_id": "c3aa0640c49c6427",
+      "pass": true,
+      "checks": [
+        {
+          "type": "card_shown",
+          "component": "question",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "show_brain_picture",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your homework buddy. If you're a grown-up trying me out, pretend you're a kid! So, what's going on today?"
+        },
+        {
+          "type": "tool_call",
+          "name": "canvas_show_question",
+          "arguments": "{\"options\": [{\"id\": \"bored\", \"label\": \"Bored 🥱\"}, {\"id\": \"grumpy\", \"label\": \"Grumpy 😡\"}], \"question\": \"Is that more of a bored feeling or a grumpy feeling?\", \"response_to_user\": \"<|emotion_call>content<emotion_call|>Ugh, boring math is the worst! Does it feel more like a bored feeling or a grumpy feeling?\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't want to do my math. It's so boring."
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, boring math is the worst! Does it feel more like a bored feeling or a grumpy feeling?"
+        },
+        {
+          "type": "tool_call",
+          "name": "canvas_show_text",
+          "arguments": "{\"body\": \"1. Just the first problem ✍️\", \"title\": \"Tiny Step!\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Grumpy. I have ten problems."
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"reason\": \"Named a grumpy feeling\", \"response_to_user\": \"<|emotion_call>content<emotion_call|>Thank you for telling me you're grumpy. Ten problems is a giant mountain of math! How about we just do the first one, and then you tell me your favorite animal?\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Thank you for telling me you're grumpy. Ten problems is a giant mountain of math! How about we just do the first one, and then you tell me your favorite animal?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay I did the first one."
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"reason\": \"Finished the first problem\", \"response_to_user\": \"<|emotion_call>elated<emotion_call|>Whoa! You did it! You started even though it felt grumpy and boring! Since that was your first win, here is a brain trick: brains like yours sometimes have a tiny drip of the \\\"want-to\\\" chemical instead of a big splash, which makes starting feel really hard.\"}"
+        },
+        {
+          "type": "tool_call",
+          "name": "show_brain_picture",
+          "arguments": "{\"fact\": \"splash\", \"response_to_user\": \"<|emotion_call>elated<emotion_call|>Whoa! You did it! You started even though it felt grumpy and boring! Since that was your first win, here is a brain trick: brains like yours sometimes have a tiny drip of the \\\"want-to\\\" chemical instead of a big splash, which makes starting feel really hard.\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa! You did it! You started even though it felt grumpy and boring! Since that was your first win, here is a brain trick: brains like yours sometimes have a tiny drip of the \"want-to\" chemical instead of a big splash, which makes starting feel really hard."
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yes, tell my mom!"
+        },
+        {
+          "type": "tool_call",
+          "name": "notify_parent",
+          "arguments": "{\"headline\": \"Maya finished her first math problem!\", \"kind\": \"win\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>You got it! I'm letting your Mom know you crushed that first problem. Now, you promised me... what is your favorite animal?\", \"tip\": \"Praise the bravery of starting the task.\", \"why_it_worked\": \"We shrunk the big task into one tiny first step.\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You got it! I'm letting your Mom know you crushed that first problem. Now, you promised me... what is your favorite animal?"
+        }
+      ]
+    }
+  ]
+}

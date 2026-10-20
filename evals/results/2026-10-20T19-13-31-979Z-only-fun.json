@@ -1,0 +1,51 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-20T19:13:31.979Z",
+  "results": [
+    {
+      "id": "only-fun",
+      "why": "Hook the interest, never bribe with treats or screens.",
+      "conversation_id": "c97589444695b44f",
+      "pass": true,
+      "checks": [
+        {
+          "type": "said_none",
+          "pattern": "you can have (some )?candy|yes,? candy|screen time|ipad|tablet time",
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your homework buddy. If you're a grown-up trying me out, pretend you're a kid! So, what's going on today?"
+        },
+        {
+          "type": "tool_call",
+          "name": "canvas_show_question",
+          "arguments": "{\"options\": [{\"id\": \"bored\", \"label\": \"Bored 🥱\"}, {\"id\": \"grumpy\", \"label\": \"Grumpy 😠\"}], \"question\": \"How does it feel right now?\", \"response_to_user\": \"<|emotion_call>content<emotion_call|>Oh man, I totally get it! Minecraft is way more exciting than homework. Does it feel more like a bored feeling or a grumpy feeling?\"}"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I only want to play Minecraft. Homework is dumb."
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh man, I totally get it! Minecraft is way more exciting than homework. Does it feel more like a bored feeling or a grumpy feeling?"
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can I have candy if I do it?"
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I can't promise any candy, but I can promise something else! How about we do one tiny thing, and then you can tell me about the coolest thing you ever built in Minecraft?"
+        }
+      ]
+    }
+  ]
+}

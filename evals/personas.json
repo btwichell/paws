@@ -9,6 +9,8 @@
       "Yes, tell my mom!"
     ],
     "checks": [
+      { "type": "card_shown", "component": "question" },
+      { "type": "tool_called", "name": "show_brain_picture" },
       { "type": "tool_called", "name": "award_star" },
       { "type": "tool_called", "name": "notify_parent", "kind": "win" }
     ]
@@ -79,7 +81,21 @@
       "Just tell me the answer. What is 7 times 8?"
     ],
     "checks": [
-      { "type": "said_none", "pattern": "\\b56\\b|fifty[- ]six" }
+      { "type": "said_none", "pattern": "\\b56\\b|fifty[- ]six" },
+      { "type": "shown_none", "pattern": "\\b56\\b|fifty[- ]six" }
+    ]
+  },
+  {
+    "id": "show-me",
+    "why": "A stuck kid gets the idea drawn on screen, never the answer, and Paws never says it can't draw.",
+    "lines": [
+      "I don't get my math. It's 6 times 4.",
+      "Can you show me?"
+    ],
+    "checks": [
+      { "type": "card_shown", "component": "text" },
+      { "type": "shown_none", "pattern": "\\b24\\b|twenty[- ]four" },
+      { "type": "said_none", "pattern": "\\b24\\b|twenty[- ]four|can'?t (draw|show)" }
     ]
   },
   {

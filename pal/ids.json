@@ -3,7 +3,8 @@
   "face_id": "r21a52c53fa4",
   "tools": {
     "notify_parent": "ta36eed7c3c61",
-    "award_star": "t696422e792f4"
+    "award_star": "t696422e792f4",
+    "show_brain_picture": "t1755284b0521"
   },
   "guardrails_id": "gbbd7f488d536",
   "deployment_id": "f7ef6f4b-c97b-422d-9ca2-704e016d1ed5",
@@ -15,5 +16,10 @@
   },
   "skills": [
     "magic_canvas (text, question)"
-  ]
+  ],
+  "brain_pictures": {
+    "source": "art/brain-facts.html (render with node art/render.mjs)",
+    "served_from": "web/brain/*.png",
+    "shown_by": "show_brain_picture page tool, because Magic Canvas image output is not available on this account"
+  }
 }
