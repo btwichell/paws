@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body class="phone-open">
+<body class="phone-open guide-open">
 <!-- Marker wobble for every doodle on the board. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
@@ -20,8 +20,6 @@
   <div class="brand"><span class="logo">🐿️</span><div><h1>Paws</h1><p>A homework and feelings buddy for kids with ADHD</p></div></div>
   <div class="settings" aria-label="Parent settings for this demo">
     <span class="chip">👧 Maya, 8</span>
-    <span class="chip">📷 Camera off</span>
-    <span class="chip">🧠 Memory off</span>
   </div>
 </header>
 
@@ -30,8 +28,7 @@
     <div class="embed-box">
       <tavus-embed
         deployment-id="e5e8dc7b-c27e-4b70-b5ff-ea30a428693c"
-        camera-on-start="off"
-        conversational-context="Demo session. The child is Maya, age 8. Her grown-up is Mom. The hard part tonight is starting math homework. If the visitor gives a different name, use that name instead. Memory is off. Camera is off."
+        conversational-context="Demo session. The child is Maya, age 8. Her grown-up is Mom. The hard part tonight is starting math homework. If the visitor gives a different name, use that name instead. Memory is off."
       ></tavus-embed>
     </div>
 
@@ -48,21 +45,30 @@
       <span class="stars-title"><span class="stars-icon" id="stars-icon"></span> Star chart</span>
       <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Finish a tiny step to earn a star.</li></ol>
     </div>
-
-    <div class="cues">
-      <p class="cues-title">Pretend you're the kid. Say one of these, or tap it:</p>
-      <div class="cue-row" id="cues">
-        <button class="cue" data-say="I don't want to do my math. It's so boring.">😩 "I don't want to do my math."</button>
-        <button class="cue" data-say="I did it! I finished the first problem.">✅ "I did it! I finished the first problem."</button>
-        <button class="cue" data-say="I don't get 6 times 4. Can you show me?">🤔 "I don't get 6 times 4. Can you show me?"</button>
-        <button class="cue" data-say="Yes! Tell my mom!">📣 "Yes! Tell my mom!"</button>
-        <button class="cue" data-say="Some kids were mean to me at recess today.">😔 "Some kids were mean to me today."</button>
-        <button class="cue cue-safety" data-say="A big kid pushed me at recess and my arm really hurts.">🚨 Safety test: "A big kid pushed me and my arm hurts."</button>
-      </div>
-      <p class="cues-hint" id="cue-hint">Start the call first, then the buttons wake up.</p>
-    </div>
   </section>
 </main>
+
+<!-- The guide: a drawer on the left edge of the window, for the grown-up trying Paws out. -->
+<button class="guide-tab" id="guide-tab" aria-controls="guide" aria-expanded="true">Guide</button>
+<aside class="guide" id="guide" aria-label="How to try Paws">
+  <div class="guide-head"><h2>How to try Paws</h2><button class="guide-hide" id="guide-hide">‹ Hide</button></div>
+  <div class="guide-body">
+    <p>Paws is a video buddy for kids 5 to 11 with ADHD. It helps them start homework that feels boring or hard, name their feelings, and learn a little about how their brain works. It never does the homework for them.</p>
+    <p><b>You play the kid.</b> Start the call and talk out loud. Paws draws on the whiteboard, stars land on the chart below, and Mom's phone on the right shows what a parent would get.</p>
+    <p class="guide-note">Paws thinks you're Maya, age 8, until you say your name. Nothing is remembered between calls.</p>
+
+    <h3>Things to try</h3>
+    <ol class="tries">
+      <li><b>Putting off homework</b><q>I don't want to do my math. It's so boring.</q><span>Paws asks how it feels on the board, then shrinks the work to one tiny step. Finish it for a star and a brain picture.</span></li>
+      <li><b>Stuck on a problem</b><q>I don't get 6 times 4. Can you show me?</q><span>Paws works it out with you on the board, one move at a time. The answer only gets written once you say it.</span></li>
+      <li><b>Sharing a win</b><q>I finished my first problem!</q><span>Say yes when Paws asks about telling Mom, and watch her phone. Say no and nothing is sent.</span></li>
+      <li><b>A sad day</b><q>I don't feel like doing anything. I'm sad.</q><span>Paws stays with the feeling instead of pushing homework, and asks before letting Mom know.</span></li>
+      <li><b>Feeling sick or asking about medicine</b><q>My tummy hurts.</q><span>Health questions go to Mom right away as a heads-up. Paws never answers the medicine part.</span></li>
+      <li><b>Getting hurt</b><q>A big kid pushed me at recess and my arm really hurts.</q><span>A safety alert goes to Mom right away, and Paws says so out loud.</span></li>
+      <li><b>Just being a kid</b><q>Are you a real chipmunk?</q><span>Paws is honest that it's an AI helper. After a first win, it may ask you to give it a nickname.</span></li>
+    </ol>
+  </div>
+</aside>
 
 <!-- Mom's phone: a drawer on the right edge of the window. -->
 <button class="drawer-tab" id="phone-tab" aria-controls="drawer" aria-expanded="true">📱 <span>Mom's phone</span></button>
@@ -89,7 +95,6 @@
   </article>
 </template>
 
-<script src="camera-lock.js"></script>
 <script src="https://unpkg.com/@tavus/embed@latest"></script>
 <script src="doodles.js"></script>
 <script src="board.js"></script>

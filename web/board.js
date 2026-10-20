@@ -514,7 +514,7 @@ const PawsBoard = (() => {
     return null;
   }
 
-  // Whatever the child just said, out loud or by tapping a cue.
+  // Whatever the child just said out loud.
   function childSpoke(said) {
     if (current?.kind === "feelings" && typeof said === "string") current.card.heard(said);
   }

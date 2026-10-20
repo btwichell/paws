@@ -1,12 +1,10 @@
-// Page half of the Paws demo: the star chart, the board, the parent phone and the cue cards.
+// Page half of the Paws demo: the star chart, the board, the parent phone and the guide.
 // The PAL calls notify_parent; Tavus delivers it here as a tavus:tool-call event.
 
 const embed = document.querySelector("tavus-embed");
 const feed = document.getElementById("feed");
 const empty = document.getElementById("empty");
 const tpl = document.getElementById("note-tpl");
-const cues = document.querySelectorAll(".cue");
-const cueHint = document.getElementById("cue-hint");
 
 const KINDS = new Set(["win", "heads_up", "safety"]);
 const FLAGS = { heads_up: "HEADS-UP", safety: "DEMO SAFETY ALERT" };
@@ -166,30 +164,27 @@ embed.addEventListener("tavus:tool-call", (e) => {
   reply(tool_call_id, "success", { delivered: true, kind });
 });
 
-// Cue cards: tapping one says the line for the visitor (conversation.respond).
-function setCues(live) {
-  cues.forEach((b) => (b.disabled = !live));
-  cueHint.textContent = live
-    ? "Say it out loud, or tap to send it."
-    : "Start the call first, then the buttons wake up.";
-}
+// The guide is a drawer on the window's left edge: open for a first read, slid away when the call
+// starts so Paws is in full view, and back out on a click until it's hidden again.
+const guide = (() => {
+  const tab = document.getElementById("guide-tab");
+  function set(open) {
+    document.body.classList.toggle("guide-open", open);
+    tab.setAttribute("aria-expanded", String(open));
+  }
+  tab.addEventListener("click", () => set(true));
+  document.getElementById("guide-hide").addEventListener("click", () => set(false));
+  return { callStarted: () => set(false) };
+})();
 
-setCues(false);
 embed.addEventListener("tavus:conversation-started", () => {
-  setCues(true);
+  guide.callStarted();
   phone.callStarted();
 });
 embed.addEventListener("tavus:conversation-ended", () => {
-  setCues(false);
   PawsBoard.clear();
   phone.callEnded();
 });
-cues.forEach((b) =>
-  b.addEventListener("click", () => {
-    embed.sendMessage(b.dataset.say);
-    PawsBoard.childSpoke(b.dataset.say);
-  })
-);
 
 // Phone clock.
 function tick() {

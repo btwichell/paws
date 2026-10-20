@@ -61,18 +61,44 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
 .star-icon, .stars-icon { display: inline-flex; vertical-align: middle; }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 
-.cues { margin-top: 16px; }
-.cues-title { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; margin: 0 0 10px; }
-.cue-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.cue {
-  font: 600 15px Inter, sans-serif; color: var(--ink); background: var(--card);
-  border: 2px solid var(--brand-soft); border-radius: 14px; padding: 10px 14px; cursor: pointer; text-align: left;
+/* The guide is a drawer on the window's left edge: open at first, slid away when the call starts. */
+.guide {
+  position: fixed; z-index: 30; top: 0; left: 0; bottom: 0; width: min(380px, 90vw);
+  display: flex; flex-direction: column; background: var(--card); border-right: 1px solid var(--line);
+  border-radius: 0 18px 18px 0; box-shadow: 18px 0 40px rgba(40, 20, 0, .22);
+  transform: translateX(-105%); transition: transform .45s cubic-bezier(.3, .8, .3, 1);
 }
-.cue:hover:not(:disabled) { border-color: var(--brand); }
-.cue:disabled { opacity: .45; cursor: default; }
-.cue-safety { border-color: var(--alert-soft); }
-.cue-safety:hover:not(:disabled) { border-color: var(--alert); }
-.cues-hint { color: var(--dim); font-size: 14px; margin: 10px 0 0; }
+.guide-open .guide { transform: none; }
+.guide-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line); background: var(--brand-soft); border-radius: 0 18px 0 0;
+}
+.guide-head h2 { margin: 0; font: 700 21px Fredoka, sans-serif; color: var(--brand); }
+.guide-hide { font: 600 13px Inter, sans-serif; color: var(--dim); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.guide-hide:hover { color: #fff; background: var(--brand); border-color: var(--brand); }
+.guide-body { overflow-y: auto; padding: 16px 20px 24px; font-size: 15px; line-height: 1.5; }
+.guide-body p { margin: 0 0 12px; }
+.guide-note { color: var(--dim); font-size: 14px; }
+.guide-body h3 { margin: 18px 0 10px; font: 700 17px Fredoka, sans-serif; }
+.tries { list-style: none; counter-reset: try; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tries li {
+  counter-increment: try; position: relative; display: grid; gap: 4px;
+  padding: 12px 14px 12px 46px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+}
+.tries li::before {
+  content: counter(try); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 13px Inter, sans-serif; color: #fff; background: var(--brand);
+}
+.tries q { font: 400 19px/1.3 "Patrick Hand", sans-serif; color: var(--ink); quotes: "\201C" "\201D"; }
+.tries span { color: var(--dim); font-size: 14px; }
+.guide-tab {
+  position: fixed; z-index: 29; left: 0; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; rotate: 180deg; padding: 18px 10px;
+  font: 600 15px Inter, sans-serif; color: #fff; background: var(--brand); border: 0; border-radius: 14px 0 0 14px; cursor: pointer;
+  box-shadow: -6px 0 16px rgba(40, 20, 0, .2); /* turned half a turn with the text, so this lands on the right */
+}
+.guide-tab:hover { filter: brightness(1.08); }
+.guide-open .guide-tab { visibility: hidden; }
 
 /* Mom's phone is a drawer on the window's right edge: open at first, slid away during the call. */
 .drawer {
