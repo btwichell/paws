@@ -32,7 +32,7 @@
     },
     {
       title: "You're the kid",
-      body: "Start the conversation and talk out loud. Paws thinks you're Maya, age 8, until you tell it your name.",
+      body: "Start the conversation and talk out loud. Paws will ask your name, so make one up or use your own.",
       target: () => embedBox,
       side: "right",
       last: true,

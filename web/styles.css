@@ -38,8 +38,6 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
 .logo { font-size: 40px; }
 .brand h1 { font-family: Fredoka, sans-serif; font-size: 30px; margin: 0; color: var(--brand); }
 .brand p { margin: 2px 0 0; color: var(--dim); font-weight: 500; }
-.settings { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
 
 .stage { padding: 0 28px 28px; max-width: 1360px; margin: 0 auto; }
 /* Paws on the left, Paws's whiteboard on the right, the same height. */

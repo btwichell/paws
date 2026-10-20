@@ -32,7 +32,7 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
   if (tip) {
     const line = note.querySelector(".note-tip");
     line.hidden = false;
-    line.querySelector("b").textContent = kind === "win" ? "Try tonight:" : "What she said:";
+    line.querySelector("b").textContent = kind === "win" ? "Try tonight:" : "What they said:";
     line.querySelector("span").textContent = tip;
   }
 
