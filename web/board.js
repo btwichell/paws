@@ -25,7 +25,11 @@ const PawsBoard = (() => {
     "busy-brain-strengths": "What busy brains are great at",
   };
 
-  const int = (v, min, max) => (Number.isInteger(v) && v >= min && v <= max ? v : null);
+  // Models sometimes send numbers as text ("6"), so whole numbers in either form count.
+  const int = (v, min, max) => {
+    const n = typeof v === "string" && /^\s*-?\d+\s*$/.test(v) ? Number(v) : v;
+    return Number.isInteger(n) && n >= min && n <= max ? n : null;
+  };
   // Kid-facing text never carries emoji, whatever the model sends.
   const text = (v, max = 40) => (typeof v === "string" ? v.replace(/\p{Extended_Pictographic}|️|‍/gu, "").trim().slice(0, max) : "");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -482,14 +486,14 @@ const PawsBoard = (() => {
     if (!Object.hasOwn(scenes, kind)) return `kind must be one of: ${[...Object.keys(scenes), "feelings", "tiny_steps", "clear"].join(", ")}`;
 
     // Same picture again means "keep going", so animate forward instead of redrawing.
-    const key = kind + JSON.stringify(CORE[kind].map((k) => args[k]));
+    const key = kind + JSON.stringify(CORE[kind].map((k) => int(args[k], -1e6, 1e6) ?? args[k]));
     if (current?.key !== key) {
       const scene = scenes[kind](args);
       if (typeof scene === "string") return scene;
       current = { kind, key, scene, revealed: false };
       const svg = scene.svg;
       show(text(args.title, 60) || scene.title, [svg]);
-      if (scene.defaultStep && args.step === undefined) scene.go(scene.defaultStep);
+      if (scene.defaultStep && int(args.step, 0, 1000) === null) scene.go(scene.defaultStep);
     }
     const { scene } = current;
 
@@ -505,7 +509,7 @@ const PawsBoard = (() => {
       return null;
     }
 
-    const step = Number.isInteger(args.step) ? Math.max(0, Math.min(args.step, scene.maxStep)) : 0;
+    const step = Math.min(int(args.step, 0, 1000) ?? 0, scene.maxStep);
     scene.go(step);
     return null;
   }

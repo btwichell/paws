@@ -140,10 +140,12 @@ embed.addEventListener("tavus:tool-call", (e) => {
   const { name, arguments: raw, tool_call_id } = e.detail;
   if (name !== "notify_parent" && !HANDLERS[name]) return;
 
-  let args;
+  // Arguments arrive as a JSON string, but accept an already-parsed object too.
+  let args = raw;
   try {
-    args = JSON.parse(raw);
-  } catch {
+    if (typeof raw === "string") args = JSON.parse(raw);
+  } catch {}
+  if (!args || typeof args !== "object") {
     reply(tool_call_id, "error", "arguments were not valid JSON");
     return;
   }
