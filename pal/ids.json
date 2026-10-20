@@ -4,7 +4,7 @@
   "tools": {
     "notify_parent": "ta36eed7c3c61",
     "award_star": "t696422e792f4",
-    "show_brain_picture": "t1755284b0521"
+    "draw_on_board": "t7d29ff32a76e"
   },
   "guardrails_id": "gbbd7f488d536",
   "deployment_id": "f7ef6f4b-c97b-422d-9ca2-704e016d1ed5",
@@ -14,12 +14,10 @@
     "coaching_moves": "d8-160fbe4239fe",
     "situations": "d5-cb1fd618c162"
   },
-  "skills": [
-    "magic_canvas (text, question)"
-  ],
   "brain_pictures": {
     "source": "art/brain-facts.html (render with node art/render.mjs)",
     "served_from": "web/brain/*.png",
-    "shown_by": "show_brain_picture page tool, because Magic Canvas image output is not available on this account"
-  }
+    "shown_by": "draw_on_board kind=brain_fact"
+  },
+  "board": "web/board.js renders draw_on_board on a whiteboard over the video; Magic Canvas is detached (voice answers did not clear cards, Markdown line breaks collapsed, images unavailable)"
 }

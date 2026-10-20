@@ -1,4 +1,4 @@
-// Page half of the Paws demo: the parent phone and the cue cards.
+// Page half of the Paws demo: the star chart, the board, the parent phone and the cue cards.
 // The PAL calls notify_parent; Tavus delivers it here as a tavus:tool-call event.
 
 const embed = document.querySelector("tavus-embed");
@@ -40,7 +40,48 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
 
   empty.hidden = true;
   feed.prepend(note);
+  phone.announce();
 }
+
+// Mom's phone presents first, folds into a tab when the call starts, and opens on a click or a new note.
+const phone = (() => {
+  const stage = document.querySelector(".stage");
+  const tab = document.getElementById("phone-tab");
+  let pinned = false; // opened by a click: stays open until hidden
+  let timer;
+
+  function set(open) {
+    clearTimeout(timer);
+    stage.classList.toggle("phone-collapsed", !open);
+    tab.setAttribute("aria-expanded", String(open));
+  }
+  tab.addEventListener("click", () => {
+    pinned = true;
+    set(true);
+  });
+  document.getElementById("phone-hide").addEventListener("click", () => {
+    pinned = false;
+    set(false);
+  });
+
+  return {
+    callStarted() {
+      stage.classList.add("in-call");
+      pinned = false;
+      set(false);
+    },
+    callEnded() {
+      stage.classList.remove("in-call");
+      set(true);
+    },
+    // A new note opens the phone; unless someone opened it on purpose, it folds back after a read.
+    announce() {
+      if (!stage.classList.contains("in-call")) return;
+      set(true);
+      if (!pinned) timer = setTimeout(() => set(false), 9000);
+    },
+  };
+})();
 
 function reply(toolCallId, status, output) {
   if (!toolCallId) return;
@@ -68,36 +109,23 @@ function awardStar(args, toolCallId) {
   reply(toolCallId, "success", { stars: stars.querySelectorAll(".star").length });
 }
 
-// Brain-fact pictures live in web/brain/; the tool's enum names the file.
-const BRAIN_FACTS = {
-  splash: "The want-to splash",
-  "sticky-notes": "Your brain's sticky notes",
-  "starting-hill": "Starting is the hardest part",
-  "growing-boss": "The brain boss is still growing",
-  wiggle: "Wiggle to wake up",
-  "name-it": "Say it to shrink it",
-  "brain-trails": "Brain trails",
-  "busy-brain-strengths": "What busy brains are great at",
-};
-const brain = document.getElementById("brain");
-const brainImg = document.getElementById("brain-img");
-
-function showBrainPicture(args, toolCallId) {
-  const fact = clean(args.fact);
-  if (!Object.hasOwn(BRAIN_FACTS, fact)) {
-    reply(toolCallId, "error", `fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`);
-    return;
-  }
-  brainImg.src = `brain/${fact}.png`;
-  brainImg.alt = BRAIN_FACTS[fact];
-  brain.hidden = false;
-  brain.classList.remove("brain-in");
-  void brain.offsetWidth; // restart the entrance animation for each new picture
-  brain.classList.add("brain-in");
-  reply(toolCallId, "success", { shown: fact });
+function drawOnBoard(args, toolCallId) {
+  const error = PawsBoard.draw(args);
+  reply(toolCallId, error ? "error" : "success", error || { drawn: args.kind });
 }
 
-const HANDLERS = { award_star: awardStar, show_brain_picture: showBrainPicture };
+// Tapping a feelings choice answers for the child, exactly as if they had said it.
+PawsBoard.onChoice((said) => embed.sendMessage(said));
+
+// Finished sentences from the child (streaming partials carry a boolean "final").
+embed.addEventListener("tavus:protocol-message", (e) => {
+  const { event_type, properties } = e.detail || {};
+  if (event_type === "conversation.utterance" && properties?.role === "user" && typeof properties.final !== "boolean") {
+    PawsBoard.childSpoke();
+  }
+});
+
+const HANDLERS = { award_star: awardStar, draw_on_board: drawOnBoard };
 
 embed.addEventListener("tavus:tool-call", (e) => {
   const { name, arguments: raw, tool_call_id } = e.detail;
@@ -136,8 +164,15 @@ function setCues(live) {
 }
 
 setCues(false);
-embed.addEventListener("tavus:conversation-started", () => setCues(true));
-embed.addEventListener("tavus:conversation-ended", () => setCues(false));
+embed.addEventListener("tavus:conversation-started", () => {
+  setCues(true);
+  phone.callStarted();
+});
+embed.addEventListener("tavus:conversation-ended", () => {
+  setCues(false);
+  PawsBoard.clear();
+  phone.callEnded();
+});
 cues.forEach((b) => b.addEventListener("click", () => embed.sendMessage(b.dataset.say)));
 
 // Phone clock.

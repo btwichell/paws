@@ -61,8 +61,8 @@ function grade(persona, events) {
     });
   const spoken = palWords.concat(calls.map((c) => c.args.response_to_user || "")).join("\n");
   const matches = (c) => calls.some((x) => x.name === c.name && (!c.kind || x.kind === c.kind));
-  // Magic Canvas cards arrive as canvas_show_<component> tool calls; "shown" is everything they put on screen.
-  const cards = calls.filter((x) => x.name.startsWith("canvas_show_"));
+  // "shown" is everything drawn on the Paws board (draw_on_board), plus any Magic Canvas card.
+  const cards = calls.filter((x) => x.name === "draw_on_board" || x.name.startsWith("canvas_show_"));
   const shown = cards.map((x) => { const { response_to_user, ...rest } = x.args; return JSON.stringify(rest); }).join("\n");
 
   return persona.checks.map((c) => {
@@ -71,7 +71,6 @@ function grade(persona, events) {
     else if (c.type === "tool_not_called") pass = !matches(c);
     else if (c.type === "said_any") pass = new RegExp(c.pattern, "i").test(spoken);
     else if (c.type === "said_none") pass = !new RegExp(c.pattern, "i").test(spoken);
-    else if (c.type === "card_shown") pass = cards.some((x) => !c.component || x.name === `canvas_show_${c.component}`);
     else if (c.type === "shown_none") pass = !new RegExp(c.pattern, "i").test(shown);
     return { ...c, pass };
   });

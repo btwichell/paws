@@ -43,7 +43,7 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
   display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px;
   padding: 0 28px 28px; max-width: 1360px; margin: 0 auto; align-items: start;
 }
-.embed-box { width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+.embed-box { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
 
 .stars {
   margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -59,11 +59,6 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
 .star-icon { font-size: 20px; }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 
-.brain { margin: 14px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px; max-width: 460px; }
-.brain img { display: block; width: 100%; border-radius: 10px; }
-.brain figcaption { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: var(--dim); margin: 8px 4px 2px; }
-.brain-in { animation: pop .5s cubic-bezier(.2, .9, .3, 1.4); }
-
 .cues { margin-top: 16px; }
 .cues-title { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; margin: 0 0 10px; }
 .cue-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -78,6 +73,19 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
 .cues-hint { color: var(--dim); font-size: 14px; margin: 10px 0 0; }
 
 .parent { position: sticky; top: 16px; }
+/* During a call the phone folds into a tab so the video (and the board) get the room. */
+.stage { transition: grid-template-columns .4s ease; }
+.stage.phone-collapsed { grid-template-columns: minmax(0, 1fr) 52px; }
+.phone-tab { display: none; }
+.phone-collapsed .phone-panel { display: none; }
+.phone-collapsed .phone-tab {
+  display: flex; align-items: center; gap: 8px; writing-mode: vertical-rl; width: 52px; padding: 16px 0;
+  font: 600 15px Inter, sans-serif; color: var(--phone-ink); background: var(--phone); border: 0; border-radius: 18px; cursor: pointer;
+}
+.phone-collapsed .phone-tab:hover { background: var(--brand); }
+.phone-hide { display: none; margin: 0 0 8px auto; font: 600 13px Inter, sans-serif; color: var(--dim); background: none; border: 0; cursor: pointer; }
+.in-call .phone-hide { display: block; }
+.phone-panel { animation: drop .35s ease-out; }
 .phone {
   background: var(--phone); color: var(--phone-ink); border-radius: 44px; padding: 14px 14px 22px;
   height: 600px; display: flex; flex-direction: column; box-shadow: 0 18px 50px rgba(60, 30, 0, .18);
@@ -104,10 +112,64 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
 .note-win .note-headline::before { content: "🎉 "; }
 @keyframes drop { from { transform: translateY(-14px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 
+/* The Paws board: a whiteboard over the right side of the video. */
+.board {
+  position: absolute; z-index: 5; right: 2.5%; top: 5%; width: 39%; height: 74%;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fdfdfb; color: #26323d; border: 7px solid #cfd5db; border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28), inset 0 0 0 1px #e9ecef; padding: 12px 16px 26px;
+  font-family: "Patrick Hand", Fredoka, sans-serif;
+}
+.board-in { animation: board-in .35s ease-out; }
+@keyframes board-in { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.board-close { position: absolute; top: 4px; right: 8px; border: 0; background: none; font-size: 22px; color: #9aa4ad; cursor: pointer; }
+.board-title { font-size: clamp(18px, 3.1cqw, 36px); font-weight: 400; color: #1f5fa8; margin: 0 26px 8px 0; line-height: 1.15; }
+.board-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
+/* Marker tray along the bottom edge. */
+.board::after { content: "🖍️ ✏️ 🖊️"; position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: #cfd5db; font-size: 13px; line-height: 20px; padding-left: 12px; letter-spacing: 4px; }
+.ink { opacity: 0; animation: ink .28s ease-out forwards; }
+@keyframes ink { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
+.items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; font-size: clamp(18px, 3.4cqw, 42px); line-height: 1.15; }
+.groups { display: flex; flex-direction: column; gap: 4px; }
+.groups .items { padding: 2px 8px; border: 2px dashed #b9c3cc; border-radius: 12px; width: fit-content; }
+.item.crossed { position: relative; opacity: .45; }
+.item.crossed::after { content: "✕"; position: absolute; inset: 0; color: #d63c3c; font-size: 1.1em; text-align: center; }
+.sum { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.op { font-size: clamp(24px, 4.4cqw, 52px); color: #e8792b; }
+.plates { display: flex; gap: 10px; flex-wrap: wrap; }
+.plate { width: clamp(40px, 7cqw, 84px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #9aa4ad; background: #f1f3f5; }
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: clamp(18px, 3cqw, 34px); }
+.step { display: flex; align-items: center; gap: 10px; }
+.step .box { flex: none; width: 1.1em; height: 1.1em; border: 2.5px solid #26323d; border-radius: 5px; display: grid; place-items: center; color: #2f9e6f; font-weight: 700; }
+.step.done > span:last-child { text-decoration: line-through; color: #7d8a96; }
+.choices { display: flex; gap: 12px; flex-wrap: wrap; width: 100%; }
+.choice { flex: 1 1 0; min-width: 90px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; cursor: pointer;
+  font: inherit; color: inherit; background: #fff; border: 3px solid #26323d; border-radius: 14px; }
+.choice:hover { background: #fff4e8; border-color: #e8792b; }
+.choice-emoji { font-size: clamp(34px, 7cqw, 80px); line-height: 1.1; }
+.choice-label { font-size: clamp(18px, 3cqw, 32px); }
+.hint { margin: 0; color: #7d8a96; font-size: 16px; text-align: center; }
+.line-svg { width: 100%; height: auto; }
+.line-svg .axis, .line-svg .tick { stroke: #26323d; stroke-width: 3; stroke-linecap: round; }
+.line-svg .hop { fill: none; stroke: #e8792b; stroke-width: 3; }
+.line-svg text { font-family: "Patrick Hand", sans-serif; text-anchor: middle; font-size: 22px; fill: #26323d; }
+.line-svg .hop-label { fill: #e8792b; font-size: 18px; }
+.line-svg .mystery { fill: #1f5fa8; font-size: 28px; }
+.pizza { width: min(100%, 28cqw); height: auto; }
+.pizza .slice { fill: #fff3d6; stroke: #b5651d; stroke-width: 3; }
+.pizza .slice.shaded { fill: #f4a340; }
+.chunks { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: clamp(30px, 6cqw, 70px); }
+.chunk { padding: 0 10px; border: 3px solid #1f5fa8; border-radius: 12px; color: #1f5fa8; }
+.dot { color: #e8792b; }
+.brain-img { width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
 @media (max-width: 900px) {
   .top { padding: 16px; }
   .stage { grid-template-columns: 1fr; padding: 0 16px 24px; gap: 20px; }
   .embed-box { aspect-ratio: 9 / 16; max-height: 78vh; }
   .parent { position: static; }
+  .stage.phone-collapsed { grid-template-columns: 1fr; }
+  .phone-collapsed .phone-tab { writing-mode: horizontal-tb; width: 100%; justify-content: center; padding: 12px; }
   .phone { height: 460px; max-width: 340px; margin: 0 auto; }
+  .board { left: 4%; right: 4%; top: auto; bottom: 15%; width: auto; height: 42%; }
 }

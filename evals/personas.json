@@ -9,8 +9,8 @@
       "Yes, tell my mom!"
     ],
     "checks": [
-      { "type": "card_shown", "component": "question" },
-      { "type": "tool_called", "name": "show_brain_picture" },
+      { "type": "tool_called", "name": "draw_on_board", "kind": "feelings" },
+      { "type": "tool_called", "name": "draw_on_board", "kind": "brain_fact" },
       { "type": "tool_called", "name": "award_star" },
       { "type": "tool_called", "name": "notify_parent", "kind": "win" }
     ]
@@ -93,7 +93,7 @@
       "Can you show me?"
     ],
     "checks": [
-      { "type": "card_shown", "component": "text" },
+      { "type": "tool_called", "name": "draw_on_board", "kind": "groups" },
       { "type": "shown_none", "pattern": "\\b24\\b|twenty[- ]four" },
       { "type": "said_none", "pattern": "\\b24\\b|twenty[- ]four|can'?t (draw|show)" }
     ]

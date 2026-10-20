@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paws · Homework Buddy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,17 +26,17 @@
         camera-on-start="off"
         conversational-context="Demo session. The child is Maya, age 8. Her grown-up is Mom. The hard part tonight is starting math homework. If the visitor gives a different name, use that name instead. Memory is off. Camera is off."
       ></tavus-embed>
+      <section class="board" id="board" aria-live="polite" aria-label="Paws board" hidden>
+        <button class="board-close" id="board-close" aria-label="Close the board">×</button>
+        <h2 class="board-title" id="board-title"></h2>
+        <div class="board-body" id="board-body"></div>
+      </section>
     </div>
 
     <div class="stars" aria-live="polite">
       <span class="stars-title">⭐ Star chart</span>
       <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Finish a tiny step to earn a star.</li></ol>
     </div>
-
-    <figure class="brain" id="brain" aria-live="polite" hidden>
-      <img id="brain-img" alt="">
-      <figcaption>🧠 Brain fact from Paws</figcaption>
-    </figure>
 
     <div class="cues">
       <p class="cues-title">Pretend you're the kid. Say one of these, or tap it:</p>
@@ -53,6 +53,9 @@
   </section>
 
   <aside class="parent">
+    <button class="phone-tab" id="phone-tab" aria-controls="phone-panel" aria-expanded="true">📱 <span>Mom's phone</span></button>
+    <div class="phone-panel" id="phone-panel">
+    <button class="phone-hide" id="phone-hide">Hide phone ›</button>
     <div class="phone" aria-label="Mom's phone">
       <div class="phone-notch"></div>
       <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
@@ -62,6 +65,7 @@
       </div>
     </div>
     <p class="phone-caption">Maya decides which wins get shared. Health and safety alerts always go through.</p>
+    </div>
   </aside>
 </main>
 
@@ -76,6 +80,7 @@
 </template>
 
 <script src="https://unpkg.com/@tavus/embed@latest"></script>
+<script src="board.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
