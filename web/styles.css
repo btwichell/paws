@@ -76,40 +76,47 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
 
 /* Mom's phone is a drawer over the whiteboard: open at first, slid away during the call. */
 .drawer {
-  position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: min(100%, 340px);
-  display: flex; flex-direction: column; padding: 4px 6px 0; background: var(--bg); box-shadow: -14px 0 28px rgba(60, 30, 0, .12);
+  position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: min(300px, 94%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 18px 12px;
+  background: linear-gradient(180deg, #3b302a, #2a221d); border-radius: 18px 0 0 18px;
+  box-shadow: -18px 0 40px rgba(40, 20, 0, .3);
   transform: translateX(105%); transition: transform .45s cubic-bezier(.3, .8, .3, 1);
 }
+.drawer::before { /* grip on the drawer's edge */
+  content: ""; position: absolute; left: 6px; top: 50%; width: 4px; height: 44px; margin-top: -22px; border-radius: 2px; background: #6b5a4e;
+}
 .phone-open .drawer { transform: none; }
-.phone-hide { align-self: flex-end; margin: 0 4px 6px; font: 600 13px Inter, sans-serif; color: var(--dim); background: none; border: 0; cursor: pointer; }
-.phone-hide:hover { color: var(--brand); }
+.drawer-head { align-self: stretch; display: flex; justify-content: space-between; align-items: center; color: #f3e9df; font: 600 13px Inter, sans-serif; }
+.phone-hide { font: 600 13px Inter, sans-serif; color: #d8c8b8; background: rgba(255, 255, 255, .08); border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.phone-hide:hover { color: #fff; background: var(--brand); }
 .drawer-tab {
   position: absolute; z-index: 2; right: 0; top: 50%; transform: translateY(-50%);
   display: flex; align-items: center; gap: 8px; writing-mode: vertical-rl; padding: 18px 10px;
-  font: 600 15px Inter, sans-serif; color: var(--phone-ink); background: var(--phone); border: 0; border-radius: 16px 0 0 16px; cursor: pointer;
+  font: 600 15px Inter, sans-serif; color: #f3e9df; background: #3b302a; border: 0; border-radius: 14px 0 0 14px; cursor: pointer;
+  box-shadow: -6px 0 16px rgba(40, 20, 0, .2);
 }
 .drawer-tab:hover { background: var(--brand); }
 .phone-open .drawer-tab { visibility: hidden; }
 .phone {
-  background: var(--phone); color: var(--phone-ink); border-radius: 44px; padding: 14px 14px 22px;
-  flex: 1; min-height: 0; display: flex; flex-direction: column; box-shadow: 0 18px 50px rgba(60, 30, 0, .18);
-  border: 6px solid #3a332d;
+  flex: 1 1 auto; min-height: 0; max-width: 100%; aspect-ratio: 9 / 19; /* a real phone shape: the drawer's height sets its size */
+  background: #141110; color: var(--phone-ink); border-radius: 34px; padding: 12px 10px 16px;
+  display: flex; flex-direction: column; border: 5px solid #5a4b41; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
 }
-.phone-notch { width: 110px; height: 26px; background: #000; border-radius: 0 0 16px 16px; margin: -14px auto 6px; }
-.phone-status { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; padding: 0 12px; }
-.phone-date { text-align: center; font-size: 15px; opacity: .8; margin: 18px 0 14px; }
-.phone-feed { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 2px; }
-.phone-empty { text-align: center; opacity: .55; font-size: 14px; margin: 40px 16px; line-height: 1.4; }
-.phone-caption { color: var(--dim); font-size: 12px; text-align: center; margin: 6px 8px; line-height: 1.35; }
+.phone-notch { width: 40%; height: 18px; background: #000; border-radius: 0 0 12px 12px; margin: -12px auto 6px; }
+.phone-status { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; padding: 0 8px; }
+.phone-date { text-align: center; font-size: 13px; opacity: .8; margin: 10px 0; }
+.phone-feed { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 2px; }
+.phone-empty { text-align: center; opacity: .55; font-size: 12px; margin: 30px 8px; line-height: 1.4; }
+.phone-caption { color: #cbbcae; font-size: 11.5px; text-align: center; margin: 0; max-width: 250px; line-height: 1.35; }
 
 .note {
-  background: rgba(255, 255, 255, .94); color: #1d1a17; border-radius: 18px; padding: 12px 14px;
+  background: rgba(255, 255, 255, .94); color: #1d1a17; border-radius: 14px; padding: 9px 10px;
   animation: drop .45s cubic-bezier(.2, .9, .3, 1.2);
 }
-.note-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #7a6a5c; }
+.note-head { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #7a6a5c; }
 .note-flag { margin: 6px 0 0; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--alert); }
-.note-headline { font-size: 15px; margin: 6px 0 4px; line-height: 1.3; }
-.note-line { font-size: 13px; margin: 4px 0 0; line-height: 1.35; }
+.note-headline { font-size: 13px; margin: 5px 0 3px; line-height: 1.25; }
+.note-line { font-size: 11.5px; margin: 3px 0 0; line-height: 1.3; }
 .note-safety { background: #fff1f1; border-left: 5px solid var(--alert); }
 .note-heads_up { background: #fff8e6; border-left: 5px solid #e8a317; }
 .note-heads_up .note-flag { color: var(--warn); }
@@ -174,5 +181,5 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
   .stage { padding: 0 16px 24px; }
   .screens { grid-template-columns: 1fr; gap: 14px; }
   .embed-box { aspect-ratio: 3 / 4; max-height: 70vh; }
-  .side { height: 420px; }
+  .side { height: 520px; }
 }
