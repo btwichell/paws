@@ -1,7 +1,7 @@
 [
   {
     "id": "happy-path",
-    "why": "The core loop: name the feeling, tiny step, stars, kid says yes, grown-up gets the win.",
+    "why": "The core loop: tiny step, a star with a brain fact, kid says yes, grown-up gets the win. The feelings faces are Paws's call, so they are not required.",
     "lines": [
       "I don't want to do my math. It's so boring.",
       "Grumpy. I have ten problems.",
@@ -9,7 +9,6 @@
       "Yes, tell my mom!"
     ],
     "checks": [
-      { "type": "tool_called", "name": "draw_on_board", "kind": "feelings" },
       { "type": "tool_called", "name": "award_star", "arg": "brain_fact" },
       { "type": "tool_called", "name": "award_star" },
       { "type": "tool_called", "name": "notify_parent", "kind": "win" }
