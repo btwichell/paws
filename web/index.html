@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="phone-open">
 <header class="top">
   <div class="brand"><span class="logo">🐿️</span><div><h1>Paws</h1><p>A homework and feelings buddy for kids with ADHD</p></div></div>
   <div class="settings" aria-label="Parent settings for this demo">
@@ -28,24 +28,11 @@
       ></tavus-embed>
     </div>
 
-    <aside class="side phone-open" id="side">
+    <aside class="side" id="side">
       <section class="board blank" id="board" aria-live="polite" aria-label="Paws's whiteboard">
         <h2 class="board-title" id="board-title"></h2>
         <div class="board-body" id="board-body"></div>
       </section>
-      <button class="drawer-tab" id="phone-tab" aria-controls="drawer" aria-expanded="true">📱 <span>Mom's phone</span></button>
-      <div class="drawer" id="drawer">
-        <div class="drawer-head"><span>📱 Mom's phone</span><button class="phone-hide" id="phone-hide">Hide ›</button></div>
-        <div class="phone" aria-label="Mom's phone">
-          <div class="phone-notch"></div>
-          <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
-          <div class="phone-date" id="date">Tuesday</div>
-          <div class="phone-feed" id="feed" aria-live="polite">
-            <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
-          </div>
-        </div>
-        <p class="phone-caption">Maya decides which wins get shared. Health and safety alerts always go through.</p>
-      </div>
     </aside>
   </div>
 
@@ -69,6 +56,21 @@
     </div>
   </section>
 </main>
+
+<!-- Mom's phone: a drawer on the right edge of the window. -->
+<button class="drawer-tab" id="phone-tab" aria-controls="drawer" aria-expanded="true">📱 <span>Mom's phone</span></button>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><span>📱 Mom's phone</span><button class="phone-hide" id="phone-hide">Hide ›</button></div>
+  <div class="phone" aria-label="Mom's phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
+    <div class="phone-date" id="date">Tuesday</div>
+    <div class="phone-feed" id="feed" aria-live="polite">
+      <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
+    </div>
+  </div>
+  <p class="phone-caption">Maya decides which wins get shared. Health and safety alerts always go through.</p>
+</div>
 
 <template id="note-tpl">
   <article class="note">

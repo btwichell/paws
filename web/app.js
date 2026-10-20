@@ -43,10 +43,9 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
   phone.announce();
 }
 
-// Mom's phone is a drawer over the whiteboard: open at first, slid away when the call starts,
+// Mom's phone is a drawer on the window's right edge: open at first, slid away when the call starts,
 // and back out on a click or a new note.
 const phone = (() => {
-  const side = document.getElementById("side");
   const tab = document.getElementById("phone-tab");
   let inCall = false;
   let pinned = false; // opened by a click: stays open until hidden
@@ -54,7 +53,7 @@ const phone = (() => {
 
   function set(open) {
     clearTimeout(timer);
-    side.classList.toggle("phone-open", open);
+    document.body.classList.toggle("phone-open", open);
     tab.setAttribute("aria-expanded", String(open));
   }
   tab.addEventListener("click", () => {
