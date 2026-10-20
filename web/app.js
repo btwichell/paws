@@ -64,6 +64,12 @@ const phone = (() => {
     pinned = false;
     set(false);
   });
+  // Slide out, then back in after a moment, unless someone opened it on purpose.
+  function peek(ms) {
+    set(true);
+    if (!pinned) timer = setTimeout(() => set(false), ms);
+  }
+  peek(2500); // a quick look at the phone on arrival, then out of the board's way
 
   return {
     callStarted() {
@@ -73,13 +79,11 @@ const phone = (() => {
     },
     callEnded() {
       inCall = false;
-      set(true);
+      peek(2500);
     },
-    // A new note slides the phone out; unless someone opened it on purpose, it slides back after a read.
+    // A new note slides the phone out long enough to read it.
     announce() {
-      if (!inCall) return;
-      set(true);
-      if (!pinned) timer = setTimeout(() => set(false), 9000);
+      if (inCall) peek(9000);
     },
   };
 })();
