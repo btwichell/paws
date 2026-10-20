@@ -1,0 +1,48 @@
+/* The intro page, ahead of the demo. Colors and fonts come from styles.css. */
+.intro main { max-width: 1120px; margin: 0 auto; padding: 0 28px 64px; }
+.intro-top {
+  max-width: 1120px; margin: 0 auto; padding: 22px 28px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+.intro-mark { font: 700 26px Fredoka, sans-serif; color: var(--brand); }
+.intro-by { color: var(--dim); font-size: 14px; font-weight: 500; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding: 28px 0 56px; }
+.kicker { margin: 0 0 10px; color: var(--brand); font: 700 14px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.hero h1 { margin: 0 0 16px; font: 700 clamp(32px, 4.2vw, 48px)/1.08 Fredoka, sans-serif; }
+.lede { margin: 0 0 24px; font-size: 18px; line-height: 1.55; color: var(--dim); }
+.enter {
+  display: inline-block; font: 700 18px Inter, sans-serif; color: #fff; background: var(--brand); text-decoration: none;
+  padding: 14px 28px; border-radius: 999px; box-shadow: 0 10px 24px rgba(232, 121, 43, .3);
+}
+.enter:hover { filter: brightness(1.07); }
+.enter::after { content: " \2192"; }
+.enter-note { margin: 10px 0 0 6px; color: var(--dim); font-size: 14px; }
+.hero-shot { width: 100%; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(40, 20, 0, .18); background: var(--card); }
+
+.block { padding: 36px 0; border-top: 1px solid var(--line); }
+.block h2 { margin: 0 0 18px; font: 700 28px Fredoka, sans-serif; }
+.why { max-width: 760px; font-size: 17px; line-height: 1.65; }
+.why p { margin: 0 0 14px; }
+
+.cards { display: grid; gap: 18px; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.card h3 { margin: 0 0 8px; font: 700 21px Fredoka, sans-serif; }
+.card p { margin: 0; line-height: 1.55; }
+.card-tag { margin: 0 0 6px !important; color: var(--brand); font: 700 12px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.card ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.55; display: grid; gap: 8px; }
+.card.next { background: var(--brand-soft); border-color: transparent; }
+.aside { max-width: 760px; margin: 16px 0 0; color: var(--dim); line-height: 1.55; }
+
+.points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.points li { line-height: 1.55; padding-left: 16px; border-left: 3px solid var(--brand); }
+.points b { display: block; margin-bottom: 2px; }
+
+.finale { text-align: center; }
+.finale p { color: var(--dim); font-size: 17px; margin: 0 auto 22px; max-width: 560px; }
+
+@media (max-width: 900px) {
+  .intro main, .intro-top { padding-left: 16px; padding-right: 16px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 8px; }
+  .cards.two, .points { grid-template-columns: 1fr; }
+}

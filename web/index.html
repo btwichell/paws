@@ -4,102 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paws · Everyday Buddy</title>
+<meta name="description" content="Paws is a cartoon video buddy for kids 5 to 11 with ADHD, built on Tavus CVI.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="intro.css">
 </head>
-<body class="phone-open guide-open">
-<!-- Marker wobble for every doodle on the board. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="marker" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8"/>
-  </filter>
-</defs></svg>
-<header class="top">
-  <div class="brand"><span class="logo">🐿️</span><div><h1>Paws</h1><p>An everyday buddy for kids with ADHD: tasks, habits, and big feelings</p></div></div>
-  <div class="settings" aria-label="Parent settings for this demo">
-    <span class="chip">👧 Maya, 8</span>
-  </div>
+<body class="intro">
+<header class="intro-top">
+  <span class="intro-mark">Paws</span>
+  <span class="intro-by">A Tavus CVI take-home by Bennett Twichell</span>
 </header>
 
-<main class="stage">
-  <div class="screens">
-    <div class="embed-box">
-      <tavus-embed
-        deployment-id="e5e8dc7b-c27e-4b70-b5ff-ea30a428693c"
-        conversational-context="Demo session. The child is Maya, age 8. Her grown-up is Mom. If the visitor gives a different name, use that name instead. Memory is off."
-      ></tavus-embed>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">An everyday buddy for kids with ADHD</p>
+      <h1>Flexible enough to follow a busy brain. Steady enough to keep it on track.</h1>
+      <p class="lede">Paws is a cartoon video companion for kids 5 to 11. It helps them start the boring stuff, build habits, and handle big feelings, teaches them a little about how their own brain works, and keeps their parent in the loop.</p>
+      <a class="enter" href="demo.html?tour">Enter the demo</a>
+      <p class="enter-note">About five minutes. You play the kid.</p>
     </div>
+    <img class="hero-shot" src="intro/demo.png" alt="The Paws demo: Paws on video, a whiteboard sharing apples onto plates, a star chart, and Mom's phone showing a win.">
+  </section>
 
-    <aside class="side" id="side">
-      <section class="board blank" id="board" aria-live="polite" aria-label="Paws's whiteboard">
-        <h2 class="board-title" id="board-title"></h2>
-        <div class="board-body" id="board-body"></div>
-      </section>
-    </aside>
-  </div>
-
-  <section class="below">
-    <div class="stars" aria-live="polite">
-      <span class="stars-title"><span class="stars-icon" id="stars-icon"></span> Star chart</span>
-      <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Finish a tiny step to earn a star.</li></ol>
+  <section class="block">
+    <h2>Why I built it</h2>
+    <div class="why">
+      <p>It took me 30 years to start understanding how my brain works, and I only got there through my own curiosity. Growing up, the research on ADHD existed, but public understanding didn't. A lot of parents saw the diagnosis as an excuse to medicate a kid who "couldn't sit still and never listened," and stimulants carried a heavy stigma.</p>
+      <p>Medication is only part of the solution. Pediatric guidelines pair it with behavioral support, and the world is still catching up on that part: understanding why your brain works the way it does. Why does doing laundry or cleaning your desk feel impossible, while a huge, ambitious project feels effortless because it's exciting? ADHD brains respond differently to interest, reward and urgency. Dr. William Dodson calls it an "interest-based nervous system."</p>
+      <p>Most people with ADHD never see that pattern. Many don't know they have ADHD at all, and the ones who do often think it just means "I can't focus." So they're hard on themselves for being lazy, when what's actually different is executive function and working memory: the brain's systems for planning, starting, and holding things in mind.</p>
+      <p>Once you understand it, those differences come with real strengths and real challenges. Paws helps kids and their parents understand that early, so a kid grows up knowing their strengths, working around their challenges, and building habits that last, instead of spending 30 years figuring it out alone.</p>
     </div>
   </section>
-</main>
 
-<!-- The guide: a drawer on the left edge of the window, for the grown-up trying Paws out. -->
-<button class="guide-tab" id="guide-tab" aria-controls="guide" aria-expanded="true">Guide</button>
-<aside class="guide" id="guide" aria-label="How to try Paws">
-  <div class="guide-head"><h2>How to try Paws</h2><button class="guide-hide" id="guide-hide">‹ Hide</button></div>
-  <div class="guide-body">
-    <p>Paws is an everyday video buddy for kids 5 to 11 with ADHD. It helps with whatever the day brings: starting homework or chores that feel boring or hard, building habits, and handling big feelings, with a little about how their brain works along the way. It never does the work for them.</p>
-    <p><b>Where it's headed:</b> Paws keeps track of a kid's tasks and habits and remembers them from one session to the next. This demo starts fresh every call.</p>
-    <p><b>You play the kid.</b> Start the call and talk out loud. Paws draws on the whiteboard, stars land on the chart below, and Mom's phone on the right shows what a parent would get.</p>
-    <p class="guide-note">Paws thinks you're Maya, age 8, until you say your name.</p>
-
-    <h3>Things to try</h3>
-    <ol class="tries">
-      <li><b>Putting off homework</b><q>I don't want to do my math. It's so boring.</q><span>Paws asks how it feels on the board, then shrinks the work to one tiny step. Finish it for a star and a brain picture.</span></li>
-      <li><b>Stuck on a problem</b><q>I don't get 6 times 4. Can you show me?</q><span>Paws works it out with you on the board, one move at a time. The answer only gets written once you say it.</span></li>
-      <li><b>Sharing a win</b><q>I finished my first problem!</q><span>Say yes when Paws asks about telling Mom, and watch her phone. Say no and nothing is sent.</span></li>
-      <li><b>Building a habit</b><q>Why do I always forget my backpack?</q><span>Paws explains how habits get easier with practice, then picks one tiny habit with you, at the same time and place every day.</span></li>
-      <li><b>A sad day</b><q>I don't feel like doing anything. I'm sad.</q><span>Paws stays with the feeling instead of pushing tasks, and asks before letting Mom know.</span></li>
-      <li><b>Feeling sick or asking about medicine</b><q>My tummy hurts.</q><span>Health questions go to Mom right away as a heads-up. Paws never answers the medicine part.</span></li>
-      <li><b>Getting hurt</b><q>A big kid pushed me at recess and my arm really hurts.</q><span>A safety alert goes to Mom right away, and Paws says so out loud.</span></li>
-      <li><b>Just being a kid</b><q>Are you a real chipmunk?</q><span>Paws is honest that it's an AI helper. After a first win, it may ask you to give it a nickname.</span></li>
-    </ol>
-  </div>
-</aside>
-
-<!-- Mom's phone: a drawer on the right edge of the window. -->
-<button class="drawer-tab" id="phone-tab" aria-controls="drawer" aria-expanded="true">📱 <span>Mom's phone</span></button>
-<div class="drawer" id="drawer">
-  <div class="drawer-head"><span>📱 Mom's phone</span><button class="phone-hide" id="phone-hide">Hide ›</button></div>
-  <div class="phone" aria-label="Mom's phone">
-    <div class="phone-notch"></div>
-    <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
-    <div class="phone-date" id="date">Tuesday</div>
-    <div class="phone-feed" id="feed" aria-live="polite">
-      <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
+  <section class="block">
+    <h2>Who it's for</h2>
+    <div class="cards two">
+      <article class="card">
+        <p class="card-tag">The user</p>
+        <h3>The kid, 5 to 11</h3>
+        <p>Talks to Paws when something feels too big, too boring, or too hard. Paws follows wherever their brain goes, then helps them find one tiny way back in.</p>
+      </article>
+      <article class="card">
+        <p class="card-tag">The customer</p>
+        <h3>The parent</h3>
+        <p>Feels the pain every night, can set it up from a link, and stays in the loop: wins the kid chooses to share, heads-ups on health and hard days, and safety alerts that always go through.</p>
+      </article>
     </div>
-  </div>
-  <p class="phone-caption">Maya decides which wins get shared. Health and safety alerts always go through.</p>
-</div>
+    <p class="aside">Later, therapists and pediatricians become a channel ("my kid's doctor recommended it"), not the customer. Clinical use brings medical claims and health-privacy rules, so Paws stays a coach, not a treatment.</p>
+  </section>
 
-<template id="note-tpl">
-  <article class="note">
-    <div class="note-head"><span class="note-app">🐿️ PAWS</span><span class="note-time">now</span></div>
-    <p class="note-flag" hidden>DEMO SAFETY ALERT</p>
-    <h3 class="note-headline"></h3>
-    <p class="note-line note-why" hidden><b>What helped:</b> <span></span></p>
-    <p class="note-line note-tip" hidden><b></b> <span></span></p>
-  </article>
-</template>
+  <section class="block">
+    <h2>How it's designed</h2>
+    <ul class="points">
+      <li><b>Paws chooses, the rules don't bend.</b> Coaching moves (listening, naming a feeling, tiny steps, stars, brain facts) are tools Paws picks from in the moment. Safety, health heads-ups, honesty and "never give the answer" are fixed rules.</li>
+      <li><b>The page checks the model.</b> The whiteboard works out the math itself and only writes an answer once the kid has said the right one, so it can't show a wrong or unearned answer.</li>
+      <li><b>The kid owns their wins.</b> Paws asks before telling Mom about a win. Health questions and safety concerns go to the parent without asking.</li>
+      <li><b>Grounded or silent.</b> Brain facts come from a small cited knowledge base written for kids. No diagnosis, no medicine advice, and "that's a great question for your grown-up" when it doesn't know.</li>
+    </ul>
+  </section>
 
-<script src="https://unpkg.com/@tavus/embed@latest"></script>
-<script src="doodles.js"></script>
-<script src="board.js"></script>
-<script src="app.js"></script>
+  <section class="block">
+    <h2>What's built vs. what I'd build next</h2>
+    <div class="cards two">
+      <article class="card built">
+        <p class="card-tag">Built, and in this demo</p>
+        <ul>
+          <li>Paws on Tavus CVI, with a stock cartoon face</li>
+          <li>A whiteboard Paws draws on: feelings, tiny steps, and math worked out together one move at a time</li>
+          <li>A star chart, with a brain-fact picture when a moment shows how their brain works</li>
+          <li>Mom's phone, live: wins, heads-ups, and safety alerts</li>
+          <li>Safety rules, including what to do when the grown-up at home is the problem</li>
+          <li>A cited knowledge base and scripted kid personas that test the rules against the live PAL</li>
+        </ul>
+      </article>
+      <article class="card next">
+        <p class="card-tag">Next, with time to flesh it out</p>
+        <ul>
+          <li><b>It remembers.</b> Tasks, habits, and what works for this kid, from one session to the next</li>
+          <li><b>It keeps them on track across days.</b> Routines, check-ins, and habits that build</li>
+          <li><b>A PAL for the parent.</b> Coaching for the parent through the lens of what their kid is struggling with</li>
+          <li><b>A parent app with push</b> instead of a phone mockup</li>
+          <li><b>Their character.</b> A cartoon of the kid's choice, not a doctor (the coat here is the stock face)</li>
+          <li><b>Safe for kids in production.</b> Tavus's terms are written for users 18 and up today, so a kids' launch needs Tavus's sign-off, verifiable parental consent under COPPA, clear camera and data rules, and a human safety team behind the alerts</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="block finale">
+    <h2>Try it</h2>
+    <p>You'll get a quick tour of the screen, then the call. Talk out loud as the kid, and use the guide on the left for ideas.</p>
+    <a class="enter" href="demo.html?tour">Enter the demo</a>
+  </section>
+</main>
 </body>
 </html>

@@ -41,8 +41,8 @@ function showNotification({ kind, headline, why_it_worked, tip }) {
   phone.announce();
 }
 
-// Mom's phone is a drawer on the window's right edge: open at first, slid away when the call starts,
-// and back out on a click or a new note.
+// Mom's phone is a drawer on the window's right edge: tucked away until the tour, a click or a new note
+// brings it out.
 const phone = (() => {
   const tab = document.getElementById("phone-tab");
   let inCall = false;
@@ -67,9 +67,11 @@ const phone = (() => {
     set(true);
     if (!pinned) timer = setTimeout(() => set(false), ms);
   }
-  peek(2500); // a quick look at the phone on arrival, then out of the board's way
-
   return {
+    show(open) {
+      pinned = false;
+      set(open);
+    },
     callStarted() {
       inCall = true;
       pinned = false;
@@ -164,8 +166,8 @@ embed.addEventListener("tavus:tool-call", (e) => {
   reply(tool_call_id, "success", { delivered: true, kind });
 });
 
-// The guide is a drawer on the window's left edge: open for a first read, slid away when the call
-// starts so Paws is in full view, and back out on a click until it's hidden again.
+// The guide is a drawer on the window's left edge: tucked away until the tour or a click brings it out,
+// and slid away when the call starts so Paws is in full view.
 const guide = (() => {
   const tab = document.getElementById("guide-tab");
   function set(open) {
@@ -174,7 +176,7 @@ const guide = (() => {
   }
   tab.addEventListener("click", () => set(true));
   document.getElementById("guide-hide").addEventListener("click", () => set(false));
-  return { callStarted: () => set(false) };
+  return { show: set, callStarted: () => set(false) };
 })();
 
 embed.addEventListener("tavus:conversation-started", () => {
