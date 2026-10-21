@@ -157,7 +157,8 @@ embed.addEventListener("tavus:tool-call", (e) => {
   }
 
   const kind = clean(args.kind);
-  const headline = clean(args.headline);
+  // A safety alert always reaches the phone, even if the model left the headline blank.
+  const headline = clean(args.headline) || (kind === "safety" ? "Paws flagged a safety concern. Please check in." : "");
   if (!KINDS.has(kind) || !headline) {
     reply(tool_call_id, "error", "kind must be win, heads_up or safety, and headline is required");
     return;
@@ -189,7 +190,12 @@ document.addEventListener("click", (e) => {
   if (open !== "phone" && document.body.classList.contains("phone-open")) phone.show(false);
 });
 
+// Each call starts fresh: the last call's stars and phone notes belong to that call, not the page.
 embed.addEventListener("tavus:conversation-started", () => {
+  stars.querySelectorAll(".star").forEach((s) => s.remove());
+  starsEmpty.hidden = false;
+  feed.querySelectorAll(".note").forEach((n) => n.remove());
+  empty.hidden = false;
   guide.callStarted();
   phone.callStarted();
 });

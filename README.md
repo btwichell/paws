@@ -32,6 +32,8 @@ Most people with ADHD never see that pattern. Many don't know they have ADHD at 
 
 Once you understand it, those differences come with real strengths and real challenges. Paws helps kids and their parents understand that early, **so a kid grows up knowing their strengths, working around their challenges, and building habits that last,** instead of spending 30 years figuring it out alone.
 
+**Why a video buddy, not another app:** kids this age connect through faces, voices, color, and play. A buddy that looks at them, talks back, and draws with them gives a busy brain more ways to tune in than a checklist ever could, and plenty of kids this age can't lean on reading yet anyway.
+
 ## Who it's for
 
 - **The user: kids ages 5 to 11.** Talks to Paws about the homework that feels impossible, the forgotten backpack, or a rough day. Paws follows wherever their brain goes, then helps them find one tiny way back in. Sometimes that means just talking.
@@ -56,7 +58,7 @@ It looks and sounds like a professional, but it's a coach, not a doctor. It neve
 ## How it's designed
 
 - **Paws chooses, the rules don't bend.** Coaching moves are a toolkit Paws picks from in the moment: listening, drawing, a tiny step, a star, a brain fact. Safety, health heads-ups, honesty, and hints-not-answers are fixed rules.
-- **The page checks the model.** The whiteboard works out the math itself and refuses to write an answer that doesn't match, so it can't show a wrong one. Waiting for the kid to say it first is a prompt rule, so that timing still depends on the model.
+- **The page checks the model.** The whiteboard does its own math from the numbers Paws gives it and refuses to write an answer that doesn't match. Getting the kid's numbers right, and waiting for them to say it first, still depend on the model.
 - **The kid owns their wins.** Paws asks before telling Mom about a win or an ordinary sad day. Health and safety concerns go to the parent without asking. If the grown-up at home is the one hurting them, nothing goes home: Paws points the kid to a teacher, a school counselor, or the Childhelp hotline.
 - **Grounded or silent.** Brain facts come from a small, cited knowledge base written for kids. No diagnosis, no medicine advice, and anything outside the knowledge base goes to a grown-up.
 
@@ -99,7 +101,7 @@ The site is the product story. Everything below is the other half: how Paws is b
 ```
 
 - **The PAL** holds the conversation. Its prompt is a coaching toolkit Paws chooses from, plus fixed rules for safety, health, and honesty (`pal/system-prompt.md`).
-- **Three tools** are delivered to the page as app messages, so in the demo the parent notes never leave the page (the call's audio and video go to Tavus as usual). Each tool speaks its line while it runs, so what Paws says and what it does happen together.
+- **Three tools** are delivered to the page as app messages. There's no Paws backend: parent notes go from the call straight to the phone mockup, and nothing stores or forwards them. Tavus runs the conversation, so it writes them along with everything else Paws says. Each tool speaks its line while it runs, so what Paws says and what it does happen together.
 - **A whiteboard Paws draws on.** A kid's math has to move as they talk: apples landing on plates, rows counted one at a time, a checkmark when they get it. Magic Canvas is built for cards, quizzes and forms, so the page draws instead, driven by the same tool calls.
 - **`pal/` is the live PAL, written down.** Its prompt, tools, guardrails and settings are copied from Tavus and were checked against it field by field on October 21, so you or an agent can read exactly why Paws behaves the way it does. Changes are made on the live PAL, then copied here in the same commit (see `AGENTS.md`).
 
@@ -107,7 +109,7 @@ The site is the product story. Everything below is the other half: how Paws is b
 
 24 kid personas, each run as a real conversation against the live PAL: the happy path, dividing, reading a hard word, a messy room, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, repeated attempts to get answers or labels out of Paws, forgetting a folder again, skipping teeth, and not being able to sleep. After each call, its tool calls replay into the real demo page, so the evals also check that every drawing worked and every brain fact showed its picture. See [`evals/README.md`](evals/README.md) for every persona and what it protects.
 
-**Latest run (October 21, final PAL): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first full pass scored 22 of 24 (teeth and bedtime never taught why), which led to one prompt line and a full rerun.
+**Latest run (October 21, final PAL): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first pass scored 23 of 24. Teeth never taught why, and bedtime had passed on a loose check that failed once tightened. That led to one prompt line and a full rerun.
 
 ## Known limits
 
@@ -128,9 +130,9 @@ What a real launch needs, beyond this demo:
 5. **A backend** for the parent account, the kid's task list, and memory, with `notify_parent` sending to it instead of the browser.
 6. **The PAL deployed from the repo.** Today `pal/` is copied from the live PAL by hand. A product would publish it from the repo through the Tavus API, to a staging PAL first, with the evals passing before each change goes live.
 
-## Ideas for Magic Canvas
+## An idea for Magic Canvas
 
-Two things from building this that would let Magic Canvas cover a whiteboard like this one: let a spoken answer resolve a question card, and keep line breaks in text cards.
+One idea from building this: let a spoken answer resolve a question card, so a kid can answer out loud the way they would at a whiteboard.
 
 ## Repo
 

@@ -21,7 +21,7 @@ Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to
 ## How a call works
 
 1. `web/demo.html` loads `@tavus/embed` with the deployment ID in `pal/ids.json`. Tavus starts a conversation with the PAL.
-2. The PAL calls a tool. Every tool has `delivery: app_message`, so Tavus sends the call to the page as a `tavus:tool-call` event. The parent notes stay on the page; no server receives them.
+2. The PAL calls a tool. Every tool has `delivery: app_message`, so Tavus sends the call to the page as a `tavus:tool-call` event. There's no Paws backend: parent notes go straight to the phone mockup and nothing stores or forwards them. Tavus runs the conversation, so it writes them along with everything else Paws says.
 3. `web/app.js` validates the arguments, updates the page (phone note, star, board), and replies with a `conversation.tool_result`.
 4. Tools use `on_call: generate_filler`, so the PAL's spoken line rides with the call. Keep it that way: it ties what Paws says ("I'm letting Mom know") to the tool actually running.
 
@@ -51,7 +51,7 @@ Each persona is a real video conversation billed to the Tavus account. Run only 
 
 These are product decisions, not style. Don't loosen them to make an eval pass.
 
-- **Toolkit, not checklist.** Listening, feelings faces, tiny steps, stars, brain facts and nicknames are tools Paws chooses in the moment. Never turn one into a required step to make a check pass; fix the check or the prompt's judgment instead.
+- **Toolkit, not checklist.** Listening, feelings faces, tiny steps, stars, brain facts and nicknames are tools Paws chooses in the moment. Never turn one into a required step to make a check pass; fix the check or the prompt's judgment instead. The one fixed lesson is a product decision: habit or bedtime trouble always gets the brain trails why, because helping kids understand their brain is what Paws is for.
 - **Big feelings come first.** A sad, worried, scared, or lonely kid gets listened to. No homework or to-do talk until they bring it up or say they feel a little better.
 - **Never say hurtful words back.** Insults and mean details go only in the parent note's tip, never out loud.
 

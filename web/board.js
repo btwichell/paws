@@ -538,7 +538,8 @@ const PawsBoard = (() => {
       if (typeof scene === "string") return scene;
       current = { kind, key, scene, revealed: false };
       const svg = scene.svg;
-      show(text(args.title, 60) || scene.title, [svg]);
+      // The title comes from the board's own numbers, so it can't state an equation the picture doesn't show.
+      show(scene.title, [svg]);
       if (scene.defaultStep && int(args.step, 0, 1000) === null) scene.go(scene.defaultStep);
     }
     const { scene } = current;
