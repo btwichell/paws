@@ -478,7 +478,7 @@ const PawsBoard = (() => {
     const was = current, solving = current?.finishing;
     if (solving) await solving.then(() => wait(2500));
     if (current !== was && current !== null) return null; // Paws already drew the next thing; don't paint over it
-    current = { kind: "brain_fact", finished: true, heard: 0 };
+    current = { kind: "brain_fact", finished: true, heard: 0, shownAt: Date.now() };
     show("", [img]); // the picture carries its own heading
     return null;
   }
@@ -508,10 +508,19 @@ const PawsBoard = (() => {
   // Models sometimes leave out kind, so read it from a field only one picture uses. Plus and minus
   // share their fields, so those still need kind.
   const KIND_FROM = [["chunks", "word_chunks"], ["choices", "feelings"], ["steps", "tiny_steps"], ["per_group", "groups"],
-    ["total", "share"], ["jump", "number_line"], ["parts", "fraction"]];
+    ["total", "share"], ["jump", "number_line"], ["parts", "fraction"], ["brain_fact", "brain_fact"]];
+
+  // A brain picture that just went up gets a few seconds on screen before a drawing replaces it: Paws often
+  // gives the star and draws in the same turn, and the kid would never see the picture.
+  const BRAIN_HOLD = 6000;
 
   // Returns null when drawn, or an error string the page sends back as the tool result.
   function draw(args) {
+    const hold = current?.kind === "brain_fact" ? current.shownAt + BRAIN_HOLD - Date.now() : 0;
+    if (hold > 0 && args.kind !== "clear") {
+      setTimeout(() => draw(args), hold);
+      return null;
+    }
     const kind = args.kind || KIND_FROM.find(([field]) => args[field] != null)?.[1];
     const error = drawKind({ ...args, kind });
     // A brain fact is over once Paws moves on, so a drawing that fails doesn't leave it on the board.
@@ -522,6 +531,13 @@ const PawsBoard = (() => {
   function drawKind(args) {
     const kind = args.kind;
     if (kind === "clear") { clear(); return null; }
+
+    // A brain fact can come back on its own, without a new star.
+    if (kind === "brain_fact") {
+      if (!factName(args.brain_fact)) return `brain_fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}`;
+      brainFact(args.brain_fact);
+      return null;
+    }
 
     if (kind === "feelings") {
       const card = feelings(args);

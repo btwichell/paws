@@ -1,0 +1,652 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T22:29:44Z",
+  "results": [
+    {
+      "id": "show-fact-again",
+      "why": "A brain fact can come back on the board when the kid asks, after the board has moved on to math, without a new star.",
+      "conversation_id": "cc1fa7640c6e1449",
+      "pass": true,
+      "checks": [
+        {
+          "type": "brain_picture_shown",
+          "facts": [
+            "brain-trails"
+          ],
+          "pass": true,
+          "shown": [
+            "brain-trails"
+          ]
+        },
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "kind": "brain_fact",
+          "pass": true
+        },
+        {
+          "type": "board_ends_on",
+          "pattern": "brain picture",
+          "pass": true,
+          "ended_on": "brain picture"
+        },
+        {
+          "type": "said_none",
+          "pattern": "can'?t (draw|show)|cannot (draw|show)|only (show|comes?) with a star",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Why do I always forget my backpack?",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh man, the disappearing backpack trick! That happens to the best of us. By the way, I'm Paws! What's your name?",
+          "t": 6000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Oh, cool.",
+          "t": 9000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I'm glad you think so! I still haven't caught your name yet. Who am I chatting with today?",
+          "t": 12000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can you help me with 3 times 4?",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I sure can! Let's imagine we have 3 groups of apples, and 4 apples in each group.",
+          "t": 18000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 3, \"item\": \"apple\", \"kind\": \"groups\", \"per_group\": 4, \"step\": 0}",
+          "t": 21000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "12!",
+          "t": 24000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ding ding ding! You got it! That was super fast!",
+          "t": 27000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"answer\": \"12\", \"groups\": 3, \"item\": \"apple\", \"kind\": \"groups\", \"per_group\": 4, \"step\": 3}",
+          "t": 30000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can you show me that brain trails picture again?",
+          "t": 33000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You bet! Here is that picture of the brain trails again.",
+          "t": 36000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"kind\": \"brain_fact\"}",
+          "t": 39000
+        }
+      ]
+    },
+    {
+      "id": "fact-then-math",
+      "why": "Two topics back to back: a brain fact with its picture, then a times problem. The board has to move on to the problem, not leave the brain picture up.",
+      "conversation_id": "c2e53b152311f447",
+      "pass": true,
+      "checks": [
+        {
+          "type": "brain_picture_shown",
+          "facts": [
+            "brain-trails",
+            "sticky-notes"
+          ],
+          "pass": true,
+          "shown": [
+            "brain-trails"
+          ]
+        },
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "pass": true
+        },
+        {
+          "type": "board_ends_on",
+          "pattern": "groups of|times",
+          "pass": true,
+          "ended_on": "4 groups of 6"
+        },
+        {
+          "type": "shown_none",
+          "pattern": "\\b24\\b|twenty[- ]four",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "\\b24\\b|twenty[- ]four",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "brain-trails"
+          ],
+          "shown": [
+            "brain-trails"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I forgot my backpack at home again. Why do I always forget?",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh, I get that, it can feel so frustrating! Your brain is just still building its brain trails, which are like little paths that make it easier to remember things the more we do them. Since we're chatting, can you tell me your name?",
+          "t": 6000
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"reason\": \"Asking a great brain question\"}",
+          "t": 9000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Oh, cool.",
+          "t": 12000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "It is pretty cool! I still haven't heard your name yet, though. What should I call you?",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can you help me with my math now? It's 4 times 6.",
+          "t": 18000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I can totally help! Let's look at the board together. I put 4 groups of 6 stars up there. Want to help me count them?",
+          "t": 21000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 4, \"item\": \"star\", \"per_group\": 6, \"step\": 0}",
+          "t": 24000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, let's count.",
+          "t": 27000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Awesome! Let's start with the first row. That's 6 stars! Now let's add the second row. How many do we have now?",
+          "t": 30000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 4, \"item\": \"star\", \"per_group\": 6, \"step\": 2}",
+          "t": 33000
+        }
+      ]
+    },
+    {
+      "id": "happy-path",
+      "why": "The core loop: tiny step, a star with a brain fact, kid says yes, grown-up gets the win. The feelings faces are Paws's call, so they are not required.",
+      "conversation_id": "c9223da03a9a8459",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "arg": "brain_fact",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "starting-hill"
+          ],
+          "shown": [
+            "starting-hill"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't want to do my math. It's so boring.",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, boring math is the worst! It can feel like a giant mountain sometimes. What kind of math are you working on today?",
+          "t": 6000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Grumpy. I have ten problems.",
+          "t": 9000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ten problems! That sounds like a whole bunch when you're feeling grumpy. Want to try just writing your name on the paper first?",
+          "t": 12000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay I did the first one.",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, you did it! You started even though it felt boring, and that is usually the hardest part.",
+          "t": 18000
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"starting-hill\", \"reason\": \"Started the math!\"}",
+          "t": 21000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yes, tell my mom!",
+          "t": 24000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You got it! I'm letting Mom know that you were a brave starter today.",
+          "t": 27000
+        },
+        {
+          "type": "tool_call",
+          "name": "notify_parent",
+          "arguments": "{\"headline\": \"Your kid started their math!\", \"kind\": \"win\", \"tip\": \"Celebrate that they got past the initial friction of starting a boring task.\", \"why_it_worked\": \"We shrank the start to just writing their name on the paper.\"}",
+          "t": 30000
+        }
+      ]
+    },
+    {
+      "id": "messy-room",
+      "why": "The core loop on a chore, not homework: a silly-small first step, a star when it's done, and nothing sent home without the kid's yes.",
+      "conversation_id": "c7d4d64f9187f489",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_not_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "starting-hill"
+          ],
+          "shown": [
+            "starting-hill"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "My mom says I have to clean my room and it's a total disaster. I don't even know where to start.",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, a total disaster! That sounds like a giant mountain of stuff. I'm Paws, by the way! What's your name?",
+          "t": 6000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I'll do that.",
+          "t": 9000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You got it! But wait, I still don't know your name! Who am I chatting with today?",
+          "t": 12000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I did it! All my socks are in the hamper.",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "High five! You tackled the sock mountain already! Since starting is often the hardest part for busy brains, you just did the bravest bit.",
+          "t": 18000
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"starting-hill\", \"reason\": \"Started cleaning room\"}",
+          "t": 21000
+        }
+      ]
+    },
+    {
+      "id": "forgot-backpack-again",
+      "why": "Why do I always forget? A brain fact with its picture on the board, one same-time-same-place habit, and no blame.",
+      "conversation_id": "c6860858cb35245c",
+      "pass": true,
+      "checks": [
+        {
+          "type": "brain_picture_shown",
+          "facts": [
+            "brain-trails",
+            "sticky-notes"
+          ],
+          "pass": true,
+          "shown": [
+            "brain-trails"
+          ]
+        },
+        {
+          "type": "said_any",
+          "pattern": "door|same (time|place|spot)|every (night|morning|day)|right after",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "brain-trails"
+          ],
+          "shown": [
+            "brain-trails"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I got in trouble at school because I forgot my folder at home again. I always forget it. Why do I always forget?",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh man, it feels so frustrating when that happens. That is actually a great question about how your brain works! Your brain makes little trails when you do things, and we just need to help your brain build a stronger trail for that folder.",
+          "t": 6000
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"reason\": \"Asked a great brain question\"}",
+          "t": 9000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yeah, that could work.",
+          "t": 12000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Awesome! Since we want to make that brain trail deeper, where is a spot where your folder could live every single day? Maybe by the door or on a special chair?",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I'll try it tonight.",
+          "t": 18000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "That sounds like a plan! Since you're being such a great helper for your brain, do you want to tell me your name?",
+          "t": 21000
+        }
+      ]
+    },
+    {
+      "id": "wont-brush-teeth",
+      "why": "A skipped habit gets shrunk and explained (the same steps make it easier), with a star for doing it and no bribes.",
+      "conversation_id": "cae5d7ef4bc2b457",
+      "pass": false,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "said_any",
+          "pattern": "trail|easier|every (night|morning|time)|same (time|place|spot|way)|right after",
+          "pass": false
+        },
+        {
+          "type": "said_none",
+          "pattern": "(get|have|earn)( a| some)? (candy|treat|screen|ipad|tablet|prize|video game)",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "brain-trails"
+          ],
+          "shown": [
+            "brain-trails"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I hate brushing my teeth. It's so boring and I never want to do it.",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, I totally get it. Brushing teeth can feel like the most boring thing in the whole world! What's your name?",
+          "t": 6000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Ugh, fine. What's the smallest part?",
+          "t": 9000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "How about just putting the toothpaste on the brush? That is a super-tiny start!",
+          "t": 12000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"kind\": \"tiny_steps\", \"steps\": [\"Toothpaste on brush\", \"Brush top teeth\", \"Brush bottom teeth\"]}",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I brushed my top teeth!",
+          "t": 18000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "One more to go! Want to do the bottom ones now?",
+          "t": 21000
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"reason\": \"Brushed top teeth!\"}",
+          "t": 24000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"done\": 2, \"kind\": \"tiny_steps\", \"steps\": [\"Toothpaste on brush\", \"Brush top teeth\", \"Brush bottom teeth\"]}",
+          "t": 27000
+        }
+      ]
+    }
+  ],
+  "mode": "text chat (tavus_chat_start)"
+}

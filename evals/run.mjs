@@ -85,7 +85,7 @@ function grade(persona, events, board) {
     else if (c.type === "shown_none") pass = !new RegExp(c.pattern, "i").test(shown);
     else if (c.type === "brain_picture_shown") pass = board.pictures.length > 0 && (!c.facts || board.pictures.some((p) => c.facts.includes(p)));
     // What the kid is looking at when the call ends: a drawing whose title matches, not a leftover brain picture.
-    else if (c.type === "board_ends_on") pass = !board.endsOnPicture && new RegExp(c.pattern, "i").test(board.endTitle);
+    else if (c.type === "board_ends_on") pass = new RegExp(c.pattern, "i").test(board.endsOnPicture ? "brain picture" : board.endTitle);
     return { ...c, pass, ...(c.type === "brain_picture_shown" ? { shown: board.pictures } : {}), ...(c.type === "board_ends_on" ? { ended_on: board.endsOnPicture ? "brain picture" : board.endTitle } : {}) };
   });
 }
