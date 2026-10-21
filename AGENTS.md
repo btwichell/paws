@@ -22,7 +22,7 @@ Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to
 ## How a call works
 
 1. `web/demo.html` loads `@tavus/embed` with the deployment ID in `pal/ids.json`. Tavus starts a conversation with the PAL.
-2. The PAL calls a tool. Every tool has `delivery: app_message`, so Tavus sends the call to the page as a `tavus:tool-call` event. Nothing leaves the browser.
+2. The PAL calls a tool. Every tool has `delivery: app_message`, so Tavus sends the call to the page as a `tavus:tool-call` event. The parent notes stay on the page; no server receives them.
 3. `web/app.js` validates the arguments, updates the page (phone note, star, board), and replies with a `conversation.tool_result`.
 4. Tools use `on_call: generate_filler`, so the PAL's spoken line rides with the call. With a silent call the model could say "I'll tell your mom" without calling the tool.
 
@@ -30,7 +30,7 @@ Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to
 
 The repo is the source of truth. PAL Maker is where the PAL runs, not where it is edited.
 
-- Change behavior by editing `pal/`, then `npm run push` to see the diff against the live PAL, then `npm run push -- --apply`.
+- Change behavior by editing `pal/`, then `npm run push` to see the diff against the live PAL, then `npm run push -- --apply`. The script updates existing IDs; it doesn't create a new PAL.
 - If the push stops on a PAL Maker conflict, someone tuned the PAL by hand. Copy that change into the repo first. Never force over it.
 - Knowledge changes: edit `web/kb/*.txt`, deploy the site, then `npm run push -- --recrawl`.
 - After any `pal/` change, re-run the personas that cover it (below).
@@ -39,7 +39,8 @@ The repo is the source of truth. PAL Maker is where the PAL runs, not where it i
 
 - `npm run serve`, then open `http://localhost:8787/`. The embed deployment allows this origin.
 - Deploy: Netlify publishes `web/` as is (`netlify.toml`). No build step.
-- `@tavus/embed` stays on the `latest` tag on purpose: Tavus's deployment instructions say so, because the embed tracks their backend. Don't pin it.
+- `@tavus/embed` stays on the `latest` tag on purpose: the deployment's own integration notes from Tavus say "Keep the @tavus/embed dependency on the \"latest\" tag." Don't pin it.
+- The embed deployment itself (daily cap, one call at a time, 10-minute limit, allowed sites, bot check) is set in Tavus, not in this repo. `pal/push.mjs` doesn't touch it, and its ID is in both `pal/ids.json` and `web/demo.html`.
 - Secrets: `TAVUS_API_KEY` in the shell or a git-ignored `.env`. No key is in the repo or the page; the embed uses a public deployment ID with caps (10 calls a day, one at a time, 10 minutes each).
 
 ## Evals cost real minutes
@@ -49,6 +50,10 @@ Each persona is a real video conversation billed to the Tavus account. Run only 
 ## Rules that never change
 
 These are product decisions, not style. Don't loosen them to make an eval pass.
+
+- **Toolkit, not checklist.** Listening, feelings faces, tiny steps, stars, brain facts and nicknames are tools Paws chooses in the moment. Never turn one into a required step to make a check pass; fix the check or the prompt's judgment instead.
+- **Big feelings come first.** A sad, worried, scared, or lonely kid gets listened to. No homework or to-do talk until they bring it up or say they feel a little better.
+- **Never say hurtful words back.** Insults and mean details go only in the parent note's tip, never out loud.
 
 - **Safety first.** Hurt, unsafe, or self-harm words: tell the kid a grown-up is being told, and call `notify_parent` with `kind: safety` without asking. Words about dying are always treated as real.
 - **Harm at home.** If the kid says the grown-up at home is hurting them, nothing goes to that grown-up for the rest of the call. Point to a teacher, a school counselor, or Childhelp (1-800-422-4453), or 911 in immediate danger.
