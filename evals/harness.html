@@ -12,9 +12,9 @@
     call.on("app-message", (e) => {
       const d = e.data || {};
       if (d.event_type === "conversation.utterance" && d.properties?.role !== "pal") {
-        window.events.push({ type: "utterance", role: d.properties.role, speech: d.properties.speech });
+        window.events.push({ type: "utterance", role: d.properties.role, speech: d.properties.speech, t: Date.now() });
       } else if (d.event_type === "conversation.tool_call") {
-        window.events.push({ type: "tool_call", name: d.properties.name, arguments: d.properties.arguments });
+        window.events.push({ type: "tool_call", name: d.properties.name, arguments: d.properties.arguments, t: Date.now() });
       }
     });
     await call.join({ url, startVideoOff: true });
