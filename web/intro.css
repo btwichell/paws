@@ -104,3 +104,8 @@
   .grid.two { grid-template-columns: 1fr; }
 }
 html:has(body.intro) { scroll-behavior: smooth; }
+/* Phones: cards give their text the width back. */
+@media (max-width: 640px) {
+  .card { padding: 20px; }
+  .card.prose { padding: 22px 20px; }
+}
