@@ -18,7 +18,7 @@
     "served_from": "web/brain/*.png",
     "shown_by": "award_star brain_fact (required on every star: a picture name or 'none'); the board waits for a just-solved problem before showing it"
   },
-  "board": "web/board.js renders draw_on_board on a whiteboard over the video; Magic Canvas is detached (voice answers did not clear cards, Markdown line breaks collapsed, images unavailable)",
+  "board": "web/board.js renders draw_on_board on a whiteboard over the video; Magic Canvas is detached: the board animates each step of the work as the kid talks",
   "guardrail_ids": [
     "gf565cd5eef5d",
     "g004e58c3eb54",

@@ -24,7 +24,7 @@ Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to
 1. `web/demo.html` loads `@tavus/embed` with the deployment ID in `pal/ids.json`. Tavus starts a conversation with the PAL.
 2. The PAL calls a tool. Every tool has `delivery: app_message`, so Tavus sends the call to the page as a `tavus:tool-call` event. The parent notes stay on the page; no server receives them.
 3. `web/app.js` validates the arguments, updates the page (phone note, star, board), and replies with a `conversation.tool_result`.
-4. Tools use `on_call: generate_filler`, so the PAL's spoken line rides with the call. With a silent call the model could say "I'll tell your mom" without calling the tool.
+4. Tools use `on_call: generate_filler`, so the PAL's spoken line rides with the call. Keep it that way: it ties what Paws says ("I'm letting Mom know") to the tool actually running.
 
 ## Source of truth
 
@@ -69,4 +69,4 @@ These are product decisions, not style. Don't loosen them to make an eval pass.
 - The parent phone is a page mockup. A real product needs a parent app with push and a human safety team behind safety alerts.
 - Memory is off: every demo call starts fresh.
 - The face (a chipmunk in a doctor's coat) is a stock Tavus face, not the planned kid-chosen character.
-- Tavus's terms are written for users 18 and up, so this is a demo for adults playing the kid, not a kids' launch.
+- Tavus's terms cover users 18 and up today, so this is a demo for adults playing the kid, not a kids' launch.

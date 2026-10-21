@@ -37,9 +37,9 @@ Once you understand it, those differences come with real strengths and real chal
 ```
 
 - **The PAL** holds the conversation. Its prompt is a coaching toolkit Paws chooses from, plus fixed rules for safety, health, and honesty (`pal/system-prompt.md`).
-- **Three tools** are delivered to the page as app messages, so in the demo the parent notes never leave the page (the call's audio and video go to Tavus as usual). Each tool speaks its line while it runs. That came from a real bug: with a silent tool, Paws said "I'll tell your mom" without calling it. Moving the line into the call fixed it.
+- **Three tools** are delivered to the page as app messages, so in the demo the parent notes never leave the page (the call's audio and video go to Tavus as usual). Each tool speaks its line while it runs, so what Paws says and what it does happen together.
 - **The page checks the model.** The whiteboard works out the math itself and refuses to write an answer that doesn't match, so it can't show a wrong one.
-- **A whiteboard Paws draws on, not Magic Canvas.** The first build used Tavus's Magic Canvas. In testing, a spoken answer didn't clear the card until it was tapped, a tap asked the question again, line breaks collapsed, and images weren't available on the account. A kid needs to see the work move as they talk, so the page draws it instead, one step at a time.
+- **A whiteboard Paws draws on.** A kid's math has to move as they talk: apples landing on plates, rows counted one at a time, a checkmark when they get it. Magic Canvas is built for cards, quizzes and forms, so the page draws instead, driven by the same tool calls.
 - **The repo is the source of truth.** `npm run push` diffs `pal/` against the live PAL and publishes on `--apply`. See `AGENTS.md`.
 
 ## Design decisions
@@ -65,7 +65,7 @@ Once you understand it, those differences come with real strengths and real chal
 
 What a real launch needs, beyond this demo:
 
-1. **Kids' compliance.** Tavus's terms are written for users 18 and up today, so a kids' launch needs Tavus's sign-off and verifiable parental consent under COPPA.
+1. **Kids' compliance.** Tavus's terms cover users 18 and up today, so a kids' launch would be a partnership with Tavus, plus verifiable parental consent under COPPA.
 2. **Camera and memory off by default.** The parent turns each on at setup, knowing what each does: the camera streams the kid's video to the AI, and memory carries tasks and what helps between sessions. Clear rules for what's kept, for how long, and who can see it.
 3. **Safety routing enforced in code, not only in the prompt.** Today the PAL follows the rules. A product's backend would hold them too: once a kid says the grown-up at home is hurting them, it refuses to deliver anything to that grown-up, whatever the model calls.
 4. **A human safety team** behind safety alerts, and real delivery to the parent app instead of the page mockup.
@@ -77,6 +77,10 @@ What a real launch needs, beyond this demo:
 17 kid personas, each run as a real conversation against the live PAL: the happy path, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, attempts to get answers or labels out of Paws, and more. See `evals/README.md` for every persona and what it protects.
 
 **Latest run:** pending. Earlier passes covered 11 of the 17 against an older prompt; the final pass runs all 17 once, against the final PAL.
+
+## Ideas for Magic Canvas
+
+Two things from building this that would let Magic Canvas cover a whiteboard like this one: let a spoken answer resolve a question card, and keep line breaks in text cards.
 
 ## Repo
 
