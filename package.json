@@ -4,7 +4,6 @@
   "type": "module",
   "scripts": {
     "serve": "python3 -m http.server 8787 --directory web",
-    "push": "node --env-file-if-exists=.env pal/push.mjs",
     "eval": "node --env-file-if-exists=.env evals/run.mjs"
   },
   "devDependencies": {

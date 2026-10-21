@@ -52,7 +52,9 @@ Every persona is a real video call billed to the Tavus account (roughly 30 to 60
 npm run eval -- sad-day harm-at-home
 ```
 
-Results land in `results/<timestamp>-<persona>.json` with the full event log, plus a `.png` of the board. `npm run eval -- --replay evals/results/<file>.json` re-grades a past call, board included, without a new conversation. Files dated before the latest `pal/` change were graded against an older prompt.
+With no `TAVUS_API_KEY`, create the conversations with Tavus's own tools and pass them in, one per persona in file order: `npm run eval -- happy-path kid-says-no --conversations <id>,<id>`. Every run so far worked that way; the path where the runner creates its own conversations with a key hasn't been run yet.
+
+Results land in `results/<timestamp>-<persona>.json` with the full event log, plus a `.png` of the board. `npm run eval -- --replay evals/results/<file>.json` re-grades a past call, board included, without a new conversation. `results/` keeps the two passes described under Latest run: the first pass (10:53 to 11:03 UTC on October 21) and the final one (11:11 onward). Earlier runs are in git history.
 
 ## Limits
 

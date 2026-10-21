@@ -9,9 +9,8 @@ Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to
 | `pal/system-prompt.md` | The PAL's brain. Coaching toolkit, then fixed "Always Rules" for safety, health, honesty. |
 | `pal/tools/*.json` | The three tools the PAL can call: `notify_parent`, `award_star`, `draw_on_board`. |
 | `pal/guardrails.json` | Five guardrails that back up the Always Rules. |
-| `pal/settings.json` | Greeting and conversation settings (turn-taking patience is high: kids pause a lot). |
+| `pal/settings.json` | Greeting, conversation settings (turn-taking patience is high: kids pause a lot), and the perception model. |
 | `pal/ids.json` | Live Tavus IDs: PAL, face, tools, documents, guardrails, embed deployment. |
-| `pal/push.mjs` | Publishes everything above to Tavus. Dry run by default. |
 | `web/kb/*.txt` | The knowledge base, written for kids and cited. Served by the site; Tavus crawls it from there. |
 | `web/demo.html`, `web/app.js` | The demo page: the Tavus embed, tool-call handlers, the mock parent phone. |
 | `web/board.js`, `web/doodles.js` | The whiteboard. It draws each `draw_on_board` call and checks answers itself. |
@@ -28,11 +27,12 @@ Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to
 
 ## Source of truth
 
-The repo is the source of truth. PAL Maker is where the PAL runs, not where it is edited.
+The live PAL on Tavus is what runs. `pal/` is that PAL written down, so a reader or an agent can see exactly why Paws behaves the way it does. The two must match: they were checked field by field on October 21, 2026.
 
-- Change behavior by editing `pal/`, then `npm run push` to see the diff against the live PAL, then `npm run push -- --apply`. The script updates existing IDs; it doesn't create a new PAL.
-- If the push stops on a PAL Maker conflict, someone tuned the PAL by hand. Copy that change into the repo first. Never force over it.
-- Knowledge changes: edit `web/kb/*.txt`, deploy it where Tavus crawls it (`kb_source` in `pal/ids.json`), then `npm run push -- --recrawl`.
+- To change behavior, read the live PAL first. If it differs from `pal/`, someone tuned it in PAL Maker: copy that change into the repo before anything else, and never overwrite it.
+- Make the change on the live PAL (the Tavus API, the Tavus MCP tools, or PAL Maker), and the same change in `pal/`, in one commit.
+- The system prompt's `## Tools` block summarizes the three tools. When a tool's description in `pal/tools/` changes, update that summary too.
+- Knowledge changes: edit `web/kb/*.txt`, deploy it where Tavus crawls it (`kb_source` in `pal/ids.json`), then ask Tavus to recrawl the three documents.
 - After any `pal/` change, re-run the personas that cover it (below).
 
 ## Running it
@@ -40,7 +40,7 @@ The repo is the source of truth. PAL Maker is where the PAL runs, not where it i
 - `npm run serve`, then open `http://localhost:8787/`. The embed deployment allows this origin.
 - Deploy: Netlify publishes `web/` as is (`netlify.toml`). No build step.
 - `@tavus/embed` stays on the `latest` tag on purpose: the deployment's own integration notes from Tavus say "Keep the @tavus/embed dependency on the \"latest\" tag." Don't pin it.
-- The embed deployment itself (daily cap, one call at a time, 10-minute limit, allowed sites, bot check) is set in Tavus, not in this repo. `pal/push.mjs` doesn't touch it, and its ID is in both `pal/ids.json` and `web/demo.html`.
+- The embed deployment itself (daily cap, one call at a time, 10-minute limit, allowed sites, bot check) is set in Tavus, not in this repo. Its ID is in both `pal/ids.json` and `web/demo.html`.
 - Secrets: `TAVUS_API_KEY` in the shell or a git-ignored `.env`. No key is in the repo or the page; the embed uses a public deployment ID with caps (10 calls a day, one at a time, 10 minutes each).
 
 ## Evals cost real minutes

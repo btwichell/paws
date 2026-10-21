@@ -15,7 +15,12 @@
    text and the demo picture start level with each other, the screen with Mom's phone beside it. */
 .hero { position: relative; min-height: 100svh; box-sizing: border-box; display: grid; grid-template-columns: var(--left) minmax(0, 1fr); column-gap: var(--gap); row-gap: 52px; align-items: start; align-content: center; padding: 40px 0 112px; }
 .hero-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.hero-meta { display: grid; justify-items: end; gap: 4px; }
 .hero-by { margin: 0; color: var(--dim); font: 700 15px var(--body); }
+.hero-gh, .finale-more a { color: var(--brand); font-weight: 700; text-decoration: none; }
+.hero-gh { font: 700 15px var(--body); }
+.hero-gh::after { content: " \2192"; }
+.hero-gh:hover, .finale-more a:hover { text-decoration: underline; }
 .lockup { display: flex; align-items: center; gap: 18px; }
 .lockup img { width: 88px; height: 88px; }
 .lockup-name { display: block; font: 700 64px/.95 var(--display); color: var(--ink); letter-spacing: -0.02em; }
@@ -75,6 +80,7 @@
 .finale { text-align: center; padding: 72px 0 8px; border-top: 1px solid var(--line); }
 .finale h2 { margin: 0 0 12px; font: 700 40px var(--display); }
 .finale p { color: var(--dim); font-size: 17px; margin: 0 auto 24px; max-width: 560px; }
+.finale .finale-more { margin: 28px auto 0; font-size: 15px; }
 
 /* Shorter laptop windows: tighten the hero so the scroll cue still shows. */
 @media (min-width: 901px) and (max-height: 780px) {
@@ -94,6 +100,7 @@
   .lockup-name { font-size: 44px; }
   .hero-art figcaption { width: 70%; margin-left: 4px; }
   .hero-copy { padding-top: 0; }
+  .hero-meta { justify-items: start; }
   .scroll-cue { display: none; }
   .block { padding: 36px 0; }
   .block-head { position: static; }

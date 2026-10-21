@@ -40,6 +40,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
 .brand h1 { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-variation-settings: "SOFT" 100; font-size: 30px; margin: 0; color: var(--ink); }
 .brand h1 img { width: 42px; height: 42px; }
 .brand p { margin: 2px 0 0; color: var(--dim); font-weight: 500; }
+/* Back to the intro page. */
+.back {
+  flex: none; display: inline-flex; align-items: center; margin-right: 6px; padding: 7px 14px 7px 10px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--card); color: var(--dim); font: 700 14px var(--body); text-decoration: none;
+}
+.back::before { content: "\2190"; margin-right: 6px; }
+.back:hover { color: var(--ink); border-color: var(--brand); }
 
 .stage { padding: 0 28px 28px; max-width: 1360px; margin: 0 auto; }
 /* Paws on the left, Paws's whiteboard on the right, the same height. */
@@ -249,6 +256,7 @@ svg .ink, svg.ink { transform-box: fill-box; transform-origin: center; }
   .brand h1 { font-size: 24px; gap: 6px; }
   .brand h1 img { width: 32px; height: 32px; }
   .brand p { font-size: 13px; margin-top: 0; }
+  .back { margin-right: 2px; padding: 6px 11px 6px 9px; font-size: 13px; }
   .stage { flex: 1; display: flex; flex-direction: column; width: 100%; padding: 0 16px calc(76px + env(safe-area-inset-bottom)); }
   .screens { flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .embed-box { flex: none; aspect-ratio: 4 / 3; max-height: none; border-radius: 16px; }

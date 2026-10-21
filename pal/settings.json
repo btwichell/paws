@@ -9,5 +9,6 @@
     "idle_engagement": "off",
     "greeting_mode": "on_join",
     "person_recognition": "off"
-  }
+  },
+  "perception_model": "raven-1"
 }
