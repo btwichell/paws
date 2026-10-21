@@ -1,10 +1,11 @@
 {
-  "name": "paws-homework-buddy",
+  "name": "paws",
   "private": true,
   "type": "module",
   "scripts": {
     "serve": "python3 -m http.server 8787 --directory web",
-    "eval": "node evals/run.mjs"
+    "push": "node --env-file-if-exists=.env pal/push.mjs",
+    "eval": "node --env-file-if-exists=.env evals/run.mjs"
   },
   "devDependencies": {
     "playwright": "1.61.1"

@@ -1,0 +1,13 @@
+{
+  "pal_name": "Paws",
+  "greeting": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+  "conversational_flow": {
+    "turn_detection_model": "sparrow-2",
+    "turn_taking_patience": "high",
+    "pal_interruptibility": "medium",
+    "voice_isolation": "near",
+    "idle_engagement": "off",
+    "greeting_mode": "on_join",
+    "person_recognition": "off"
+  }
+}
