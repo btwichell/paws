@@ -77,7 +77,6 @@ It looks and sounds like a professional, but it's a coach, not a doctor. It neve
 - **The parent half,** built on the same sessions the kid has with Paws.
 - **A parent app with push** instead of a phone mockup.
 - **Make it their own, and grow with them.** Kids pick their buddy's character, animation style, and the page's colors and themes. As they get older, the look and tone grow up too, from a cartoon friend at 6 to something closer to a coach at 11. Licensing could eventually bring in familiar characters like Bluey. Past that, a partner product for young adults could pick up where Paws leaves off, with its own more mature identity.
-- **A more flexible whiteboard.** The full times tables and the kid's own problems, still checked before anything shows.
 - **Handwritten work on iPad.** Let kids write out problems with a finger or stylus. Paws could follow their work, see where they get stuck, and coach the next step on a shared workspace.
 - **Safe for kids in production.** Tavus's terms cover users 18 and up, and this demo honors that. A launch for kids would need Tavus's approval, plus verifiable parental consent under COPPA, clear camera and data rules, and a human safety team behind the alerts.
 
@@ -118,7 +117,9 @@ The site is the product story. Everything below is the other half: how Paws is b
 - **The evals type the kid's lines into the call.** How Paws hears real kids talking, with pauses and mumbles, isn't covered by them.
 - **Phones:** the layout is built and checked for phones, but a full live call on a phone hasn't been verified yet.
 - **Camera on, memory off, for the demo.** The camera stays on so you see the full experience, and every call starts fresh. In a product both are off by default and the parent turns them on at setup.
-- **The whiteboard draws a fixed set of pictures** (groups up to 10, sharing, plus and minus, number lines, fractions, and word chunks) so every one can be checked. A bigger problem gets talked through instead. Finished pictures clear once the kid moves on.
+- **The whiteboard draws a fixed set of pictures** (feelings faces, tiny steps, groups up to 10, sharing, plus and minus, number lines, fractions, word chunks for reading, and brain facts) so every one can be checked. A bigger problem gets talked through instead. Finished pictures clear once the kid moves on.
+  - **Spelling is off the board for now.** Writing the word on the board handed the kid the answer, so Paws gives sound hints out loud instead.
+  - **Next: flesh the drawing options way out.** The full times tables, the kid's own problems, and spelling sound boxes that fill in one letter at a time as the kid spells, all still checked before anything shows.
 - **The parent phone is a mockup** on the page, not a notification service.
 
 ## Taking it to production
