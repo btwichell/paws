@@ -113,6 +113,7 @@ function awardStar(args, toolCallId) {
   star.querySelector(".star-reason").textContent = reason;
   starsEmpty.hidden = true;
   stars.append(star);
+  stars.scrollLeft = stars.scrollWidth; // phones keep the stars on one scrolling line: show the newest
   // The brain fact rides on the star, so the picture can't be skipped when Paws says the fact.
   if (args.brain_fact) PawsBoard.brainFact(args.brain_fact); // "none" when this star has no fact
   reply(toolCallId, "success", { stars: stars.querySelectorAll(".star").length });
@@ -178,6 +179,15 @@ const guide = (() => {
   document.getElementById("guide-hide").addEventListener("click", () => set(false));
   return { show: set, callStarted: () => set(false) };
 })();
+
+// Phones: the guide and Mom's phone are sheets over the page, so a tap outside one puts it away.
+const phoneWidth = matchMedia("(max-width: 640px)");
+document.addEventListener("click", (e) => {
+  if (!phoneWidth.matches || document.body.classList.contains("tour-on")) return;
+  const open = e.target.closest(".guide, .guide-tab") ? "guide" : e.target.closest(".drawer, .drawer-tab") ? "phone" : null;
+  if (open !== "guide" && document.body.classList.contains("guide-open")) guide.show(false);
+  if (open !== "phone" && document.body.classList.contains("phone-open")) phone.show(false);
+});
 
 embed.addEventListener("tavus:conversation-started", () => {
   guide.callStarted();

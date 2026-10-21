@@ -238,3 +238,74 @@ svg .ink, svg.ink { transform-box: fill-box; transform-origin: center; }
 .tour-next:hover { filter: brightness(1.08); }
 .tour-focus { outline: 3px solid var(--brand); outline-offset: 4px; transition: outline-color .3s; }
 .guide.tour-focus, .drawer.tour-focus { outline: none; }
+
+/* Phones: everything a visitor needs fits one screen, top to bottom in the desktop's order. Paws on video,
+   the whiteboard under it, the star chart under that, and a bar along the bottom for the guide and Mom's
+   phone. Both drawers rise from that bar as sheets, and Mom's phone stops below the video, so Paws stays
+   in view when a note arrives during a call. */
+@media (max-width: 640px) {
+  body:has(> main.stage) { display: flex; flex-direction: column; min-height: 100svh; }
+  .top { flex: none; width: 100%; margin: 0; padding: 10px 16px 8px; }
+  .brand h1 { font-size: 24px; gap: 6px; }
+  .brand h1 img { width: 32px; height: 32px; }
+  .brand p { font-size: 13px; margin-top: 0; }
+  .stage { flex: 1; display: flex; flex-direction: column; width: 100%; padding: 0 16px calc(76px + env(safe-area-inset-bottom)); }
+  .screens { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .embed-box { flex: none; aspect-ratio: 4 / 3; max-height: none; border-radius: 16px; }
+  .side { flex: 1; height: auto; min-height: 180px; }
+  .board { border-width: 6px; padding: 10px 14px 28px; }
+  .below { flex: none; margin-top: 0; }
+  .stars { margin-top: 10px; gap: 6px 10px; padding: 8px 12px; border-radius: 14px; flex-wrap: nowrap; }
+  .stars-title { font-size: 15px; }
+  .stars-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .stars-row::-webkit-scrollbar { display: none; }
+  .stars-empty { font-size: 13px; line-height: 1.3; }
+  .star { flex: none; font-size: 13px; padding: 3px 10px 3px 5px; }
+
+  /* The bottom bar: the guide on the left, Mom's phone on the right, as on a wide screen. */
+  .guide-tab, .drawer-tab {
+    top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); transform: none; rotate: none; writing-mode: horizontal-tb;
+    justify-content: center; height: 52px; padding: 0 12px; white-space: nowrap; border-radius: 16px; box-shadow: 0 8px 22px rgba(40, 20, 0, .22);
+  }
+  .guide-tab { left: 16px; right: calc(50% + 5px); }
+  .drawer-tab { left: calc(50% + 5px); right: 16px; }
+
+  /* Both drawers are sheets that rise from the bottom edge. */
+  .guide, .drawer {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; border-radius: 22px 22px 0 0;
+    transform: translateY(105%); box-shadow: 0 -14px 40px rgba(40, 20, 0, .25);
+  }
+  .guide { height: min(86svh, 720px); border-right: 0; }
+  body:has(> main.stage)::after { /* dims the page behind the open guide */
+    content: ""; position: fixed; inset: 0; z-index: 28; background: rgba(40, 20, 0, .3);
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  body.guide-open::after { opacity: 1; }
+  .guide-head { border-radius: 22px 22px 0 0; padding: 22px 18px 12px; }
+  .guide-head h2 { font-size: 20px; }
+  .guide-hide, .phone-hide { padding: 8px 14px; }
+  .guide-body { padding: 14px 18px calc(24px + env(safe-area-inset-bottom)); }
+  /* Mom's phone stops just under the video: its height is whatever the screen has left below Paws. */
+  .drawer {
+    height: max(320px, calc(100svh - 62px - (100vw - 32px) * .75 - 12px));
+    justify-content: flex-start; padding: 22px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .guide::before, .drawer::before { /* grabber along the sheet's top edge */
+    content: ""; position: absolute; left: 50%; top: 8px; width: 44px; height: 4px; margin: 0 0 0 -22px; border-radius: 2px;
+  }
+  .guide::before { background: rgba(232, 121, 43, .45); }
+  .drawer::before { background: #6b5a4e; }
+  .phone { flex: 1 1 auto; width: min(300px, 100%); max-width: none; height: auto; max-height: none; aspect-ratio: auto; border-radius: 30px; }
+  .phone-empty { margin: 16px 8px; }
+
+  /* The tour on a phone: the note sits at the top while a sheet rises below it, and moves to the bottom
+     when it's pointing at Paws. A sheet opened by the tour stops under the note. */
+  .tour-pop[data-side="top"], .tour-pop[data-side="bottom"] { left: 12px; right: 12px; width: auto; max-width: none; padding: 14px 16px 12px; }
+  .tour-pop[data-side="top"] { top: 12px; bottom: auto; }
+  .tour-pop[data-side="bottom"] { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .tour-title { font-size: 18px; }
+  .tour-body { font-size: 14.5px; }
+  .tour-actions { margin-top: 10px; }
+  .tour-on .guide, .tour-on .drawer { height: calc(100svh - var(--tour-pop-h, 200px) - 24px); }
+  .tour-focus { outline-offset: 2px; }
+}
