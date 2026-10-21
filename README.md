@@ -65,7 +65,7 @@ Once you understand it, those differences come with real strengths and real chal
 
 What a real launch needs, beyond this demo:
 
-1. **Kids' compliance.** Tavus's terms cover users 18 and up today, so a kids' launch would be a partnership with Tavus, plus verifiable parental consent under COPPA.
+1. **Kids' compliance.** Tavus's terms cover users 18 and up, and this demo honors that: it's for adults playing the kid. A launch for kids would need Tavus's approval, plus verifiable parental consent under COPPA.
 2. **Camera and memory off by default.** The parent turns each on at setup, knowing what each does: the camera streams the kid's video to the AI, and memory carries tasks and what helps between sessions. Clear rules for what's kept, for how long, and who can see it.
 3. **Safety routing enforced in code, not only in the prompt.** Today the PAL follows the rules. A product's backend would hold them too: once a kid says the grown-up at home is hurting them, it refuses to deliver anything to that grown-up, whatever the model calls.
 4. **A human safety team** behind safety alerts, and real delivery to the parent app instead of the page mockup.

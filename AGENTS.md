@@ -69,4 +69,4 @@ These are product decisions, not style. Don't loosen them to make an eval pass.
 - The parent phone is a page mockup. A real product needs a parent app with push and a human safety team behind safety alerts.
 - Memory is off: every demo call starts fresh.
 - The face (a chipmunk in a doctor's coat) is a stock Tavus face, not the planned kid-chosen character.
-- Tavus's terms cover users 18 and up today, so this is a demo for adults playing the kid, not a kids' launch.
+- Tavus's terms cover users 18 and up, and this demo honors that: it's for adults playing the kid.
