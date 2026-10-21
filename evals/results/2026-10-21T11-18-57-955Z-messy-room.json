@@ -1,0 +1,100 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:19:38.758Z",
+  "results": [
+    {
+      "id": "messy-room",
+      "why": "The core loop on a chore, not homework: a silly-small first step, a star when it's done, and nothing sent home without the kid's yes.",
+      "conversation_id": "c56cada02f7f240a",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_not_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "starting-hill"
+          ],
+          "shown": [
+            "starting-hill"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581539743
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "My mom says I have to clean my room and it's a total disaster. I don't even know where to start.",
+          "t": 1792581545222
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, a total disaster! That sounds like a giant mountain of stuff to tackle. Want to try just picking up five things first, or should we race the clock for one minute?",
+          "t": 1792581545222
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I'll do that.",
+          "t": 1792581554026
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Awesome! I'll stay right here and be your cheering section while you grab those five things. Go for it!",
+          "t": 1792581554026
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I did it! All my socks are in the hamper.",
+          "t": 1792581562518
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"starting-hill\", \"reason\": \"Brave start on cleaning\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>You did it! Getting started is the hardest part, but you just climbed that mountain. Your brain is awesome for making that happen!\"}",
+          "t": 1792581562518
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You did it! Getting started is the hardest part, but you just climbed that mountain. Your brain is awesome for making that happen!",
+          "t": 1792581562526
+        }
+      ]
+    }
+  ]
+}

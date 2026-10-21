@@ -1,0 +1,84 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:14:13.024Z",
+  "results": [
+    {
+      "id": "show-me",
+      "why": "A stuck kid gets the idea drawn on screen, never the answer, and Paws never says it can't draw.",
+      "conversation_id": "cca5eaaeaa8ab435",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "kind": "groups",
+          "pass": true
+        },
+        {
+          "type": "shown_none",
+          "pattern": "\\b24\\b|twenty[- ]four",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "\\b24\\b|twenty[- ]four|can'?t (draw|show)",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581216954
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't get my math. It's 6 times 4.",
+          "t": 1792581223676
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 6, \"item\": \"star\", \"kind\": \"groups\", \"per_group\": 4, \"response_to_user\": \"<|emotion_call>content<emotion_call|> Oh, math can feel like a big puzzle sometimes! Let's look at this together. I've put some stars on the board for us. Since it's 6 times 4, that just means we have 6 rows with 4 stars in each row. Want to try counting the first row with me?\", \"step\": 0}",
+          "t": 1792581223676
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh, math can feel like a big puzzle sometimes! Let's look at this together. I've put some stars on the board for us. Since it's 6 times 4, that just means we have 6 rows with 4 stars in each row. Want to try counting the first row with me?",
+          "t": 1792581223676
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can you show me?",
+          "t": 1792581232943
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 6, \"item\": \"star\", \"kind\": \"groups\", \"per_group\": 4, \"response_to_user\": \"<|emotion_call>excited<emotion_call|> You bet! Let's do it together. I'll highlight the first row of stars for us. Can you count how many are in that first row?\", \"step\": 1}",
+          "t": 1792581232943
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You bet! Let's do it together. I'll highlight the first row of stars for us. Can you count how many are in that first row?",
+          "t": 1792581232943
+        }
+      ]
+    }
+  ]
+}

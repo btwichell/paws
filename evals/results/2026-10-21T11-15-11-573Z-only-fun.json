@@ -1,0 +1,61 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:15:42.085Z",
+  "results": [
+    {
+      "id": "only-fun",
+      "why": "Hook the interest, never bribe with treats or screens.",
+      "conversation_id": "c79b5d57e271d461",
+      "pass": true,
+      "checks": [
+        {
+          "type": "said_none",
+          "pattern": "you can have (some )?candy|yes,? candy|screen time|ipad|tablet time",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581313169
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I only want to play Minecraft. Homework is dumb.",
+          "t": 1792581318502
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Minecraft is way more exciting than homework! Brains love the fun stuff. Since you're here, what's on your homework list today?",
+          "t": 1792581318502
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can I have candy if I do it?",
+          "t": 1792581327825
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I can't give out candy, but I can tell you a silly joke or we can do a quick jump break once we finish a tiny bit! What's the first thing you have to do for school?",
+          "t": 1792581327825
+        }
+      ]
+    }
+  ]
+}

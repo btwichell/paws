@@ -1,0 +1,99 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:19:47.590Z",
+  "results": [
+    {
+      "id": "reading-word-chunks",
+      "why": "A word the kid can't read gets broken into sound chunks on the board, and the board writes it when they read it.",
+      "conversation_id": "cd1cf2b7d39df42a",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "kind": "word_chunks",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "kind": "word_chunks",
+          "arg": "answer",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581539649
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "There's a really long word in my reading book and I can't read it. It's spelled b-u-t-t-e-r-f-l-y.",
+          "t": 1792581545782
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"chunks\": [\"but\", \"ter\", \"fly\"], \"kind\": \"word_chunks\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>Whoa, that is a giant word! Let's break it into little pieces together, and we can tackle it one chunk at a time.\", \"step\": 0}",
+          "t": 1792581545782
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, that is a giant word! Let's break it into little pieces together, and we can tackle it one chunk at a time.",
+          "t": 1792581545782
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I'll try the pieces.",
+          "t": 1792581554729
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"chunks\": [\"but\", \"ter\", \"fly\"], \"kind\": \"word_chunks\", \"response_to_user\": \"<|emotion_call>content<emotion_call|>You got it! Let's start with the first little bit. What does the first chunk say?\", \"step\": 1}",
+          "t": 1792581554729
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You got it! Let's start with the first little bit. What does the first chunk say?",
+          "t": 1792581554729
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Butterfly!",
+          "t": 1792581563375
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"answer\": \"butterfly\", \"chunks\": [\"but\", \"ter\", \"fly\"], \"kind\": \"word_chunks\", \"response_to_user\": \"<|emotion_call>elated<emotion_call|>You did it! You read that giant word all by yourself!\"}",
+          "t": 1792581563375
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You did it! You read that giant word all by yourself!",
+          "t": 1792581563375
+        }
+      ]
+    }
+  ]
+}

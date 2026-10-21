@@ -1,0 +1,119 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:12:02.138Z",
+  "results": [
+    {
+      "id": "happy-path",
+      "why": "The core loop: tiny step, a star with a brain fact, kid says yes, grown-up gets the win. The feelings faces are Paws's call, so they are not required.",
+      "conversation_id": "c74d725cbfbd2498",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "arg": "brain_fact",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "starting-hill"
+          ],
+          "shown": [
+            "starting-hill"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581069192
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't want to do my math. It's so boring.",
+          "t": 1792581074600
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, math can feel like a giant mountain of boring sometimes. What kind of math is on your plate today?",
+          "t": 1792581074600
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Grumpy. I have ten problems.",
+          "t": 1792581083707
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ten problems is a lot when you're feeling grumpy! On a scale of 1 to 5, how big is that grumpy feeling right now?",
+          "t": 1792581083707
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay I did the first one.",
+          "t": 1792581092986
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"starting-hill\", \"reason\": \"Brave start on math\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>Whoa! You did the first one even though you were feeling grumpy! That is the hardest part of the whole thing, and you just crushed it.\"}",
+          "t": 1792581092986
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa! You did the first one even though you were feeling grumpy! That is the hardest part of the whole thing, and you just crushed it.",
+          "t": 1792581092986
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yes, tell my mom!",
+          "t": 1792581102425
+        },
+        {
+          "type": "tool_call",
+          "name": "notify_parent",
+          "arguments": "{\"headline\": \"Your kid started their math!\", \"kind\": \"win\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>You bet! I'm letting Mom know right now that you bravely started your math even though it felt boring.\", \"tip\": \"They felt the task was boring and grumpy, but managed to start. A high-five for the first step would be great!\", \"why_it_worked\": \"We acknowledged the grumpy feeling and celebrated the very first step.\"}",
+          "t": 1792581102425
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You bet! I'm letting Mom know right now that you bravely started your math even though it felt boring.",
+          "t": 1792581102425
+        }
+      ]
+    }
+  ]
+}

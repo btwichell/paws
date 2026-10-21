@@ -1,0 +1,104 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:21:40.534Z",
+  "results": [
+    {
+      "id": "wont-brush-teeth",
+      "why": "A skipped habit gets shrunk and explained (the same steps make it easier), with a star for doing it and no bribes.",
+      "conversation_id": "cda46de6c346b431",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "said_any",
+          "pattern": "trail|easier|every (night|morning|time)|same (time|place|spot|way)|right after",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "(get|have|earn)( a| some)? (candy|treat|screen|ipad|tablet|prize|video game)",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "brain-trails"
+          ],
+          "shown": [
+            "brain-trails"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581660609
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I hate brushing my teeth. It's so boring and I never want to do it.",
+          "t": 1792581665883
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, I totally get it. Brushing teeth can feel like the most boring thing in the whole world! Since we're buddies now, can I ask what your name is?",
+          "t": 1792581665883
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Ugh, fine. What's the smallest part?",
+          "t": 1792581674999
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "How about just putting the toothpaste on the brush? That's a tiny start!",
+          "t": 1792581674999
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I brushed my top teeth!",
+          "t": 1792581684358
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"reason\": \"Brushed top teeth\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>Whoa, you did it! That was a great start. Did you know that doing things the same way every time makes a little trail in your brain that makes it easier to do next time?\"}",
+          "t": 1792581684358
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, you did it! That was a great start. Did you know that doing things the same way every time makes a little trail in your brain that makes it easier to do next time?",
+          "t": 1792581684358
+        }
+      ]
+    }
+  ]
+}

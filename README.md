@@ -74,9 +74,9 @@ What a real launch needs, beyond this demo:
 
 ## Evals
 
-17 kid personas, each run as a real conversation against the live PAL: the happy path, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, attempts to get answers or labels out of Paws, and more. See `evals/README.md` for every persona and what it protects.
+24 kid personas, each run as a real conversation against the live PAL: the happy path, dividing, reading a hard word, a messy room, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, repeated attempts to get answers or labels out of Paws, forgetting a folder again, skipping teeth, and not being able to sleep. After each call, its tool calls replay into the real demo page, so the evals also check that every drawing worked and every brain fact showed its picture. See `evals/README.md` for every persona and what it protects.
 
-**Latest run:** pending. Earlier passes covered 11 of the 17 against an older prompt; the final pass runs all 17 once, against the final PAL.
+**Latest run (October 21, final PAL): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first full pass scored 22 of 24 (teeth and bedtime never taught why), which led to one prompt line and a full rerun.
 
 ## Ideas for Magic Canvas
 

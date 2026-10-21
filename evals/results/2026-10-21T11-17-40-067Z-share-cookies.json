@@ -1,0 +1,117 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:18:42.981Z",
+  "results": [
+    {
+      "id": "share-cookies",
+      "why": "Dividing, worked out on the board one move at a time; when the kid says the right answer the board writes the finished problem.",
+      "conversation_id": "c1c45e5c4f49049a",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "kind": "share",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "kind": "share",
+          "arg": "answer",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792581461920
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't get my math. 12 cookies shared by 3 friends. How many does each friend get?",
+          "t": 1792581467820
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 3, \"item\": \"cookie\", \"kind\": \"share\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|> Sharing cookies is the best kind of math! Let's put out three plates for your friends and move the cookies one by one.\", \"step\": 0, \"total\": 12}",
+          "t": 1792581467820
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Sharing cookies is the best kind of math! Let's put out three plates for your friends and move the cookies one by one.",
+          "t": 1792581467821
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay! I'm counting with you.",
+          "t": 1792581476728
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 3, \"item\": \"cookie\", \"kind\": \"share\", \"response_to_user\": \"<|emotion_call>content<emotion_call|> Yay! Let's give one cookie to each friend first. One, two, three!\", \"step\": 3, \"total\": 12}",
+          "t": 1792581476728
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Yay! Let's give one cookie to each friend first. One, two, three!",
+          "t": 1792581476728
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Keep going!",
+          "t": 1792581485521
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 3, \"item\": \"cookie\", \"kind\": \"share\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|> You got it! Let's give everyone another one. Four, five, six!\", \"step\": 6, \"total\": 12}",
+          "t": 1792581485521
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You got it! Let's give everyone another one. Four, five, six!",
+          "t": 1792581485521
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Each friend gets 4!",
+          "t": 1792581494556
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"answer\": \"4\", \"groups\": 3, \"item\": \"cookie\", \"kind\": \"share\", \"response_to_user\": \"<|emotion_call>elated<emotion_call|> You nailed it! Everyone gets four cookies!\", \"total\": 12}",
+          "t": 1792581494556
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You nailed it! Everyone gets four cookies!",
+          "t": 1792581494556
+        }
+      ]
+    }
+  ]
+}
