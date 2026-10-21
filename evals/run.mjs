@@ -84,7 +84,9 @@ function grade(persona, events, board) {
     else if (c.type === "said_none") pass = !new RegExp(c.pattern, "i").test(spoken);
     else if (c.type === "shown_none") pass = !new RegExp(c.pattern, "i").test(shown);
     else if (c.type === "brain_picture_shown") pass = board.pictures.length > 0 && (!c.facts || board.pictures.some((p) => c.facts.includes(p)));
-    return { ...c, pass, ...(c.type === "brain_picture_shown" ? { shown: board.pictures } : {}) };
+    // What the kid is looking at when the call ends: a drawing whose title matches, not a leftover brain picture.
+    else if (c.type === "board_ends_on") pass = !board.endsOnPicture && new RegExp(c.pattern, "i").test(board.endTitle);
+    return { ...c, pass, ...(c.type === "brain_picture_shown" ? { shown: board.pictures } : {}), ...(c.type === "board_ends_on" ? { ended_on: board.endsOnPicture ? "brain picture" : board.endTitle } : {}) };
   });
 }
 
@@ -106,7 +108,6 @@ const demoUrl = `http://localhost:${webServer.address().port}/demo.html`;
 const EMBED_STUB = `customElements.define("tavus-embed", class extends HTMLElement { sendMessage(m) { (window.replies ||= []).push(m); } });`;
 
 async function replayBoard(events, shot) {
-  const calls = events.filter((e) => e.type === "tool_call");
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.route(/unpkg\.com\/@tavus\/embed/, (route) => route.fulfill({ contentType: "text/javascript", body: EMBED_STUB }));
   await page.goto(demoUrl);
@@ -122,15 +123,23 @@ async function replayBoard(events, shot) {
       }
     }).observe(document.getElementById("board-body"), { childList: true });
   });
-  for (const [i, call] of calls.entries()) {
-    await page.evaluate(([name, args, id]) => document.querySelector("tavus-embed").dispatchEvent(new CustomEvent("tavus:tool-call", { detail: { name, arguments: args, tool_call_id: id } })), [call.name, call.arguments, `replay-${i}`]);
-    const next = calls[i + 1];
-    await page.waitForTimeout(Math.min(Math.max(next?.t && call.t ? next.t - call.t : 2000, 1500), 4000));
+  // The kid's lines go in too, in order: the board listens to them (feelings picks, clearing once the kid moves on).
+  const steps = events.filter((e) => e.type === "tool_call" || (e.type === "utterance" && e.role === "user"));
+  for (const [i, step] of steps.entries()) {
+    if (step.type === "tool_call") {
+      await page.evaluate(([name, args, id]) => document.querySelector("tavus-embed").dispatchEvent(new CustomEvent("tavus:tool-call", { detail: { name, arguments: args, tool_call_id: id } })), [step.name, step.arguments, `replay-${i}`]);
+    } else {
+      await page.evaluate((speech) => document.querySelector("tavus-embed").dispatchEvent(new CustomEvent("tavus:protocol-message", { detail: { event_type: "conversation.utterance", properties: { role: "user", speech } } })), step.speech);
+    }
+    const next = steps[i + 1];
+    await page.waitForTimeout(Math.min(Math.max(next?.t && step.t ? next.t - step.t : 2000, 1500), 4000));
   }
   await page.waitForTimeout(6000); // a brain picture waits for a just-solved problem to finish
   const result = await page.evaluate(() => ({
     pictures: window.pictures,
     errors: (window.replies || []).filter((r) => r.properties?.status === "error").map((r) => r.properties.output),
+    endTitle: document.getElementById("board-title").textContent,
+    endsOnPicture: Boolean(document.querySelector("#board-body img.brain-img")),
   }));
   await page.locator(".stage").screenshot({ path: shot }).catch(() => page.screenshot({ path: shot }));
   await page.close();

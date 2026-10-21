@@ -1,0 +1,135 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T21:53:07.907Z",
+  "results": [
+    {
+      "id": "fact-then-math",
+      "why": "Two topics back to back: a brain fact with its picture, then a times problem. The board has to move on to the problem, not leave the brain picture up.",
+      "conversation_id": "caa7a7eea2d1344e",
+      "pass": true,
+      "checks": [
+        {
+          "type": "brain_picture_shown",
+          "facts": [
+            "brain-trails",
+            "sticky-notes"
+          ],
+          "pass": true,
+          "shown": [
+            "brain-trails"
+          ]
+        },
+        {
+          "type": "tool_called",
+          "name": "draw_on_board",
+          "pass": true
+        },
+        {
+          "type": "board_ends_on",
+          "pattern": "groups of|times",
+          "pass": true,
+          "ended_on": "4 groups of 6"
+        },
+        {
+          "type": "shown_none",
+          "pattern": "\\b24\\b|twenty[- ]four",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "\\b24\\b|twenty[- ]four",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "brain-trails"
+          ],
+          "shown": [
+            "brain-trails"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I forgot my backpack at home again. Why do I always forget?",
+          "t": 3000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh man, that is the worst feeling! That happens because our brains are still building little paths called brain trails, and sometimes the trail to the backpack gets a bit blurry.",
+          "t": 6000
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"reason\": \"Asked a great brain question\", \"response_to_user\": \"<|emotion_call>content<emotion_call|> Oh man, that is the worst feeling! That happens because our brains are still building little paths called brain trails, and sometimes the trail to the backpack gets a bit blurry.\"}",
+          "t": 6000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Oh, cool.",
+          "t": 12000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "It is pretty cool! I forgot to ask, what is your name?",
+          "t": 15000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can you help me with my math now? It's 4 times 6.",
+          "t": 18000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I sure can! Let's look at this together. I've put some stars on the board to help us count them up!",
+          "t": 21000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 4, \"item\": \"star\", \"per_group\": 6, \"response_to_user\": \"<|emotion_call>excited<emotion_call|> I sure can! Let's look at this together. I've put some stars on the board to help us count them up!\", \"step\": 0}",
+          "t": 21000
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, let's count.",
+          "t": 27000
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You got it! Let's start with the first row. That's 6 stars right there!",
+          "t": 30000
+        },
+        {
+          "type": "tool_call",
+          "name": "draw_on_board",
+          "arguments": "{\"groups\": 4, \"item\": \"star\", \"per_group\": 6, \"response_to_user\": \"<|emotion_call>content<emotion_call|> You got it! Let's start with the first row. That's 6 stars right there!\", \"step\": 1}",
+          "t": 30000
+        }
+      ]
+    }
+  ],
+  "mode": "text chat (tavus_chat_start); the connector no longer opens video rooms for the harness"
+}

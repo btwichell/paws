@@ -477,8 +477,8 @@ const PawsBoard = (() => {
     img.alt = BRAIN_FACTS[fact];
     const was = current, solving = current?.finishing;
     if (solving) await solving.then(() => wait(2500));
-    if (current !== was) return null; // Paws already drew the next thing; don't paint over it
-    current = { kind: "brain_fact" };
+    if (current !== was && current !== null) return null; // Paws already drew the next thing; don't paint over it
+    current = { kind: "brain_fact", finished: true, heard: 0 };
     show("", [img]); // the picture carries its own heading
     return null;
   }
@@ -564,7 +564,11 @@ const PawsBoard = (() => {
       if (!current.revealed) {
         current.revealed = true;
         // Finish the work on screen first, then write what we arrived at.
-        current.finishing = scene.go(scene.maxStep).then(() => scene.reveal(String(args.answer).trim()));
+        const solved = current;
+        current.finishing = scene.go(scene.maxStep).then(() => {
+          scene.reveal(String(args.answer).trim());
+          Object.assign(solved, { finished: true, heard: 0 });
+        });
       }
       return null;
     }
@@ -575,8 +579,12 @@ const PawsBoard = (() => {
   }
 
   // Whatever the child just said out loud.
+  // A brain fact or a solved problem is done once the kid has moved on: after their next two sentences
+  // the board clears, so it isn't left up behind a new topic. Unfinished work stays until Paws draws again.
+  const MOVED_ON = 2;
   function childSpoke(said) {
     if (current?.kind === "feelings" && typeof said === "string") current.card.heard(said);
+    if (current?.finished && ++current.heard >= MOVED_ON) clear();
   }
 
   clear();

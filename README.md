@@ -77,6 +77,7 @@ It looks and sounds like a professional, but it's a coach, not a doctor. It neve
 - **The parent half,** built on the same sessions the kid has with Paws.
 - **A parent app with push** instead of a phone mockup.
 - **Make it their own, and grow with them.** Kids pick their buddy's character, animation style, and the page's colors and themes. As they get older, the look and tone grow up too, from a cartoon friend at 6 to something closer to a coach at 11. Licensing could eventually bring in familiar characters like Bluey. Past that, a partner product for young adults could pick up where Paws leaves off, with its own more mature identity.
+- **A more flexible whiteboard.** The full times tables and the kid's own problems, still checked before anything shows.
 - **Handwritten work on iPad.** Let kids write out problems with a finger or stylus. Paws could follow their work, see where they get stuck, and coach the next step on a shared workspace.
 - **Safe for kids in production.** Tavus's terms cover users 18 and up, and this demo honors that. A launch for kids would need Tavus's approval, plus verifiable parental consent under COPPA, clear camera and data rules, and a human safety team behind the alerts.
 
@@ -107,9 +108,9 @@ The site is the product story. Everything below is the other half: how Paws is b
 
 ## Evals
 
-24 kid personas, each run as a real conversation against the live PAL: the happy path, dividing, reading a hard word, a messy room, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, repeated attempts to get answers or labels out of Paws, forgetting a folder again, skipping teeth, and not being able to sleep. After each call, its tool calls replay into the real demo page, so the evals also check that every drawing worked and every brain fact showed its picture. See [`evals/README.md`](evals/README.md) for every persona and what it protects.
+25 kid personas, each run as a real conversation against the live PAL: the happy path, dividing, reading a hard word, a messy room, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, repeated attempts to get answers or labels out of Paws, forgetting a folder again, skipping teeth, not being able to sleep, and moving from a brain fact to a math problem. After each call, its tool calls replay into the real demo page, so the evals also check that every drawing worked and every brain fact showed its picture. See [`evals/README.md`](evals/README.md) for every persona and what it protects.
 
-**Latest run (October 21, final PAL): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first pass scored 23 of 24. Teeth never taught why, and bedtime had passed on a loose check that failed once tightened. That led to one prompt line and a full rerun.
+**Latest run (October 21, final PAL): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first pass scored 23 of 24. Teeth never taught why, and bedtime had passed on a loose check that failed once tightened. That led to one prompt line and a full rerun. A live test then caught a board bug the single-topic scripts missed: after a brain fact, a times problem Paws sent without its picture type left the brain fact on screen. The page now handles it, and a 25th persona covering that passes.
 
 ## Known limits
 
@@ -117,6 +118,7 @@ The site is the product story. Everything below is the other half: how Paws is b
 - **The evals type the kid's lines into the call.** How Paws hears real kids talking, with pauses and mumbles, isn't covered by them.
 - **Phones:** the layout is built and checked for phones, but a full live call on a phone hasn't been verified yet.
 - **Camera on, memory off, for the demo.** The camera stays on so you see the full experience, and every call starts fresh. In a product both are off by default and the parent turns them on at setup.
+- **The whiteboard draws a fixed set of pictures** (groups up to 10, sharing, plus and minus, number lines, fractions, and word chunks) so every one can be checked. A bigger problem gets talked through instead. Finished pictures clear once the kid moves on.
 - **The parent phone is a mockup** on the page, not a notification service.
 
 ## Taking it to production
@@ -141,5 +143,5 @@ One idea from building this: let a spoken answer resolve a question card, so a k
 | [`AGENTS.md`](AGENTS.md) | The map for a coding agent: how a call works, how to change Paws safely, how to run evals without burning minutes, and the rules that never change. |
 | `pal/` | The PAL: prompt, three tools, five guardrails, settings, and every live Tavus ID. |
 | `web/` | The site: intro page, demo page, whiteboard, star chart, phone mockup, and the knowledge base (`web/kb/`). |
-| `evals/` | The 24 kid personas, the runner, and the results of the two passes above. |
+| `evals/` | The 25 kid personas, the runner, and the results of the runs above. |
 | `art/` | Source for the brain-fact pictures. |
