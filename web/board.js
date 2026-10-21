@@ -142,20 +142,30 @@ const PawsBoard = (() => {
       if (!total || !k) return "share needs total (1-30) and groups (1-6 plates)";
       const item = Doodles.objects.includes(a.item) ? a.item : "cookie";
       const svg = canvas();
+      // Everything sits in one group so the finished share can settle up into the space the pile left.
+      const stage = svgEl("g", { class: "lift" }, svg);
       const cols = Math.min(total, 10), cell = 32;
       const px0 = (W - cols * cell) / 2;
       const r = Math.min(46, 360 / (k * 2.3));
       const gap = (W - k * 2 * r) / (k + 1);
       const plates = Array.from({ length: k }, (_, i) => {
         const cx = gap + r + i * (2 * r + gap), cy = 214;
-        svgEl("ellipse", { cx, cy, rx: r, ry: r * 0.82, class: "plate" }, svg);
-        return { cx, cy, n: 0, tag: label(svg, cx, cy - r * 0.82 - 8, "", "count", 24) };
+        svgEl("ellipse", { cx, cy, rx: r, ry: r * 0.82, class: "plate" }, stage);
+        return { cx, cy, n: 0, tag: label(stage, cx, cy - r * 0.82 - 8, "", "count", 24) };
       });
       const items = Array.from({ length: total }, (_, i) =>
-        piece(svg, item, px0 + ((i % cols) + 0.5) * cell, 34 + Math.floor(i / cols) * cell, cell * 0.85, i * 40));
+        piece(stage, item, px0 + ((i % cols) + 0.5) * cell, 34 + Math.floor(i / cols) * cell, cell * 0.85, i * 40));
       const perPlate = Math.ceil(total / k);
       const pc = Math.ceil(Math.sqrt(perPlate)), slot = Math.min(22, (r * 1.45) / pc);
       let done = 0;
+      // Once every plate has its share, lift the plates and result toward the middle of the board,
+      // stopping short of any leftovers still waiting in the pile.
+      const settle = () => {
+        const waiting = items.slice(done).map((n) => n.pos.y);
+        const lift = Math.max(0, Math.min(70, waiting.length ? Math.min(...waiting) - 24 : 70));
+        stage.style.transition = "transform .7s ease";
+        stage.style.transform = `translateY(${-lift}px)`;
+      };
       return {
         svg, maxStep: total - (total % k), solve: Math.floor(total / k),
         title: `Share ${total} onto ${k} plates`,
@@ -168,11 +178,12 @@ const PawsBoard = (() => {
             done++;
             await wait(STEP_MS);
           }
+          if (done >= total - (total % k)) settle();
         },
         reveal(ans) {
           plates.forEach((p) => { p.tag.textContent = String(ans); p.tag.classList.add("ink"); });
           const left = total % k;
-          writeResult(svg, `${total} shared by ${k} = ${ans} each` + (left ? `, ${left} left over` : ""));
+          writeResult(stage, `${total} shared by ${k} = ${ans} each` + (left ? `, ${left} left over` : ""));
         },
       };
     },

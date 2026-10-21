@@ -2,61 +2,105 @@
    One band for everything: the left column holds the hero text and every section heading, the right
    column holds the demo picture and every section's content, so all edges line up.
    Soft orange always means "what I'd build next". */
-.intro { --band: min(1280px, calc(100vw - 56px)); --left: 420px; --gap: 56px; }
+.intro { --band: min(1280px, calc(100vw - 56px)); --left: 480px; --gap: 56px; }
 
-.intro-top, .intro main { width: var(--band); margin: 0 auto; }
-.intro-top { padding: 22px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.intro-mark { font: 700 26px Fredoka, sans-serif; color: var(--brand); }
-.intro-by { color: var(--dim); font-size: 14px; font-weight: 500; }
-.intro main { padding-bottom: 72px; }
+.intro main { width: var(--band); margin: 0 auto; }
+.intro main { padding-bottom: 96px; }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: var(--gap); align-items: center; padding: 28px 0 64px; }
-.kicker { margin: 0 0 10px; color: var(--brand); font: 700 14px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-.hero h1 { margin: 0 0 16px; font: 700 clamp(30px, 3.4vw, 46px)/1.08 Fredoka, sans-serif; }
-.lede { margin: 0 0 26px; font-size: 18px; line-height: 1.55; color: var(--dim); }
+/* Every heading here is Fraunces with its soft axis. */
+:is(.lockup-name, .hero h1, .block-head h2, .card h3, .finale h2, .enter) { font-variation-settings: "SOFT" 100; }
+.hero h1, .block-head h2, .finale h2 { letter-spacing: -0.015em; }
+
+/* Hero: fills the first screen. A top row carries the logo and, across from it, the byline; under it the
+   text and the demo picture start level with each other, the screen with Mom's phone beside it. */
+.hero { position: relative; min-height: 100svh; box-sizing: border-box; display: grid; grid-template-columns: var(--left) minmax(0, 1fr); column-gap: var(--gap); row-gap: 52px; align-items: start; align-content: center; padding: 40px 0 112px; }
+.hero-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.hero-by { margin: 0; color: var(--dim); font: 700 15px var(--body); }
+.lockup { display: flex; align-items: center; gap: 18px; }
+.lockup img { width: 88px; height: 88px; }
+.lockup-name { display: block; font: 700 64px/.95 var(--display); color: var(--ink); letter-spacing: -0.02em; }
+.lockup-by { display: block; margin-top: 8px; color: var(--dim); font: 600 16px var(--body); }
+.hero-art { position: relative; margin: 0; aspect-ratio: 1 / .6; } /* tall enough to hold the phone */
+.hero-screen { display: block; width: 84%; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 30px 60px -20px rgba(40, 20, 0, .28); }
+/* The phone stands just right of the board, below its answer line (margin % is of the width). */
+.hero-phone { position: absolute; top: 0; right: 0; width: 20%; margin-top: 17%; filter: drop-shadow(0 24px 32px rgba(20, 10, 0, .35)); }
+.hero-art figcaption { width: 62%; margin: 22px 0 0 40px; color: var(--dim); font-size: 15px; line-height: 1.5; }
+.hero-art figcaption b { color: var(--ink); }
+.hero-copy { padding-top: 30px; } /* text sits a little below the top of the screen, centered on the picture */
+.scroll-cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--dim); font: 600 15px var(--body); text-decoration: none; }
+.scroll-cue svg { width: 26px; height: 26px; animation: nudge 1.8s ease-in-out infinite; }
+.scroll-cue:hover { color: var(--brand); }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+.hero h1 { margin: 0 0 26px; font: 700 clamp(30px, 2.8vw, 38px)/1.1 var(--display); }
+.lede { margin: 0 0 28px; font-size: 17px; line-height: 1.55; color: var(--dim); }
 .enter {
-  display: inline-block; font: 700 18px Inter, sans-serif; color: #fff; background: var(--brand); text-decoration: none;
+  display: inline-block; font: 700 18px var(--display); color: #fff; background: var(--brand); text-decoration: none;
   padding: 14px 28px; border-radius: 999px; box-shadow: 0 10px 24px rgba(232, 121, 43, .3);
 }
 .enter:hover { filter: brightness(1.07); }
 .enter::after { content: " \2192"; }
-.enter-note { margin: 10px 0 0 6px; color: var(--dim); font-size: 14px; }
-.hero-shot { width: 100%; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(40, 20, 0, .18); background: var(--card); }
 
 /* Sections: heading on the left, content on the right */
 .block { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: var(--gap); padding: 48px 0; border-top: 1px solid var(--line); }
 .block-head { align-self: start; position: sticky; top: 24px; }
-.block-num { margin: 0 0 8px; color: var(--brand); font: 700 13px Inter, sans-serif; letter-spacing: .08em; }
-.block-head h2 { margin: 0; font: 700 30px/1.15 Fredoka, sans-serif; }
-.block-body { display: grid; gap: 16px; align-content: start; }
+/* On wide screens the big faint number does the numbering, so the small one only shows on phones. */
+.block-num { display: none; margin: 0 0 8px; color: var(--brand); font: 700 13px var(--body); letter-spacing: .08em; }
+.block-head h2 { margin: 0; font: 700 34px/1.12 var(--display); }
+.ghost { margin-top: 22px; font: 700 240px/.8 var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -.04em; color: var(--brand); opacity: .14; transform-origin: left top; user-select: none; }
+@supports (animation-timeline: view()) {
+  .ghost { animation: ghost-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+}
+@keyframes ghost-in { from { opacity: 0; transform: scale(.7) translateY(30px); } to { opacity: .14; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ghost { animation: none; } }
+/* Content starts level with the heading text. */
+.block-body { display: grid; gap: 16px; align-content: start; padding-top: 4px; }
 
 .prose { font-size: 17px; line-height: 1.7; }
 .prose p { margin: 0; }
+.card.prose { gap: 16px; padding: 30px 34px; }
+.prose b { font-weight: 600; }
 
 .grid { display: grid; gap: 16px; }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: grid; gap: 8px; align-content: start; }
 .card.next { background: var(--brand-soft); border-color: transparent; }
-.card h3 { margin: 0; font: 700 20px/1.25 Fredoka, sans-serif; }
+.card h3 { margin: 0; font: 700 20px/1.25 var(--display); }
 .card p { margin: 0; line-height: 1.6; }
-.card .tag { color: var(--brand); font: 700 12px Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+.card .tag { color: var(--brand); font: 700 12px var(--body); letter-spacing: .07em; text-transform: uppercase; }
 .list { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.55; }
 .footnote { margin: 0; color: var(--dim); line-height: 1.6; }
 
 /* Closing call to action */
-.finale { text-align: center; padding: 56px 0 8px; border-top: 1px solid var(--line); }
-.finale h2 { margin: 0 0 10px; font: 700 30px Fredoka, sans-serif; }
+.finale { text-align: center; padding: 72px 0 8px; border-top: 1px solid var(--line); }
+.finale h2 { margin: 0 0 12px; font: 700 40px var(--display); }
 .finale p { color: var(--dim); font-size: 17px; margin: 0 auto 24px; max-width: 560px; }
 
+/* Shorter laptop windows: tighten the hero so the scroll cue still shows. */
+@media (min-width: 901px) and (max-height: 780px) {
+  .hero { padding: 24px 0 84px; row-gap: 32px; }
+  .lockup img { width: 76px; height: 76px; }
+  .lockup-name { font-size: 54px; }
+  .scroll-cue { bottom: 18px; }
+}
 @media (max-width: 1100px) {
-  .intro { --left: 320px; --gap: 40px; }
+  .intro { --left: 360px; --gap: 40px; }
 }
 @media (max-width: 900px) {
   .intro { --band: calc(100vw - 32px); }
   .hero, .block { grid-template-columns: 1fr; gap: 24px; }
-  .hero { padding-top: 8px; }
+  .hero { min-height: 0; padding: 24px 0 48px; }
+  .lockup img { width: 72px; height: 72px; }
+  .lockup-name { font-size: 44px; }
+  .hero-art figcaption { width: 70%; margin-left: 4px; }
+  .hero-copy { padding-top: 0; }
+  .scroll-cue { display: none; }
   .block { padding: 36px 0; }
   .block-head { position: static; }
+  .ghost { display: none; }
+  .block-num { display: block; }
+  .block-head h2 { font-size: 30px; }
+  .block-body { padding-top: 0; }
   .grid.two { grid-template-columns: 1fr; }
 }
+html:has(body.intro) { scroll-behavior: smooth; }

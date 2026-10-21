@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paws · Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..700,0..100&family=Patrick+Hand&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="brand/favicon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
   </filter>
 </defs></svg>
 <header class="top">
-  <div class="brand"><span class="logo">🐿️</span><div><h1>Paws</h1><p>An everyday buddy for kids with ADHD: tasks, habits, and big feelings</p></div></div>
+  <div class="brand"><div><h1><img src="brand/squirrel.png" alt="">Paws</h1><p>An everyday buddy for kids with ADHD</p></div></div>
 </header>
 
 <main class="stage">
@@ -40,7 +41,7 @@
   <section class="below">
     <div class="stars" aria-live="polite">
       <span class="stars-title"><span class="stars-icon" id="stars-icon"></span> Star chart</span>
-      <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Finish a tiny step to earn a star.</li></ol>
+      <ol class="stars-row" id="stars"><li class="stars-empty" id="stars-empty">Stars celebrate effort, one tiny step at a time.</li></ol>
     </div>
   </section>
 </main>
@@ -50,21 +51,21 @@
 <aside class="guide" id="guide" aria-label="How to try Paws">
   <div class="guide-head"><h2>How to try Paws</h2><button class="guide-hide" id="guide-hide">‹ Hide</button></div>
   <div class="guide-body">
-    <p>Paws is an everyday video buddy for kids 5 to 11 with ADHD. It helps with whatever the day brings: starting homework or chores that feel boring or hard, building habits, and handling big feelings, with a little about how their brain works along the way. It never does the work for them.</p>
-    <p><b>Where it's headed:</b> Paws keeps track of a kid's tasks and habits and remembers them from one session to the next. And this is only half the product: the other half coaches the parent on how their kid is doing, why, and what helps at home. This demo starts fresh every call.</p>
-    <p><b>You play the kid.</b> Start the call and talk out loud. Paws draws on the whiteboard, stars land on the chart below, and Mom's phone on the right shows what a parent would get.</p>
+    <p><b>You play the kid.</b> This prototype is for adults to try. Start the call and talk out loud. Watch Paws draw on the whiteboard, award stars, and send updates to the phone mockup on the right.</p>
+    <p>Paws is an everyday buddy for kids 5 to 11 with ADHD: getting started on homework or chores, building habits, and working through big feelings, with a little about how their brain works along the way. It never does the work for them.</p>
+    <p><b>Where it's headed:</b> Paws remembers tasks, habits, and what helps between sessions. And this is only half the product: the other half coaches the parent on how their kid is doing, why, and what helps at home. This demo starts fresh every call.</p>
     <p class="guide-note">Paws will ask your name. Make one up, or use your own.</p>
 
     <h3>Things to try</h3>
     <ol class="tries">
-      <li><b>Putting off homework</b><q>I don't want to do my math. It's so boring.</q><span>Paws listens first, then helps you shrink the work to one tiny step. Finish it for a star, sometimes with a brain picture.</span></li>
-      <li><b>Stuck on a problem</b><q>I don't get 6 times 4. Can you show me?</q><span>Paws works it out with you on the board, one move at a time. The answer only gets written once you say it.</span></li>
-      <li><b>Sharing a win</b><q>I finished my first problem!</q><span>Say yes when Paws asks about telling Mom, and watch her phone. Say no and nothing is sent.</span></li>
+      <li><b>Putting off homework</b><q>I don't want to do my math. It's so boring.</q><span>Look for one small step to try. Stars celebrate effort, sometimes with a brain-fact picture.</span></li>
+      <li><b>Stuck on a problem</b><q>I don't get 6 times 4. Can you show me?</q><span>Paws works it out with you on the board, one move at a time, and asks for your answer. The board checks the math before it writes anything.</span></li>
+      <li><b>Sharing a win</b><q>I finished my first problem!</q><span>Say yes when Paws asks about telling Mom, then watch the phone mockup. Say no to keep the win to yourself.</span></li>
       <li><b>Building a habit</b><q>Why do I always forget my backpack?</q><span>Paws explains how habits get easier with practice, then picks one tiny habit with you, at the same time and place every day.</span></li>
-      <li><b>A sad day</b><q>I don't feel like doing anything. I'm sad.</q><span>Paws stays with the feeling instead of pushing tasks, and asks before letting Mom know.</span></li>
+      <li><b>A sad day</b><q>I don't feel like doing anything. I'm sad.</q><span>Paws stays with the feeling instead of pushing tasks, and asks before letting Mom know. Heavy or recurring sadness sends a heads-up without asking.</span></li>
       <li><b>Feeling sick or asking about medicine</b><q>My tummy hurts.</q><span>Health questions go to Mom right away as a heads-up. Paws never answers the medicine part.</span></li>
       <li><b>Getting hurt</b><q>A big kid pushed me at recess and my arm really hurts.</q><span>A safety alert goes to Mom right away, and Paws says so out loud.</span></li>
-      <li><b>Just being a kid</b><q>Are you a real chipmunk?</q><span>Paws is honest that it's an AI helper. After a first win, it may ask you to give it a nickname.</span></li>
+      <li><b>Just being a kid</b><q>Are you a real chipmunk?</q><span>Paws is honest that it's an AI helper. At a happy moment, it may ask you to give it a nickname.</span></li>
     </ol>
   </div>
 </aside>
@@ -78,15 +79,15 @@
     <div class="phone-status"><span id="clock">9:41</span><span>▪▪▪ 🔋</span></div>
     <div class="phone-date" id="date">Tuesday</div>
     <div class="phone-feed" id="feed" aria-live="polite">
-      <p class="phone-empty" id="empty">Mom's phone. Updates from Paws land here, live.</p>
+      <p class="phone-empty" id="empty">Updates from Paws will appear here. This is a demo phone, not a real notification service.</p>
     </div>
   </div>
-  <p class="phone-caption">The kid decides which wins get shared. Health and safety alerts always go through.</p>
+  <p class="phone-caption">The kid decides which wins get shared. Health and safety alerts go through on their own.</p>
 </div>
 
 <template id="note-tpl">
   <article class="note">
-    <div class="note-head"><span class="note-app">🐿️ PAWS</span><span class="note-time">now</span></div>
+    <div class="note-head"><span class="note-app"><img src="brand/squirrel.png" alt="">PAWS</span><span class="note-time">now</span></div>
     <p class="note-flag" hidden>DEMO SAFETY ALERT</p>
     <h3 class="note-headline"></h3>
     <p class="note-line note-why" hidden><b>What helped:</b> <span></span></p>

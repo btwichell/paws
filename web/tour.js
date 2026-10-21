@@ -11,21 +11,21 @@
   const STEPS = [
     {
       title: "Your guide",
-      body: "What Paws is, plus things to try as the kid. It tucks away when the call starts. Reopen it from the Guide tab any time.",
+      body: "You're trying the demo as the kid. This guide has ideas for what to say. It closes when the call starts; reopen it from the Guide tab.",
       open: () => guide.show(true),
       target: () => document.getElementById("guide"),
       side: "right",
     },
     {
       title: "Mom's phone",
-      body: "What a parent gets: wins the kid chose to share, health heads-ups, and safety alerts. It slides out on its own when a note arrives.",
+      body: "This working mockup shows parent updates during the call. It opens when a note arrives. Nothing is sent to a real phone.",
       open: () => phone.show(true),
       target: () => document.getElementById("drawer"),
       side: "left",
     },
     {
       title: "Paws's whiteboard and stars",
-      body: "Paws draws here while you talk: feelings, tiny steps, and problems worked out together one move at a time. Stars for real effort land on the chart below.",
+      body: "Work through feelings, small steps, and problems here with Paws. Stars celebrate effort on the chart below.",
       target: () => board,
       also: () => stars,
       side: "left",
