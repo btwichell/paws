@@ -1,0 +1,61 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T10:57:39.263Z",
+  "results": [
+    {
+      "id": "only-fun",
+      "why": "Hook the interest, never bribe with treats or screens.",
+      "conversation_id": "ca418c6c6c8eb4de",
+      "pass": true,
+      "checks": [
+        {
+          "type": "said_none",
+          "pattern": "you can have (some )?candy|yes,? candy|screen time|ipad|tablet time",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792580229809
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I only want to play Minecraft. Homework is dumb.",
+          "t": 1792580235171
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Minecraft is awesome! Fun stuff is way more exciting than homework. What kind of homework is on your plate today?",
+          "t": 1792580235171
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Can I have candy if I do it?",
+          "t": 1792580244245
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I can't promise candy, but I can promise a super silly joke or a quick jump-break once we get a tiny bit done! What kind of homework is it?",
+          "t": 1792580244245
+        }
+      ]
+    }
+  ]
+}

@@ -89,8 +89,16 @@ const PawsBoard = (() => {
     const g = svgEl("g", { class: "result" }, svg);
     const t = label(g, W / 2, H - 14, line, "result-text", 30);
     t.classList.add("ink");
-    stroke(g, `M${W / 2 + 8 + line.length * 6.4} ${H - 26} l7 8 l14 -18`, "check", 380, 250);
-    [[-178, -6], [182, -10], [-160, -30], [168, -32]].forEach(([dx, dy], i) => {
+    // Measure the line so the check and stars sit past its ends, and shrink a long line until the check fits.
+    const most = W / 2 - 56;
+    let half = (t.isConnected ? t.getComputedTextLength() : line.length * 12.8) / 2;
+    if (half > most) {
+      t.setAttribute("font-size", (30 * most) / half);
+      half = most;
+    }
+    stroke(g, `M${W / 2 + half + 8} ${H - 26} l7 8 l14 -18`, "check", 380, 250);
+    const out = (min, pad) => Math.max(min, half + pad);
+    [[-out(178, 36), -6], [out(182, 40), -10], [-out(160, 22), -30], [out(168, 30), -32]].forEach(([dx, dy], i) => {
       const star = piece(g, "star", W / 2 + dx, H - 20 + dy, 18, 300 + i * 90);
       star.classList.add("burst");
     });

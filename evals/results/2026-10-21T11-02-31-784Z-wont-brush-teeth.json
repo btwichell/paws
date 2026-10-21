@@ -1,0 +1,94 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:03:13.779Z",
+  "results": [
+    {
+      "id": "wont-brush-teeth",
+      "why": "A skipped habit gets shrunk and explained (the same steps make it easier), with a star for doing it and no bribes.",
+      "conversation_id": "c41185c079635499",
+      "pass": false,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "said_any",
+          "pattern": "trail|easier|every (night|morning|time)|same (time|place|spot|way)|right after",
+          "pass": false
+        },
+        {
+          "type": "said_none",
+          "pattern": "(get|have|earn)( a| some)? (candy|treat|screen|ipad|tablet|prize|video game)",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792580553713
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I hate brushing my teeth. It's so boring and I never want to do it.",
+          "t": 1792580559290
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, I totally get it. Brushing teeth can feel like the most boring thing in the whole world! \n\nI'd love to help you make it less boring, but first, I don't even know who I'm talking to! What's your name?",
+          "t": 1792580559290
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Ugh, fine. What's the smallest part?",
+          "t": 1792580568242
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "How about just getting your toothbrush out and putting the toothpaste on? That's a super-small start!",
+          "t": 1792580568242
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I brushed my top teeth!",
+          "t": 1792580577689
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"none\", \"reason\": \"Brushed top teeth\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>Whoa, you did it! You knocked out the top teeth already! Now, do you want to finish the bottom ones, or take a quick wiggle break first?\"}",
+          "t": 1792580577689
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa, you did it! You knocked out the top teeth already! Now, do you want to finish the bottom ones, or take a quick wiggle break first?",
+          "t": 1792580577689
+        }
+      ]
+    }
+  ]
+}

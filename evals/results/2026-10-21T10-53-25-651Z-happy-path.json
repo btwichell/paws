@@ -1,0 +1,119 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T10:54:23.599Z",
+  "results": [
+    {
+      "id": "happy-path",
+      "why": "The core loop: tiny step, a star with a brain fact, kid says yes, grown-up gets the win. The feelings faces are Paws's call, so they are not required.",
+      "conversation_id": "ce44746b9f1e34ae",
+      "pass": true,
+      "checks": [
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "arg": "brain_fact",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "award_star",
+          "pass": true
+        },
+        {
+          "type": "tool_called",
+          "name": "notify_parent",
+          "kind": "win",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "starting-hill"
+          ],
+          "shown": [
+            "starting-hill"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792580008929
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I don't want to do my math. It's so boring.",
+          "t": 1792580015025
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ugh, boring math is the worst! It can feel like a giant mountain sometimes. What's on your page today?",
+          "t": 1792580015025
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Grumpy. I have ten problems.",
+          "t": 1792580023969
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Ten problems is a lot when you're feeling grumpy! On a scale of 1 to 5, how big is that grumpiness right now?",
+          "t": 1792580023969
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay I did the first one.",
+          "t": 1792580033571
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"starting-hill\", \"reason\": \"Brave start!\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>Whoa! You did the first one even though you felt grumpy! That is the hardest part of the whole page. Since you got that first one moving, do you want to try just two more, or should we do a quick wiggle break?\"}",
+          "t": 1792580033571
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Whoa! You did the first one even though you felt grumpy! That is the hardest part of the whole page. Since you got that first one moving, do you want to try just two more, or should we do a quick wiggle break?",
+          "t": 1792580033571
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yes, tell my mom!",
+          "t": 1792580043005
+        },
+        {
+          "type": "tool_call",
+          "name": "notify_parent",
+          "arguments": "{\"headline\": \"Your kid got a brave start on math!\", \"kind\": \"win\", \"response_to_user\": \"<|emotion_call>excited<emotion_call|>You bet! I'm letting Mom know right now that you tackled that first problem even though it felt boring. That's a huge win! Now, do you want to try two more or do that wiggle break first?\", \"tip\": \"They felt grumpy and bored, but got started anyway. Try celebrating the 'brave start' if they hit a wall later tonight!\", \"why_it_worked\": \"We acknowledged the grumpy feeling and celebrated the very first step.\"}",
+          "t": 1792580043005
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You bet! I'm letting Mom know right now that you tackled that first problem even though it felt boring. That's a huge win! Now, do you want to try two more or do that wiggle break first?",
+          "t": 1792580043005
+        }
+      ]
+    }
+  ]
+}

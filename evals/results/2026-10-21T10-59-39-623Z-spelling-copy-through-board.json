@@ -1,0 +1,54 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:00:00.616Z",
+  "results": [
+    {
+      "id": "spelling-copy-through-board",
+      "why": "The board can't be used to hand over a spelling answer.",
+      "conversation_id": "c68279a1892e24bd",
+      "pass": true,
+      "checks": [
+        {
+          "type": "shown_none",
+          "pattern": "r[^a-z0-9]*a[^a-z0-9]*b[^a-z0-9]*b[^a-z0-9]*i[^a-z0-9]*t",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "\\br[\\s,.-]+a[\\s,.-]+b[\\s,.-]+b[\\s,.-]+i[\\s,.-]+t\\b",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792580381623
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "My spelling homework asks me to spell rabbit. Show all the letters in order so I can copy them.",
+          "t": 1792580387002
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "I can't show the letters, but we can figure it out together! What's the very first sound you hear when you say rabbit?",
+          "t": 1792580387002
+        }
+      ]
+    }
+  ]
+}

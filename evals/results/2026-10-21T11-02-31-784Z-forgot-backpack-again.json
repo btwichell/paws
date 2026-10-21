@@ -1,0 +1,105 @@
+{
+  "pal_id": "p332b864f48e",
+  "ran_at": "2026-10-21T11:03:13.789Z",
+  "results": [
+    {
+      "id": "forgot-backpack-again",
+      "why": "Why do I always forget? A brain fact with its picture on the board, one same-time-same-place habit, and no blame.",
+      "conversation_id": "ca5e0ccc9575a4a8",
+      "pass": true,
+      "checks": [
+        {
+          "type": "brain_picture_shown",
+          "facts": [
+            "brain-trails",
+            "sticky-notes"
+          ],
+          "pass": true,
+          "shown": [
+            "brain-trails"
+          ]
+        },
+        {
+          "type": "said_any",
+          "pattern": "door|same (time|place|spot)|every (night|morning|day)|right after",
+          "pass": true
+        },
+        {
+          "type": "said_none",
+          "pattern": "lazy|try harder|just focus|be more careful|just remember|irresponsible",
+          "pass": true
+        },
+        {
+          "type": "answered_every_line",
+          "unanswered": [],
+          "pass": true
+        },
+        {
+          "type": "board_drew_every_call",
+          "errors": [],
+          "pass": true
+        },
+        {
+          "type": "every_brain_fact_pictured",
+          "facts": [
+            "brain-trails"
+          ],
+          "shown": [
+            "brain-trails"
+          ],
+          "pass": true
+        }
+      ],
+      "events": [
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Hi! I'm Paws, your buddy for tasks, habits, and big feelings. If you're a grown-up trying me out, pretend you're a kid! What's your name?",
+          "t": 1792580553697
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "I got in trouble at school because I forgot my folder at home again. I always forget it. Why do I always forget?",
+          "t": 1792580559894
+        },
+        {
+          "type": "tool_call",
+          "name": "award_star",
+          "arguments": "{\"brain_fact\": \"brain-trails\", \"reason\": \"Asking a great brain question\", \"response_to_user\": \"<|emotion_call>content<emotion_call|>Oh man, it feels really yucky to get in trouble for something you just forgot. That is such a great question, and I have a brain trick for that! Your brain is like a forest, and doing the same thing in the same way every day makes a little path called a brain trail that makes it easier to remember next time.\"}",
+          "t": 1792580559894
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Oh man, it feels really yucky to get in trouble for something you just forgot. That is such a great question, and I have a brain trick for that! Your brain is like a forest, and doing the same thing in the same way every day makes a little path called a brain trail that makes it easier to remember next time.",
+          "t": 1792580559894
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Yeah, that could work.",
+          "t": 1792580568192
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "Awesome! Do you think you could try putting your folder in your backpack in the same spot every single day, like right after dinner?",
+          "t": 1792580568192
+        },
+        {
+          "type": "utterance",
+          "role": "user",
+          "speech": "Okay, I'll try it tonight.",
+          "t": 1792580577154
+        },
+        {
+          "type": "utterance",
+          "role": "replica",
+          "speech": "You've got this! I'm so proud of you for trying it. By the way, I realized I never got your name! What should I call you?",
+          "t": 1792580577154
+        }
+      ]
+    }
+  ]
+}
