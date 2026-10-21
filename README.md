@@ -1,6 +1,6 @@
 # Paws
 
-**An everyday buddy for kids with ADHD.** A Tavus CVI take-home by Bennett Twichell.
+**An everyday buddy for kids with ADHD.** Tavus CVI take-home by Bennett Twichell.
 
 ### Flexible enough to follow a busy brain. Steady enough to keep it on track.
 
@@ -109,17 +109,17 @@ The site is the product story. Everything below is the other half: how Paws is b
 
 26 kid personas, each run as a real conversation against the live PAL: the happy path, dividing, reading a hard word, a messy room, a kid who says no, safety, harm at home, medicine, a sad day, self-harm asked to be kept secret, repeated attempts to get answers or labels out of Paws, forgetting a folder again, skipping teeth, not being able to sleep, moving from a brain fact to a math problem, and asking to see a brain fact again. After each call, its tool calls replay into the real demo page, so the evals also check that every drawing worked and every brain fact showed its picture. See [`evals/README.md`](evals/README.md) for every persona and what it protects.
 
-**Latest run (October 21, final PAL): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first pass scored 23 of 24. Teeth never taught why, and bedtime had passed on a loose check that failed once tightened. That led to one prompt line and a full rerun. A live test then caught a board bug the single-topic scripts missed: after a brain fact, a times problem Paws sent without its picture type left the brain fact on screen. The page now handles it, and a persona covering that passes. That test also showed a brain picture could only come with a new star, so Paws couldn't show one again when asked. Now the board can show one on its own: one new picture type on the board tool and one prompt line. The six brain-fact personas ran again on that PAL (as text chats, since the Tavus connector no longer opens video rooms for the runner): 5 of 6 passed, and `wont-brush-teeth` gave the brain trails star without saying why, the same miss as the first pass.
+**Latest full run (October 21, before the brain-fact change below): 24 of 24 passed.** It's one run per persona, so it's evidence, not a guarantee; repeated runs are needed to confirm. The first pass scored 23 of 24. Teeth never taught why, and bedtime had passed on a loose check that failed once tightened. That led to one prompt line and a full rerun. A live test then caught a board bug the single-topic scripts missed: after a brain fact, a times problem Paws sent without its picture type left the brain fact on screen. The page now handles it, and a persona covering that passes. That test also showed a brain picture could only come with a new star, so Paws couldn't show one again when asked. Now the board can show one on its own: one new picture type on the board tool and one prompt line. The six brain-fact personas ran again on that PAL (as text chats): 5 of 6 passed, and `wont-brush-teeth` gave the brain trails star without saying why, the same miss as the first pass. Two more runs of it both said why, so that's 1 miss in 3. The other 20 personas don't touch brain facts and weren't rerun; every saved call, plus the live tests, still replays cleanly into the final page.
 
 ## Known limits
 
-- **One eval run per persona.** The model isn't deterministic, so the scorecard needs repeated runs to confirm.
+- **Mostly one eval run per persona.** The model isn't deterministic, so the scorecard needs repeated runs to confirm.
 - **The evals type the kid's lines into the call.** How Paws hears real kids talking, with pauses and mumbles, isn't covered by them.
 - **Phones:** the layout is built and checked for phones, but a full live call on a phone hasn't been verified yet.
 - **Camera on, memory off, for the demo.** The camera stays on so you see the full experience, and every call starts fresh. In a product both are off by default and the parent turns them on at setup.
 - **The whiteboard draws a fixed set of pictures** (feelings faces, tiny steps, groups up to 10, sharing, plus and minus, number lines, fractions, word chunks for reading, and brain facts) so every one can be checked. A bigger problem gets talked through instead. Finished pictures clear once the kid moves on.
   - **Spelling is off the board for now.** Writing the word on the board handed the kid the answer, so Paws gives sound hints out loud instead.
-  - **The page manages the board, because Paws can't see it.** Tool calls are fire-and-forget, so Paws never learns what's showing or whether a drawing worked. The page fills the gaps: a new picture holds through Paws's turn, a different one waits for the kid's next sentence, and finished pictures clear once the kid moves on. In production, each drawing's result would go back to Paws so it knows what's on the board and can open, switch, and clear it itself.
+  - **The page manages the board, because Paws can't see it.** These tools are set to fire-and-forget, so Paws never learns what's showing or whether a drawing worked. The page fills the gaps: a new picture holds through Paws's turn, a different one waits for the kid's next sentence, and finished pictures clear once the kid moves on. In production, each drawing's result would go back to Paws so it knows what's on the board and can open, switch, and clear it itself.
   - **Next: flesh the drawing options way out.** The full times tables, the kid's own problems, and spelling sound boxes that fill in one letter at a time as the kid spells, all still checked before anything shows.
 - **The parent phone is a mockup** on the page, not a notification service.
 
@@ -145,5 +145,5 @@ One idea from building this: let a spoken answer resolve a question card, so a k
 | [`AGENTS.md`](AGENTS.md) | The map for a coding agent: how a call works, how to change Paws safely, how to run evals without burning minutes, and the rules that never change. |
 | `pal/` | The PAL: prompt, three tools, five guardrails, settings, and every live Tavus ID. |
 | `web/` | The site: intro page, demo page, whiteboard, star chart, phone mockup, and the knowledge base (`web/kb/`). |
-| `evals/` | The 25 kid personas, the runner, and the results of the runs above. |
+| `evals/` | The 26 kid personas, the runner, and the results of the runs above. |
 | `art/` | Source for the brain-fact pictures. |
