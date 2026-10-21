@@ -472,13 +472,14 @@ const PawsBoard = (() => {
     if (String(raw ?? "").trim().toLowerCase() === "none") return null;
     const fact = factName(raw);
     if (!fact) return `brain_fact must be one of: ${Object.keys(BRAIN_FACTS).join(", ")}, or none`;
+    if (waitsForKid("brain_fact")) { waiting.push(() => brainFact(raw)); return null; }
     const img = el("img", "brain-img ink");
     img.src = `brain/${fact}.png`;
     img.alt = BRAIN_FACTS[fact];
     const was = current, solving = current?.finishing;
     if (solving) await solving.then(() => wait(2500));
     if (current !== was && current !== null) return null; // Paws already drew the next thing; don't paint over it
-    current = { kind: "brain_fact", finished: true, heard: 0, shownAt: Date.now() };
+    current = { kind: "brain_fact", finished: true, heard: 0 };
     show("", [img]); // the picture carries its own heading
     return null;
   }
@@ -486,6 +487,7 @@ const PawsBoard = (() => {
   // ---- Drawing and updating ----
 
   function show(heading, nodes) {
+    if (current) current.thisTurn = true;
     title.textContent = heading;
     body.replaceChildren(...nodes);
     board.classList.remove("blank", "board-in");
@@ -495,6 +497,7 @@ const PawsBoard = (() => {
 
   function clear() {
     current = null;
+    waiting.length = 0;
     board.classList.add("blank");
     title.textContent = "";
     body.replaceChildren(el("p", "board-empty", "Paws draws here"));
@@ -510,18 +513,16 @@ const PawsBoard = (() => {
   const KIND_FROM = [["chunks", "word_chunks"], ["choices", "feelings"], ["steps", "tiny_steps"], ["per_group", "groups"],
     ["total", "share"], ["jump", "number_line"], ["parts", "fraction"], ["brain_fact", "brain_fact"]];
 
-  // A brain picture that just went up gets a few seconds on screen before a drawing replaces it: Paws often
-  // gives the star and draws in the same turn, and the kid would never see the picture.
-  const BRAIN_HOLD = 6000;
+  // A new picture keeps the board for the rest of Paws's turn. Paws often sends two pictures in one turn
+  // (a star with a brain fact, then the checklist), and the second would wipe the first while Paws is still
+  // talking about it, so a different picture waits for the kid's next sentence. Same for every picture.
+  const waiting = [];
+  const waitsForKid = (kind) => Boolean(current?.thisTurn) && kind !== current.kind;
 
   // Returns null when drawn, or an error string the page sends back as the tool result.
   function draw(args) {
-    const hold = current?.kind === "brain_fact" ? current.shownAt + BRAIN_HOLD - Date.now() : 0;
-    if (hold > 0 && args.kind !== "clear") {
-      setTimeout(() => draw(args), hold);
-      return null;
-    }
     const kind = args.kind || KIND_FROM.find(([field]) => args[field] != null)?.[1];
+    if (kind !== "clear" && waitsForKid(kind)) { waiting.push(() => draw(args)); return null; }
     const error = drawKind({ ...args, kind });
     // A brain fact is over once Paws moves on, so a drawing that fails doesn't leave it on the board.
     if (error && current?.kind === "brain_fact") clear();
@@ -600,6 +601,12 @@ const PawsBoard = (() => {
   const MOVED_ON = 2;
   function childSpoke(said) {
     if (current?.kind === "feelings" && typeof said === "string") current.card.heard(said);
+    if (current) current.thisTurn = false;
+    if (waiting.length) {
+      waiting.splice(0).forEach((next) => next());
+      if (current) current.thisTurn = false; // the kid has spoken, so Paws's next turn starts fresh
+      return;
+    }
     if (current?.finished && ++current.heard >= MOVED_ON) clear();
   }
 

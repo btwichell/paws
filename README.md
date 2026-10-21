@@ -119,6 +119,7 @@ The site is the product story. Everything below is the other half: how Paws is b
 - **Camera on, memory off, for the demo.** The camera stays on so you see the full experience, and every call starts fresh. In a product both are off by default and the parent turns them on at setup.
 - **The whiteboard draws a fixed set of pictures** (feelings faces, tiny steps, groups up to 10, sharing, plus and minus, number lines, fractions, word chunks for reading, and brain facts) so every one can be checked. A bigger problem gets talked through instead. Finished pictures clear once the kid moves on.
   - **Spelling is off the board for now.** Writing the word on the board handed the kid the answer, so Paws gives sound hints out loud instead.
+  - **The page manages the board, because Paws can't see it.** Tool calls are fire-and-forget, so Paws never learns what's showing or whether a drawing worked. The page fills the gaps: a new picture holds through Paws's turn, a different one waits for the kid's next sentence, and finished pictures clear once the kid moves on. In production, each drawing's result would go back to Paws so it knows what's on the board and can open, switch, and clear it itself.
   - **Next: flesh the drawing options way out.** The full times tables, the kid's own problems, and spelling sound boxes that fill in one letter at a time as the kid spells, all still checked before anything shows.
 - **The parent phone is a mockup** on the page, not a notification service.
 
