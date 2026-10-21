@@ -89,7 +89,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); }
   content: counter(try); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
   display: grid; place-items: center; font: 700 13px var(--body); color: #fff; background: var(--brand);
 }
-.tries q { font: 600 16px/1.4 var(--body); color: var(--ink); quotes: "\201C" "\201D"; }
+.tries q { font: italic 600 16px/1.4 var(--body); color: var(--ink); quotes: "\201C" "\201D"; }
 .tries span { color: var(--dim); font-size: 14px; }
 .guide-tab {
   position: fixed; z-index: 29; left: 0; top: 50%; transform: translateY(-50%);
