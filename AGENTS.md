@@ -32,7 +32,7 @@ The repo is the source of truth. PAL Maker is where the PAL runs, not where it i
 
 - Change behavior by editing `pal/`, then `npm run push` to see the diff against the live PAL, then `npm run push -- --apply`. The script updates existing IDs; it doesn't create a new PAL.
 - If the push stops on a PAL Maker conflict, someone tuned the PAL by hand. Copy that change into the repo first. Never force over it.
-- Knowledge changes: edit `web/kb/*.txt`, deploy the site, then `npm run push -- --recrawl`.
+- Knowledge changes: edit `web/kb/*.txt`, deploy it where Tavus crawls it (`kb_source` in `pal/ids.json`), then `npm run push -- --recrawl`.
 - After any `pal/` change, re-run the personas that cover it (below).
 
 ## Running it

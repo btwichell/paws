@@ -6,8 +6,9 @@
     "award_star": "t696422e792f4",
     "draw_on_board": "t7d29ff32a76e"
   },
-  "deployment_id": "7db22c78-669f-4bb4-9c36-20663b4ce186",
-  "site": "https://paws-homework-buddy.netlify.app",
+  "deployment_id": "2edeb395-e132-4d80-961a-01692eabbfe7",
+  "site": "https://meet-paws.netlify.app",
+  "kb_source": "The knowledge documents are crawled from https://paws-homework-buddy.netlify.app/kb/*.txt, the demo's first address, which now redirects everything else to the site above. Deploy web/kb there before a recrawl.",
   "documents": {
     "brain_facts": "d6-5565f8c24ede",
     "coaching_moves": "d8-160fbe4239fe",

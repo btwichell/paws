@@ -2,7 +2,7 @@
 
 **An everyday video buddy for kids 5 to 11 with ADHD, built on Tavus CVI.** It helps them get started, build habits, and work through big feelings. The other half of Paws is for the parent: coaching built on what comes up in their kid's sessions, so they can see how their kid is doing and how to help.
 
-**Try it:** https://paws-homework-buddy.netlify.app. You play the kid. A quick tour shows the screen, then you start the call and talk out loud. The guide drawer has things to try.
+**Try it:** https://meet-paws.netlify.app. You play the kid. A quick tour shows the screen, then you start the call and talk out loud. The guide drawer has things to try.
 
 > Demo limits: 10 calls a day, one at a time, up to 10 minutes each. The embed asks you to pass a quick bot check first.
 
