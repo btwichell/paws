@@ -505,8 +505,21 @@ const PawsBoard = (() => {
     take_away: ["a", "b", "item"], number_line: ["start", "jump", "jumps"], fraction: ["parts", "shaded"], word_chunks: ["chunks"],
   };
 
+  // Models sometimes leave out kind, so read it from a field only one picture uses. Plus and minus
+  // share their fields, so those still need kind.
+  const KIND_FROM = [["chunks", "word_chunks"], ["choices", "feelings"], ["steps", "tiny_steps"], ["per_group", "groups"],
+    ["total", "share"], ["jump", "number_line"], ["parts", "fraction"]];
+
   // Returns null when drawn, or an error string the page sends back as the tool result.
   function draw(args) {
+    const kind = args.kind || KIND_FROM.find(([field]) => args[field] != null)?.[1];
+    const error = drawKind({ ...args, kind });
+    // A brain fact is over once Paws moves on, so a drawing that fails doesn't leave it on the board.
+    if (error && current?.kind === "brain_fact") clear();
+    return error;
+  }
+
+  function drawKind(args) {
     const kind = args.kind;
     if (kind === "clear") { clear(); return null; }
 
