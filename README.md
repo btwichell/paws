@@ -41,7 +41,7 @@ Once you understand it, those differences come with real strengths and real chal
 
 Parents buy it and set it up. Later, therapists and pediatricians become a channel ("my kid's doctor recommended it"), not the customer. Clinical use would bring medical claims and health-privacy rules, so Paws stays a coach, not a treatment.
 
-Paws is the product, and Tavus is the platform under it. The company that builds Paws, whether a startup, a kids' ADHD app, or a pediatric behavioral health provider, owns the parent relationship, the safety team, and compliance, and runs every session on Tavus CVI.
+Paws is the product, and Tavus is the platform under it. The company that builds Paws, whether a startup, a kids' ADHD app, a mental health app, or a pediatric behavioral health provider, owns the parent relationship, the safety team, and compliance, and runs every session on Tavus CVI.
 
 ## The other half: Paws for the parent
 

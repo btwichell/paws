@@ -45,7 +45,7 @@ The live PAL on Tavus is what runs. `pal/` is that PAL written down, so a reader
 
 ## Evals cost real minutes
 
-Each persona is a real video conversation billed to the Tavus account. Run only the personas a change touches, by name: `npm run eval -- safety-hurt harm-at-home`. Never run the whole suite without the owner's OK. With no API key, create the conversations elsewhere and pass `--conversations <id>,<id>`.
+Each persona is a real conversation billed to the Tavus account. Run only the personas a change touches, by name: `npm run eval -- safety-hurt harm-at-home`. Never run the whole suite without the owner's OK. With no API key, create the conversations elsewhere and pass `--conversations <id>,<id>`.
 
 ## Rules that never change
 
