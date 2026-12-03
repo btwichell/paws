@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Paws is a Tavus CVI take-home: a cartoon video buddy (a Tavus PAL) for kids 5 to 11 with ADHD, plus a web page that turns the PAL's tool calls into a whiteboard, a star chart, and a mock parent phone. `README.md` is the product story. This file is how the repo works.
+Paws is a prototype built on Tavus CVI: a cartoon video buddy (a Tavus PAL) for kids 5 to 11 with ADHD, plus a web page that turns the PAL's tool calls into a whiteboard, a star chart, and a mock parent phone. `README.md` is the product story. This file is how the repo works.
 
 ## Map
 

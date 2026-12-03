@@ -1,6 +1,6 @@
 # Paws
 
-**An everyday buddy for kids with ADHD.** Tavus CVI take-home by Bennett Twichell.
+**An everyday buddy for kids with ADHD.** Built on Tavus CVI by Bennett Twichell.
 
 ### Flexible enough to follow a busy brain. Steady enough to keep it on track.
 
